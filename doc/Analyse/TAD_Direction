@@ -1,0 +1,14 @@
+Nom: Direction
+
+Opérations:
+	Haut -> Direction
+	Bas -> Direction
+	Droite -> Direction
+	Gauche -> Direction
+	DirectionInv: Direction -> Direction
+
+Axiomes:
+	Direction(Haut)=Bas
+	Direction(Bas)=Haut
+	Direciton(Gauche)=Droite
+	Direction(Droite)=Gauche
