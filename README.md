@@ -12,5 +12,5 @@ sur la ligne à suivre.
 - [@kelgueddari](https://gitlab.insa-rouen.fr/kelgueddari)
 - [@rbonhomme](https://gitlab.insa-rouen.fr/rbonhomme)
 - [@yguenegou](https://gitlab.insa-rouen.fr/yguenegou)
-- [@fbellili](https://gitlab.insa-rouen.fr/fbellili)
+- [@fbellili](@https://gitlab.insa-rouen.fr/fbellili)
 
