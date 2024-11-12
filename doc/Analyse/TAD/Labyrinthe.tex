@@ -1,15 +1,56 @@
 \documentclass{article}
-
-\usepackage[utf8]{inputenc}
-\usepackage[francais]{babel}
-\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
 
 \begin{document}
-    TAD Labyrinthe
-    Nom : Labyrinthe
-    Opérations :
-    \begin{itemize}
-        \item labyrinthe : FichierTexte \leftarrow Labyrinthe
-        \item 
-    \end{itemize}
+
+\title{TAD Labyrinthe}
+\maketitle
+
+\section*{Nom : Labyrinthe}
+\textbf{Utilise :} NaturelNonNul, Ensemble
+
+\section*{Opérations :}
+\begin{itemize}
+    \item \texttt{labyrinthe} : NaturelNonNul $\times$ NaturelNonNul $\times$ NaturelNonNul $\times$ NaturelNonNul $\rightarrow$ Labyrinthe
+    \item \texttt{casserMur} : Labyrinthe $\times$ NaturelNonNul $\times$ NaturelNonNul $\rightarrow$ Labyrinthe
+    \item \texttt{largeur} : Labyrinthe $\rightarrow$ NaturelNonNul
+    \item \texttt{hauteur} : Labyrinthe $\rightarrow$ NaturelNonNul
+    \item \texttt{caseDEntree} : Labyrinthe $\rightarrow$ NaturelNonNul
+    \item \texttt{caseDeSortie} : Labyrinthe $\rightarrow$ NaturelNonNul
+    \item \texttt{caseVoisines} : Labyrinthe $\times$ NaturelNonNul $\rightarrow$ Ensemble$\langle$NaturelNonNul$\rangle$
+\end{itemize}
+
+\section*{Préconditions :}
+\begin{itemize}
+    \item \texttt{casesVoisines(l, c)} : $c \leq \texttt{largeur}(l) * \texttt{hauteur}(l)$
+    \item \texttt{labyrinthe(l, h, e, s)} :
+    \[
+        \begin{cases}
+            1 \leq e \leq l \quad \text{ou} \quad (h-1) * l + 1 \leq e \leq h * l \quad \text{ou} \quad e \mod l = 1 \quad \text{ou} \quad e \mod l = 0 \\
+            1 \leq s \leq l \quad \text{ou} \quad (h-1) * l + 1 \leq s \leq h * l \quad \text{ou} \quad s \mod l = 1 \quad \text{ou} \quad s \mod l = 0 \\
+            e \neq s
+        \end{cases}
+    \]
+    \item \texttt{casserMur(labyrinthe(l, h, e, s), c, v)} :
+    \[
+        1 \leq c \leq l * h \quad \text{et} \quad 1 \leq v \leq l * h \quad \text{et} \quad c \neq v
+    \]
+    \[
+        (v = c + 1 \quad \text{ou} \quad v = c - 1 \quad \text{ou} \quad v = c + l \quad \text{ou} \quad v = c - l)
+    \]
+\end{itemize}
+
+\section*{Axiomes :}
+\begin{itemize}
+    \item \texttt{largeur(labyrinthe(l, h, e, s))} = $l$
+    \item \texttt{hauteur(labyrinthe(l, h, e, s))} = $h$
+    \item \texttt{caseDEntree(labyrinthe(l, h, e, s))} = $e$
+    \item \texttt{caseDeSortie(labyrinthe(l, h, e, s))} = $s$
+    \item \texttt{caseVoisines(casserMur(labyrinthe(l, h, e, s), c, v), c)} = $\{v\}$
+    \item \texttt{casserMur(labyrinthe(l, h, e, s), c, v)} = \texttt{casserMur(labyrinthe(l, h, e, s), v, c)}
+\end{itemize}
+
 \end{document}
+
+
