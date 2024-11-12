@@ -1,3 +1,4 @@
 /code/bin/github
-
+/doc/*.log
+/doc/*.aux
 *.o
