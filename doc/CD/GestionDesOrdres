@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{listings}
+
+\begin{document}
+
+\title{Pseudocode Direction et Instructions}
+\author{}
+\date{}
+\maketitle
+
+\section*{Pseudocode}
+
+\subsection*{Fonction \texttt{DirectionCible}}
+
+\begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
+fonction DirectionCible(origine, cible: Entier): Direction
+    Si cible < origine - 1 alors
+        retourner HAUT
+    SinonSi cible = origine + 1 alors
+        retourner DROITE
+    SinonSi cible = origine - 1 alors
+        retourner GAUCHE
+    SinonSi cible > origine + 1 alors
+        retourner BAS
+    FinSi
+FinFonction
+\end{lstlisting}
+
+\subsection*{Fonction \texttt{DirectionsToInstruction}}
+
+\begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
+fonction DirectionsToInstruction(directionEntree, directionSortie: Direction): Instruction
+    Cas
+        Si directionEntree = directionSortie alors
+            retourner Avancer
+        SinonSi directionEntree = HAUT et directionSortie = GAUCHE alors
+            retourner GAUCHE
+        SinonSi directionEntree = HAUT et directionSortie = DROITE alors
+            retourner DROITE
+        SinonSi directionEntree = GAUCHE et directionSortie = HAUT alors
+            retourner DROITE
+        SinonSi directionEntree = GAUCHE et directionSortie = BAS alors
+            retourner GAUCHE
+        SinonSi directionEntree = DROITE et directionSortie = HAUT alors
+            retourner GAUCHE
+        SinonSi directionEntree = DROITE et directionSortie = BAS alors
+            retourner DROITE
+        SinonSi directionEntree = BAS et directionSortie = GAUCHE alors
+            retourner DROITE
+        SinonSi directionEntree = BAS et directionSortie = DROITE alors
+            retourner GAUCHE
+        SinonSi directionEntree = HAUT et directionSortie = BAS alors
+            retourner DEMI_TOUR
+        SinonSi directionEntree = BAS et directionSortie = HAUT alors
+            retourner DEMI_TOUR
+        SinonSi directionEntree = GAUCHE et directionSortie = DROITE alors
+            retourner DEMI_TOUR
+        SinonSi directionEntree = DROITE et directionSortie = GAUCHE alors
+            retourner DEMI_TOUR
+    FinCas
+FinFonction
+\end{lstlisting}
+
+\subsection*{Fonction \texttt{DonneInstruction}}
+
+\begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
+fonction DonneInstruction(origine, cible: Entier; directionEntree: Direction): Instruction
+    directionSortie <- DirectionCible(origine, cible)  % Affectation de la direction
+    retourner DirectionsToInstruction(directionEntree, directionSortie)
+FinFonction
+\end{lstlisting}
+
+\end{document}
