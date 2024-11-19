@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{algorithmeUTF8}
+
+\begin{document}
+
+\begin{algorithme}
+    \small
+    \fonction
+    {RechercheDuChemin}
+    {labyrinthe : \textbf{Labyrinthe}}
+    {\textbf{file<NNN>}}
+    {}
+    { //initialisation de la fonction 
+     \affecter {sortie}{labyrinthe.caseDeSortie}
+     \affecter {debut}{labyrinthe.caseDentree}
+     \affecter {Précedant}{ListeVide()}
+     \affecter {listO}{ListeVide()}
+     \instruction {ajouter(list0),(debut,h(start))
+     \tantque {listO $\neq$ ListeVide()}
+    {
+        \affecter{caseActuelle}{coûtMin(listO)}
+    }
+    }
+\end{algorithme}
+\end{document}
