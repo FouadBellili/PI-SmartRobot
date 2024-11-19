@@ -1,26 +1,25 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{algorithmeUTF8}
 
 \begin{document}
 
 \section*{Procedure: casserMur}
 
-\textbf{procédure} \texttt{casserMur} (\textbf{E/S} \texttt{laby} : Labyrinthe, \textbf{E} \texttt{c1, c2} : NaturelNonNul)
-
-\begin{itemize}
-    \item \textbf{précondition(s)} : $c1 < \texttt{largeur}(laby) \times \texttt{hauteur}(laby)$ \textbf{et} $c2 < \texttt{largeur}(laby) \times \texttt{hauteur}(laby)$ \textbf{et} \texttt{estPresent(casesNonAccessibles(laby, c1), c2)}
-    \item \textbf{Déclaration} : \texttt{temp} : \texttt{Ensemble<NaturelNonNul>}
-\end{itemize}
-
-\item \textbf{début}
-    \item \texttt{temp} $\leftarrow$ \texttt{obtenirValeur(laby.casesAccessibles, c1)}
-    \item \texttt{ajouter(temp, c2)}
-    \item \texttt{ajouter(laby.casesAccessibles, c1, temp)}
-    \item \texttt{temp} $\leftarrow$ \texttt{obtenirValeur(laby.casesAccessibles, c2)}
-    \item \texttt{ajouter(temp, c1)}
-    \item \texttt{ajouter(laby.casesAccessibles, c2, temp)}
-\item \textbf{fin}
-
+\begin{algorithme}
+    \small
+    \procedureAvecPreconditions
+    {casserMur}
+    {\paramEntreeSortie{laby : \textbf{Labyrinthe}}, \paramEntree{c1, c2 : \textbf{NNN}}}
+    {$c1 < \texttt{largeur}(laby) \times \texttt{hauteur}(laby)$ \textbf{et}\\ $c2 < \texttt{largeur}(laby) \times \texttt{hauteur}(laby)$ \textbf{et} \\ \texttt{non(estPresent(casesAccessibles(laby, c1), c2))}}
+    {temp : \textbf{Ensemble$<$NaturelNonNul$>$}}
+    {\affecter{temp}{obtenirValeur(laby.casesAccessibles, c1)}
+    \instruction{ajouter(temp, c2)}
+    \instruction{ajouter(laby.casesAccessibles, c1, temp)}
+    \affecter{temp}{obtenirValeur(laby.casesAccessibles, c2)}
+    \instruction{ajouter(temp, c1)}
+    \instruction{ajouter(laby.casesAccessibles, c2, temp)}
+    }
+\end{algorithme}
 \end{document}
-
