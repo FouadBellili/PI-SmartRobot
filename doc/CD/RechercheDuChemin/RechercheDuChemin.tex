@@ -20,8 +20,32 @@
      \instruction {ajouter(list0),(debut,h(start))
      \tantque {listO $\neq$ ListeVide()}
     {
-        \affecter{caseActuelle}{coûtMin(listO)}
+        \affecter{caseActuelle}{coutMin(listO)}
+        \sialorssinon{caseActuelle $=$ sortie}
+        	{// cas où la condition est remplie
+        		\retourner reconstruit(Précédent,caseActuelle)
+        	}
+        	{
+        		\affecter {voisins}{ObtenirVoisins(labyrinth,caseActuelle)}
+        		\pour {vois}{1}{longueur(voisins)}{}
+        		{
+        			\affecter{coutprovisoir}{caseActuelle[1]+fonctionHeuristique(vois)}
+        			\sialors{vois[1] $>$ coutprovisoir}
+        		
+        			{
+        			\instruction {ajouter(listO,caseActuelle)}
+        			\affecter {vois[1]}{coutprovisoir}
+        			\sialors{non(estPresent(listO,vois)}
+        			
+        				{
+        				\instruction {ajouter(listO,vois)}
+        				}
+        			}
+        		}
+        	
+        	}
     }
+    \retourner {pas de solution}
     }
 \end{algorithme}
 \end{document}

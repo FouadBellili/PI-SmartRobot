@@ -8,11 +8,21 @@
 
     \small
     \fonction
-    {fonctionHeuristique}
-    {case1 : \textbf{NNN},case2 : \textbf{NNN}}
-    {\textbf{NNN}}
-    {}
+    {coutMin}
+    {liste : \textbf{liste [1..MAX] de (NNN,NNN)}}
+    {\textbf{(NNN,NNN)}}
+    {Preconditions liste $\neq$ ListeVide()}
     {
+    \affecter {n}{longueur(liste})
+    \affecter {minimum}{ObtenirElement(liste,0)}
+    \pour {i}{1}{n}{}
+    	{
+    	\sialors{ ObtenirElement(liste,i)[1] $<$ minimum[1]}
+    		{
+    		\affecter{minimum}{liste[i]}
+    		}
+    	}
+    \retourner {minimum}
     }
 \end{algorithme}
 \end{document}
