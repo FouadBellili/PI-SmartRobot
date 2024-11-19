@@ -15,6 +15,8 @@
 
 \begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
 fonction DirectionCible(origine, cible: Entier): Direction
+
+Debut
     Si cible < origine - 1 alors
         retourner HAUT
     SinonSi cible = origine + 1 alors
@@ -24,51 +26,80 @@ fonction DirectionCible(origine, cible: Entier): Direction
     SinonSi cible > origine + 1 alors
         retourner BAS
     FinSi
-FinFonction
+Fin
 \end{lstlisting}
 
 \subsection*{Fonction \texttt{DirectionsToInstruction}}
 
 \begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
 fonction DirectionsToInstruction(directionEntree, directionSortie: Direction): Instruction
+
+Debut
     Cas
         Si directionEntree = directionSortie alors
             retourner Avancer
         SinonSi directionEntree = HAUT et directionSortie = GAUCHE alors
-            retourner GAUCHE
+            retourner Gauche
         SinonSi directionEntree = HAUT et directionSortie = DROITE alors
-            retourner DROITE
+            retourner Droite
         SinonSi directionEntree = GAUCHE et directionSortie = HAUT alors
-            retourner DROITE
+            retourner Droite
         SinonSi directionEntree = GAUCHE et directionSortie = BAS alors
-            retourner GAUCHE
+            retourner Gauche
         SinonSi directionEntree = DROITE et directionSortie = HAUT alors
-            retourner GAUCHE
+            retourner Gauche
         SinonSi directionEntree = DROITE et directionSortie = BAS alors
-            retourner DROITE
+            retourner Droite
         SinonSi directionEntree = BAS et directionSortie = GAUCHE alors
-            retourner DROITE
+            retourner Droite
         SinonSi directionEntree = BAS et directionSortie = DROITE alors
-            retourner GAUCHE
+            retourner Gauche
         SinonSi directionEntree = HAUT et directionSortie = BAS alors
-            retourner DEMI_TOUR
+            retourner Demi_tour
         SinonSi directionEntree = BAS et directionSortie = HAUT alors
-            retourner DEMI_TOUR
+            retourner Demi_tour
         SinonSi directionEntree = GAUCHE et directionSortie = DROITE alors
-            retourner DEMI_TOUR
+            retourner Demi_tour
         SinonSi directionEntree = DROITE et directionSortie = GAUCHE alors
-            retourner DEMI_TOUR
+            retourner Demi_tour
     FinCas
-FinFonction
+Fin
 \end{lstlisting}
 
 \subsection*{Fonction \texttt{DonneInstruction}}
 
 \begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
 fonction DonneInstruction(origine, cible: Entier; directionEntree: Direction): Instruction
-    directionSortie <- DirectionCible(origine, cible)  % Affectation de la direction
-    retourner DirectionsToInstruction(directionEntree, directionSortie)
-FinFonction
+
+Debut
+    directionSortie <- DirectionCible(origine, cible)
+    retourner DirectionsToInstruction(directionEntree, directionSortie)  
+Fin
+\end{lstlisting}
+
+\subsection*{Fonction \texttt{DonneInstruction}}
+
+\begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
+fonction generationDesOrdres (lab: Labyrinthe; directionEntree, directionSortie: Direction): File<Instruction>
+
+Declarations 
+	i:Naturel
+	chemin: File<NNN>
+	case_courante, case_sortie: NNN
+Debut
+	i <- 0
+	chemin <- RechercheDuChemin(lab)
+	case_sortie <- chemin[longueur(chemin)]
+	case_courante <- chemin[0]
+	
+		Tant que non(case_courante=case_sortie) faire
+			instructions[i] <- DonneInstruction(chemin[i], chemin[i+1], directionEntree)
+			i <- i+1
+			case_courante <- chemin[i]
+		FinTantque
+		
+	retourner instructions
+Fin
 \end{lstlisting}
 
 \end{document}

@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{algorithmeUTF8}
+
+\begin{document}
+
+\begin{algorithme}
+    \small
+    \fonctionAvecPreconditions
+    {casesAccessibles}
+    {labyrinthe : \textbf{Labyrinthe},case : \textbf{NNN}}
+    {\textbf{NNN}}
+    {case$\leq$largeur(labyrinthe)*hauteur(labyrinthe)}
+    {}
+    {\retourner{labyrinthe.cases[case]}
+    }
+\end{algorithme}
+
+\end{document}
