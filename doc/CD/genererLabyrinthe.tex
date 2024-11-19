@@ -1,0 +1,43 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+
+\begin{document}
+
+\section*{Fonction : générerLabyrinthe}
+
+\textbf{fonction générerLabyrinthe} (\textbf{E/S} largeur, hauteur, entrée, sortie : \textit{NNN}, file : \textit{File\textless connexions\textgreater}) : \textit{Labyrinthe}
+
+\subsection*{Préconditions :}
+\begin{itemize}
+    \item \( 0 \leq \text{entree} \leq \text{largeur} \times \text{hauteur} \)
+    \item  \( 0 \leq \text{sortie} \leq \text{largeur} \times \text{hauteur} \)
+    \item entrée =/= sortie
+\end{itemize}
+
+\subsection*{Déclaration :}
+\begin{itemize}
+    \item laby : \textit{Labyrinthe}
+    \item connexions : \textit{Liste\textless NNN\textgreater}
+    \item case1, case2 : \textit{NNN}
+\end{itemize}
+
+\subsection*{Début :}
+\begin{description}
+    \item laby $\gets$ labyrinthe(largeur, hauteur, entrée, sortie) \hfill \textit{// Initialisation du labyrinthe}
+    \item \textbf{Tant que} non(estVide(file)) \textbf{faire} :
+    \begin{description}
+        \item connexions $\gets$ obtenirElement(file) \hfill \textit{// Extraire les cases de la connexion}
+        \item case1 $\gets$ obtenirElement(connexions, 1)
+        \item case2 $\gets$ obtenirElement(connexions, 2)
+        \item casserMur(case1, case2, laby) \hfill \textit{// Supprimer le mur entre les cases 1 et 2}
+        \item defiler(file) \hfill \textit{// Supprimer la connexion précédente de la file}
+    \end{description}
+    \item \textbf{Fin Tant que}
+    \item \textbf{Retourner} laby
+\end{description}
+
+\textbf{Fin}
+
+\end{document}
+
+
