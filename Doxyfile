@@ -1,0 +1,22 @@
+# Fichiers d'entrée
+INPUT = ./code/robot/include ./code/robot/src ./mainpage.md
+
+# Activer les diagrammes (facultatif)
+HAVE_DOT = YES
+
+# Extraction de la documentation de toutes les entités
+EXTRACT_ALL = YES
+
+# Inclure les membres privés et protégés
+EXTRACT_PRIVATE = YES
+EXTRACT_PROTECTED = YES
+
+# Format des fichiers sources
+FILE_PATTERNS = *.c *.h
+
+# Encoder les fichiers source en UTF-8
+INPUT_ENCODING = UTF-8
+
+# Ne pas masquer d'informations
+QUIET = NO
+

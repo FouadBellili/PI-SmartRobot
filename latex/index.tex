@@ -1,0 +1,16 @@
+\chapter{Documentation du Projet Robot}
+\hypertarget{index}{}\label{index}\index{Documentation du Projet Robot@{Documentation du Projet Robot}}
+\hypertarget{index_intro_sec}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{index_intro_sec}
+Ce projet permet de contrôler un robot équipé de moteurs et d\textquotesingle{}un capteur à ultrasons. Vous trouverez ici la documentation complète du code source.\hypertarget{index_files_sec}{}\doxysection{\texorpdfstring{Fichiers principaux}{Fichiers principaux}}\label{index_files_sec}
+
+\begin{DoxyItemize}
+\item \href{moteurs_8h.html}{\texttt{ moteurs.\+h}} \+: Définitions et fonctions pour contrôler les moteurs.
+\item \href{ultraSound_8h.html}{\texttt{ ultra\+Sound.\+h}} \+: Définitions et fonctions pour utiliser le capteur à ultrasons.
+\item \href{lineFollower_8h.html}{\texttt{ line\+Follower.\+h}} \+: Définitions et fonction pour utilise les suiveurs de ligne
+\end{DoxyItemize}\hypertarget{index_usage_sec}{}\doxysection{\texorpdfstring{Instructions}{Instructions}}\label{index_usage_sec}
+
+\begin{DoxyEnumerate}
+\item Initialisez les moteurs avec {\ttfamily \doxylink{moteurs_8h_a88843ded7bf81d8ad431a927bc0ed7b5}{init\+Moteurs()}}.
+\item Utilisez {\ttfamily \doxylink{moteurs_8h_af5def91fd6505237a673ecc3de9ff112}{avancer()}}, {\ttfamily \doxylink{moteurs_8h_a0d073e32dbfbd51c1a6fdd7eb8237fb4}{reculer()}}, etc., pour contrôler le robot.
+\item Mesurez la distance avec {\ttfamily \doxylink{group__Ultrasons_gab5a359558fac39012fdbbee587b78e80}{ULTRASOUND\+\_\+dis\+Measure()}}. 
+\end{DoxyEnumerate}

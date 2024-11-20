@@ -1,0 +1,78 @@
+\doxysection{Capteur à Ultrasons}
+\hypertarget{group__Ultrasons}{}\label{group__Ultrasons}\index{Capteur à Ultrasons@{Capteur à Ultrasons}}
+
+
+Fonctions pour mesurer des distances avec le capteur.  
+
+
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__Ultrasons_ga0696356856d2c4c06baf7c75185dc033}{ULTRA\+\_\+\+TRIG}}~4
+\begin{DoxyCompactList}\small\item\em Broche de déclenchement du capteur à ultrasons. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__Ultrasons_ga98e32a6646e6acde0d53be12068049da}{ULTRA\+\_\+\+ECHO}}~5
+\begin{DoxyCompactList}\small\item\em Broche d\textquotesingle{}écho du capteur à ultrasons. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{group__Ultrasons_ga6bb43de35cad24ee981623fbbaf2fba8}{ULTRASOUND\+\_\+init}} ()
+\begin{DoxyCompactList}\small\item\em Initialise le capteur à ultrasons. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{group__Ultrasons_gab5a359558fac39012fdbbee587b78e80}{ULTRASOUND\+\_\+dis\+Measure}} (void)
+\begin{DoxyCompactList}\small\item\em Mesure la distance avec le capteur à ultrasons. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Fonctions pour mesurer des distances avec le capteur. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{group__Ultrasons_ga98e32a6646e6acde0d53be12068049da}\label{group__Ultrasons_ga98e32a6646e6acde0d53be12068049da} 
+\index{Capteur à Ultrasons@{Capteur à Ultrasons}!ULTRA\_ECHO@{ULTRA\_ECHO}}
+\index{ULTRA\_ECHO@{ULTRA\_ECHO}!Capteur à Ultrasons@{Capteur à Ultrasons}}
+\doxysubsubsection{\texorpdfstring{ULTRA\_ECHO}{ULTRA\_ECHO}}
+{\footnotesize\ttfamily \#define ULTRA\+\_\+\+ECHO~5}
+
+
+
+Broche d\textquotesingle{}écho du capteur à ultrasons. 
+
+Cette broche est utilisée pour recevoir le signal de retour du capteur, permettant de mesurer la distance. \Hypertarget{group__Ultrasons_ga0696356856d2c4c06baf7c75185dc033}\label{group__Ultrasons_ga0696356856d2c4c06baf7c75185dc033} 
+\index{Capteur à Ultrasons@{Capteur à Ultrasons}!ULTRA\_TRIG@{ULTRA\_TRIG}}
+\index{ULTRA\_TRIG@{ULTRA\_TRIG}!Capteur à Ultrasons@{Capteur à Ultrasons}}
+\doxysubsubsection{\texorpdfstring{ULTRA\_TRIG}{ULTRA\_TRIG}}
+{\footnotesize\ttfamily \#define ULTRA\+\_\+\+TRIG~4}
+
+
+
+Broche de déclenchement du capteur à ultrasons. 
+
+Cette broche est utilisée pour envoyer le signal de déclenchement au capteur. 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{group__Ultrasons_gab5a359558fac39012fdbbee587b78e80}\label{group__Ultrasons_gab5a359558fac39012fdbbee587b78e80} 
+\index{Capteur à Ultrasons@{Capteur à Ultrasons}!ULTRASOUND\_disMeasure@{ULTRASOUND\_disMeasure}}
+\index{ULTRASOUND\_disMeasure@{ULTRASOUND\_disMeasure}!Capteur à Ultrasons@{Capteur à Ultrasons}}
+\doxysubsubsection{\texorpdfstring{ULTRASOUND\_disMeasure()}{ULTRASOUND\_disMeasure()}}
+{\footnotesize\ttfamily float ULTRASOUND\+\_\+dis\+Measure (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Mesure la distance avec le capteur à ultrasons. 
+
+Cette fonction déclenche le capteur à ultrasons et calcule la distance en fonction du temps pris par le signal pour revenir.
+
+\begin{DoxyReturn}{Returns}
+La distance mesurée en centimètres (type {\ttfamily float}). 
+\end{DoxyReturn}
+\Hypertarget{group__Ultrasons_ga6bb43de35cad24ee981623fbbaf2fba8}\label{group__Ultrasons_ga6bb43de35cad24ee981623fbbaf2fba8} 
+\index{Capteur à Ultrasons@{Capteur à Ultrasons}!ULTRASOUND\_init@{ULTRASOUND\_init}}
+\index{ULTRASOUND\_init@{ULTRASOUND\_init}!Capteur à Ultrasons@{Capteur à Ultrasons}}
+\doxysubsubsection{\texorpdfstring{ULTRASOUND\_init()}{ULTRASOUND\_init()}}
+{\footnotesize\ttfamily void ULTRASOUND\+\_\+init (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Initialise le capteur à ultrasons. 
+
+Configure les broches TRIG et ECHO nécessaires pour le fonctionnement du capteur à ultrasons. 
