@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Project: mainpage</title>
+<title>My Project: &lt;strong&gt;Documentation du Projet Robot&lt;/strong&gt;</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -69,10 +69,55 @@ $(function() {
 
 </div><!-- top -->
 <div><div class="header">
-  <div class="headertitle"><div class="title">mainpage</div></div>
+  <div class="headertitle"><div class="title">&lt;strong&gt;Documentation du Projet Robot&lt;/strong&gt;</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>/*! </p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md0"></a> </p><hr  />
+<h1><a class="anchor" id="autotoc_md2"></a>
+&lt;strong&gt;Introduction&lt;/strong&gt;</h1>
+<p>L’objectif de ce projet d’intégration est de concevoir un robot capable de sortir le plus rapidement possible d’un labyrinthe de forme « carré ». Pour ce faire, le robot suit une ligne tracée au sol pour se guider. Au départ, le robot est toujours positionné face à la porte d’entrée du labyrinthe, parfaitement aligné sur la ligne de guidage.</p>
+<hr  />
+<h1><a class="anchor" id="autotoc_md4"></a>
+&lt;strong&gt;Participants&lt;/strong&gt;</h1>
+<ul>
+<li><a href="https://gitlab.insa-rouen.fr/pfougeray">@pfougeray</a></li>
+<li><a href="https://gitlab.insa-rouen.fr/kelgueddari">@kelgueddari</a></li>
+<li><a href="https://gitlab.insa-rouen.fr/rbonhomme">@rbonhomme</a></li>
+<li><a href="https://gitlab.insa-rouen.fr/yguenegou">@yguenegou</a></li>
+<li><a href="https://gitlab.insa-rouen.fr/fbellili">@fbellili</a></li>
+</ul>
+<hr  />
+<h1><a class="anchor" id="autotoc_md6"></a>
+&lt;strong&gt;Fichiers Principaux&lt;/strong&gt;</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b><a href="moteurs_8h.html">moteurs.h</a></b>   </td><td class="markdownTableBodyNone">Définitions et fonctions pour contrôler les moteurs.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b><a href="ultraSound_8h.html">ultraSound.h</a></b>   </td><td class="markdownTableBodyNone">Définitions et fonctions pour utiliser le capteur à ultrasons.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b><a href="lineFollower_8h.html">lineFollower.h</a></b>   </td><td class="markdownTableBodyNone">Définitions et fonctions pour utiliser les suiveurs de ligne.   </td></tr>
+</table>
+<hr  />
+<h1><a class="anchor" id="autotoc_md8"></a>
+&lt;strong&gt;Instructions d'Utilisation&lt;/strong&gt;</h1>
+<ol type="1">
+<li><b>Initialisez les moteurs</b> : Utilisez la fonction <code><a class="el" href="moteurs_8h.html#a88843ded7bf81d8ad431a927bc0ed7b5">initMoteurs()</a></code> pour configurer les moteurs du robot.</li>
+<li><b>Contrôlez le robot</b> : Commandez les mouvements du robot avec des fonctions comme <code><a class="el" href="moteurs_8h.html#af5def91fd6505237a673ecc3de9ff112">avancer()</a></code> ou <code><a class="el" href="moteurs_8h.html#a0d073e32dbfbd51c1a6fdd7eb8237fb4">reculer()</a></code>.</li>
+<li><b>Mesurez les distances</b> : Employez <code><a class="el" href="group__Ultrasons.html#gab5a359558fac39012fdbbee587b78e80" title="Mesure la distance avec le capteur à ultrasons.">ULTRASOUND_disMeasure()</a></code> pour obtenir la distance d’un obstacle avec le capteur à ultrasons.</li>
+</ol>
+<hr  />
+<h1><a class="anchor" id="autotoc_md10"></a>
+&lt;strong&gt;Conventions de Nommage&lt;/strong&gt;</h1>
+<h2><a class="anchor" id="autotoc_md11"></a>
+&lt;strong&gt;Variables&lt;/strong&gt;</h2>
+<ul>
+<li><b>Langue</b> : Anglais</li>
+<li><b>Style</b> : <code>camelCase</code></li>
+<li><b>Exemple</b> : <div class="fragment"><div class="line">anAmazingVariable</div>
+</div><!-- fragment --> </li>
+</ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 <!-- start footer part -->

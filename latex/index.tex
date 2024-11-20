@@ -1,16 +1,63 @@
 \chapter{Documentation du Projet Robot}
 \hypertarget{index}{}\label{index}\index{Documentation du Projet Robot@{Documentation du Projet Robot}}
-\hypertarget{index_intro_sec}{}\doxysection{\texorpdfstring{Introduction}{Introduction}}\label{index_intro_sec}
-Ce projet permet de contrôler un robot équipé de moteurs et d\textquotesingle{}un capteur à ultrasons. Vous trouverez ici la documentation complète du code source.\hypertarget{index_files_sec}{}\doxysection{\texorpdfstring{Fichiers principaux}{Fichiers principaux}}\label{index_files_sec}
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md1}{}\doxysubsection{\texorpdfstring{Introduction}{Introduction}}\label{index_autotoc_md1}
+L’objectif de ce projet d’intégration est de concevoir un robot capable de sortir le plus rapidement possible d’un labyrinthe de forme « carré ». Pour ce faire, le robot suit une ligne tracée au sol pour se guider. Au départ, le robot est toujours positionné face à la porte d’entrée du labyrinthe, parfaitement aligné sur la ligne de guidage.
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md3}{}\doxysubsection{\texorpdfstring{Participants}{Participants}}\label{index_autotoc_md3}
 
 \begin{DoxyItemize}
-\item \href{moteurs_8h.html}{\texttt{ moteurs.\+h}} \+: Définitions et fonctions pour contrôler les moteurs.
-\item \href{ultraSound_8h.html}{\texttt{ ultra\+Sound.\+h}} \+: Définitions et fonctions pour utiliser le capteur à ultrasons.
-\item \href{lineFollower_8h.html}{\texttt{ line\+Follower.\+h}} \+: Définitions et fonction pour utilise les suiveurs de ligne
-\end{DoxyItemize}\hypertarget{index_usage_sec}{}\doxysection{\texorpdfstring{Instructions}{Instructions}}\label{index_usage_sec}
+\item \href{https://gitlab.insa-rouen.fr/pfougeray}{\texttt{ @pfougeray}}
+\item \href{https://gitlab.insa-rouen.fr/kelgueddari}{\texttt{ @kelgueddari}}
+\item \href{https://gitlab.insa-rouen.fr/rbonhomme}{\texttt{ @rbonhomme}}
+\item \href{https://gitlab.insa-rouen.fr/yguenegou}{\texttt{ @yguenegou}}
+\item \href{https://gitlab.insa-rouen.fr/fbellili}{\texttt{ @fbellili}}
+\end{DoxyItemize}
 
-\begin{DoxyEnumerate}
-\item Initialisez les moteurs avec {\ttfamily \doxylink{moteurs_8h_a88843ded7bf81d8ad431a927bc0ed7b5}{init\+Moteurs()}}.
-\item Utilisez {\ttfamily \doxylink{moteurs_8h_af5def91fd6505237a673ecc3de9ff112}{avancer()}}, {\ttfamily \doxylink{moteurs_8h_a0d073e32dbfbd51c1a6fdd7eb8237fb4}{reculer()}}, etc., pour contrôler le robot.
-\item Mesurez la distance avec {\ttfamily \doxylink{group__Ultrasons_gab5a359558fac39012fdbbee587b78e80}{ULTRASOUND\+\_\+dis\+Measure()}}. 
-\end{DoxyEnumerate}
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md5}{}\doxysubsection{\texorpdfstring{Fichiers Principaux}{Fichiers Principaux}}\label{index_autotoc_md5}
+\tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{2}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Fichier   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Description    }\\\cline{1-2}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Fichier   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Description    }\\\cline{1-2}
+\endhead
+{\bfseries{\href{moteurs_8h.html}{\texttt{ moteurs.\+h}}}}   &Définitions et fonctions pour contrôler les moteurs.    \\\cline{1-2}
+{\bfseries{\href{ultraSound_8h.html}{\texttt{ ultra\+Sound.\+h}}}}   &Définitions et fonctions pour utiliser le capteur à ultrasons.    \\\cline{1-2}
+{\bfseries{\href{lineFollower_8h.html}{\texttt{ line\+Follower.\+h}}}}   &Définitions et fonctions pour utiliser les suiveurs de ligne.   \\\cline{1-2}
+\end{longtabu}
+
+
+\DoxyHorRuler{0}
+\hypertarget{index_autotoc_md7}{}\doxysubsection{\texorpdfstring{Conventions de Nommage}{Conventions de Nommage}}\label{index_autotoc_md7}
+\hypertarget{index_autotoc_md8}{}\doxysubsubsection{\texorpdfstring{Variables}{Variables}}\label{index_autotoc_md8}
+
+\begin{DoxyItemize}
+\item Langue \+: Anglais
+\item Style \+: {\ttfamily camel\+Case}
+\item Exemple \+: an\+Amazing\+Variable
+\end{DoxyItemize}\hypertarget{index_autotoc_md9}{}\doxysubsubsection{\texorpdfstring{Fonctions}{Fonctions}}\label{index_autotoc_md9}
+
+\begin{DoxyItemize}
+\item Langue \+: Anglais
+\item Style \+: Commence par une minuscule, camel\+Case
+\item Préfixe \+: Nom du fichier d’origine
+\item Exemple \+: FILENAME\+\_\+an\+Amazing\+Function
+\end{DoxyItemize}\hypertarget{index_autotoc_md10}{}\doxysubsubsection{\texorpdfstring{Types}{Types}}\label{index_autotoc_md10}
+
+\begin{DoxyItemize}
+\item Langue \+: Anglais
+\item Style \+: Commence par une majuscule, camel\+Case
+\item Exemple \+: An\+Amazing\+Type
+\end{DoxyItemize}\hypertarget{index_autotoc_md11}{}\doxysubsubsection{\texorpdfstring{Constantes}{Constantes}}\label{index_autotoc_md11}
+
+\begin{DoxyItemize}
+\item Langue \+: Anglais
+\item Style \+: MAJUSCULES, séparées par des \+\_\+
+\item Exemple \+: AN\+\_\+\+AMAZING\+\_\+\+CONSTANT 
+\end{DoxyItemize}

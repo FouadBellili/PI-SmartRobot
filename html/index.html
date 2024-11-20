@@ -72,23 +72,65 @@ $(function() {
   <div class="headertitle"><div class="title">Documentation du Projet Robot </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1><a class="anchor" id="intro_sec"></a>
-Introduction</h1>
-<p>Ce projet permet de contrôler un robot équipé de moteurs et d'un capteur à ultrasons. Vous trouverez ici la documentation complète du code source.</p>
-<h1><a class="anchor" id="files_sec"></a>
-Fichiers principaux</h1>
+<div class="textblock"><hr  />
+<h2><a class="anchor" id="autotoc_md1"></a>
+Introduction</h2>
+<p>L’objectif de ce projet d’intégration est de concevoir un robot capable de sortir le plus rapidement possible d’un labyrinthe de forme « carré ». Pour ce faire, le robot suit une ligne tracée au sol pour se guider. Au départ, le robot est toujours positionné face à la porte d’entrée du labyrinthe, parfaitement aligné sur la ligne de guidage.</p>
+<hr  />
+<h2><a class="anchor" id="autotoc_md3"></a>
+Participants</h2>
 <ul>
-<li><a href="moteurs_8h.html">moteurs.h</a> : Définitions et fonctions pour contrôler les moteurs.</li>
-<li><a href="ultraSound_8h.html">ultraSound.h</a> : Définitions et fonctions pour utiliser le capteur à ultrasons.</li>
-<li><a href="lineFollower_8h.html">lineFollower.h</a> : Définitions et fonction pour utilise les suiveurs de ligne</li>
+<li><a href="https://gitlab.insa-rouen.fr/pfougeray">@pfougeray</a></li>
+<li><a href="https://gitlab.insa-rouen.fr/kelgueddari">@kelgueddari</a></li>
+<li><a href="https://gitlab.insa-rouen.fr/rbonhomme">@rbonhomme</a></li>
+<li><a href="https://gitlab.insa-rouen.fr/yguenegou">@yguenegou</a></li>
+<li><a href="https://gitlab.insa-rouen.fr/fbellili">@fbellili</a></li>
 </ul>
-<h1><a class="anchor" id="usage_sec"></a>
-Instructions</h1>
-<ol type="1">
-<li>Initialisez les moteurs avec <code><a class="el" href="moteurs_8h.html#a88843ded7bf81d8ad431a927bc0ed7b5">initMoteurs()</a></code>.</li>
-<li>Utilisez <code><a class="el" href="moteurs_8h.html#af5def91fd6505237a673ecc3de9ff112">avancer()</a></code>, <code><a class="el" href="moteurs_8h.html#a0d073e32dbfbd51c1a6fdd7eb8237fb4">reculer()</a></code>, etc., pour contrôler le robot.</li>
-<li>Mesurez la distance avec <code><a class="el" href="group__Ultrasons.html#gab5a359558fac39012fdbbee587b78e80" title="Mesure la distance avec le capteur à ultrasons.">ULTRASOUND_disMeasure()</a></code>. </li>
-</ol>
+<hr  />
+<h2><a class="anchor" id="autotoc_md5"></a>
+Fichiers Principaux</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Fichier   </th><th class="markdownTableHeadNone">Description    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b><a href="moteurs_8h.html">moteurs.h</a></b>   </td><td class="markdownTableBodyNone">Définitions et fonctions pour contrôler les moteurs.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b><a href="ultraSound_8h.html">ultraSound.h</a></b>   </td><td class="markdownTableBodyNone">Définitions et fonctions pour utiliser le capteur à ultrasons.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b><a href="lineFollower_8h.html">lineFollower.h</a></b>   </td><td class="markdownTableBodyNone">Définitions et fonctions pour utiliser les suiveurs de ligne.   </td></tr>
+</table>
+<hr  />
+<h2><a class="anchor" id="autotoc_md7"></a>
+Conventions de Nommage</h2>
+<h3><a class="anchor" id="autotoc_md8"></a>
+Variables</h3>
+<ul>
+<li>Langue : Anglais</li>
+<li>Style : <code>camelCase</code></li>
+<li>Exemple : anAmazingVariable</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md9"></a>
+Fonctions</h3>
+<ul>
+<li>Langue : Anglais</li>
+<li>Style : Commence par une minuscule, camelCase</li>
+<li>Préfixe : Nom du fichier d’origine</li>
+<li>Exemple : FILENAME_anAmazingFunction</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md10"></a>
+Types</h3>
+<ul>
+<li>Langue : Anglais</li>
+<li>Style : Commence par une majuscule, camelCase</li>
+<li>Exemple : AnAmazingType</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md11"></a>
+Constantes</h3>
+<ul>
+<li>Langue : Anglais</li>
+<li>Style : MAJUSCULES, séparées par des _</li>
+<li>Exemple : AN_AMAZING_CONSTANT </li>
+</ul>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 <!-- start footer part -->
