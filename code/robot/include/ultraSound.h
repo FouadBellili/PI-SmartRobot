@@ -19,7 +19,7 @@
  *
  * Cette broche est utilisée pour envoyer le signal de déclenchement au capteur.
  */
-#define ULTRA_TRIG 4
+#define ULTRA_TRIG 5
 
 /**
  * @def ULTRA_ECHO
@@ -28,7 +28,7 @@
  * Cette broche est utilisée pour recevoir le signal de retour du capteur,
  * permettant de mesurer la distance.
  */
-#define ULTRA_ECHO 5
+#define ULTRA_ECHO 6
 
 /**
  * @brief Initialise le capteur à ultrasons.
