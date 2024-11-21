@@ -1,7 +1,7 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{amsfonts}
-\usepackage{algorithmeUTF8}
+\usepackage{algorithme}
 
 \begin{document}
 \begin{algorithme}
@@ -12,7 +12,7 @@
     {case1 : \textbf{NNN},case2 : \textbf{NNN}}
     {\textbf{NNN}}
     {}
-    { // Calcul des coordonnees pour calculer la distance de Manhattan
+    { \remarque{On utilise ici la distnace de Manhattan mais on peux aussi une autre distance comme la distance euclidienne}
      \affecter {hauteur}{labyrinthe.hauteur}
      \affecter {largeur}{labyrinthe.largeur}
      \affecter {x1}{case1 mod largeur}
@@ -21,5 +21,6 @@
      \affecter {y2}{case2 mod hauteur}
      \retourner {abs(x1 $-$ x2) $+$ abs(y1 $-$ y2)}
     }
+    
 \end{algorithme}
 \end{document}

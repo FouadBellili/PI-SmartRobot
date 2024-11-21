@@ -1,7 +1,7 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{amsfonts}
-\usepackage{algorithmeUTF8}
+\usepackage{algorithme}
 
 \begin{document}
 
@@ -12,21 +12,21 @@
     {labyrinthe : \textbf{Labyrinthe}}
     {\textbf{file<NNN>}}
     {}
-    { //initialisation de la fonction 
+    {
      \affecter {sortie}{labyrinthe.caseDeSortie}
      \affecter {debut}{labyrinthe.caseDentree}
      \affecter {Précedant}{ListeVide()}
      \affecter {listO}{ListeVide()}
-     \instruction {ajouter(list0),(debut,h(start))
+     \instruction {ajouter(listO),(debut,h(start))
      \tantque {listO $\neq$ ListeVide()}
     {
         \affecter{caseActuelle}{coutMin(listO)}
-        \sialorssinon{caseActuelle $=$ sortie}
-        	{// cas où la condition est remplie
+        \sialorssinon{caseActuelle[0] $=$ sortie}
+        	{
         		\retourner reconstruit(Précédent,caseActuelle)
         	}
         	{
-        		\affecter {voisins}{ObtenirVoisins(labyrinth,caseActuelle)}
+        		\affecter {voisins}{ObtenirVoisins(labyrinth,caseActuelle[0])}
         		\pour {vois}{1}{longueur(voisins)}{}
         		{
         			\affecter{coutprovisoir}{caseActuelle[1]+fonctionHeuristique(vois)}
