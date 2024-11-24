@@ -1,7 +1,7 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{amsfonts}
-\usepackage{algorithme}
+\usepackage{algorithmeUTF8}
 
 \begin{document}
 
@@ -10,33 +10,31 @@
     \fonction
     {RechercheDuChemin}
     {labyrinthe : \textbf{Labyrinthe}}
-    {\textbf{file<NNN>}}
-    {}
+    {\textbf{file$<$NNN$>$}}
+    {precond abc}
     {
      \affecter {sortie}{labyrinthe.caseDeSortie}
      \affecter {debut}{labyrinthe.caseDentree}
      \affecter {Précedant}{ListeVide()}
      \affecter {listO}{ListeVide()}
-     \instruction {ajouter(listO),(debut,h(start))
+     \instruction {ajouter(listO),(debut,h(start))}
      \tantque {listO $\neq$ ListeVide()}
     {
         \affecter{caseActuelle}{coutMin(listO)}
-        \sialorssinon{caseActuelle[0] $=$ sortie}
+        \sialorssinon{caseActuelle$[0]$ $=$ sortie}
         	{
-        		\retourner reconstruit(Précédent,caseActuelle)
+        		\retourner {reconstruit(Précédent,caseActuelle)}
         	}
         	{
         		\affecter {voisins}{ObtenirVoisins(labyrinth,caseActuelle[0])}
         		\pour {vois}{1}{longueur(voisins)}{}
         		{
-        			\affecter{coutprovisoir}{caseActuelle[1]+fonctionHeuristique(vois)}
-        			\sialors{vois[1] $>$ coutprovisoir}
-        		
+        			\affecter{coutprovisoir}{caseActuelle$[1]$ $+$ fonctionHeuristique(vois)}
+        			\sialors{vois$[1]$ $>$ coutprovisoir}
         			{
         			\instruction {ajouter(listO,caseActuelle)}
-        			\affecter {vois[1]}{coutprovisoir}
+        			\affecter {vois$[1]$}{coutprovisoir}
         			\sialors{non(estPresent(listO,vois)}
-        			
         				{
         				\instruction {ajouter(listO,vois)}
         				}
