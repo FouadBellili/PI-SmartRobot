@@ -3,15 +3,15 @@
 #include "labyrinthe.h"
 
 Labyrinthe genererLabyrinthe(int largeur, int hauteur, int entree, int sortie, Connexion *file, int tailleFile) {
-    Labyrinthe laby = labyrinthe(largeur, hauteur, entree, sortie); // Initialisation du labyrinthe
+    Labyrinthe laby = labyrinthe(largeur, hauteur, caseDEntree, caseDeSortie); // Initialisation du labyrinthe
 
     while (!estVide(tailleFile)) {
         // Obtenir les connexions
         Connexion connexions = obtenirElement(file, 0);
 
         // Récupérer case1 et case2
-        int case1 = connexions.case1;
-        int case2 = connexions.case2;
+	
+	// a voir avec la structure case dans le .h
 
         // Supprimer le mur entre case1 et case2
         casserMur(case1, case2, &laby);
