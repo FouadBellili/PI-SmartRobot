@@ -2,108 +2,98 @@
 #include <wiringPi.h>
 #include <stdio.h>
 
+/**
+ * @brief Initialise les moteurs en configurant les broches comme sorties et en réglant l'état initial à l'arrêt.
+ */
 void initMotors() {
     wiringPiSetupGpio();
-    pinMode(MOTEUR1_EN, PWM_OUTPUT);
-    pinMode(MOTEUR1_IN1, OUTPUT);
-    pinMode(MOTEUR1_IN2, OUTPUT);
+    pinMode(MOTOR1_EN, PWM_OUTPUT);
+    pinMode(MOTOR1_IN1, OUTPUT);
+    pinMode(MOTOR1_IN2, OUTPUT);
 
-    pinMode(MOTEUR2_EN, PWM_OUTPUT);
-    pinMode(MOTEUR2_IN1, OUTPUT);
-    pinMode(MOTEUR2_IN2, OUTPUT);
+    pinMode(MOTOR2_EN, PWM_OUTPUT);
+    pinMode(MOTOR2_IN1, OUTPUT);
+    pinMode(MOTOR2_IN2, OUTPUT);
     
-    digitalWrite(MOTEUR1_IN1, LOW); // initialisation a l'arret
-    digitalWrite(MOTEUR1_IN2, LOW);
-    digitalWrite(MOTEUR2_IN1, LOW);
-    digitalWrite(MOTEUR2_IN2, LOW);
+    digitalWrite(MOTOR1_IN1, LOW); // Initialisation à l'arrêt
+    digitalWrite(MOTOR1_IN2, LOW);
+    digitalWrite(MOTOR2_IN1, LOW);
+    digitalWrite(MOTOR2_IN2, LOW);
 
-    pwmWrite(MOTEUR1_EN, 0);
-    pwmWrite(MOTEUR2_EN, 0);
+    pwmWrite(MOTOR1_EN, 0);
+    pwmWrite(MOTOR2_EN, 0);
 }
 
-void avancer(int vitesse) {
-    digitalWrite(MOTEUR1_IN1, HIGH);
-    digitalWrite(MOTEUR1_IN2, LOW);
-    pwmWrite(MOTEUR1_EN, vitesse); // vitesse entre 0 et 1024
+/**
+ * @brief Fait avancer les deux moteurs à une vitesse donnée.
+ * 
+ * @param speed Vitesse des moteurs (valeur entre 0 et 1024).
+ */
+void moveForward(int speed) {
+    digitalWrite(MOTOR1_IN1, HIGH);
+    digitalWrite(MOTOR1_IN2, LOW);
+    pwmWrite(MOTOR1_EN, speed); // Vitesse entre 0 et 1024
 
-    digitalWrite(MOTEUR2_IN1, HIGH);
-    digitalWrite(MOTEUR2_IN2, LOW);
-    pwmWrite(MOTEUR2_EN, vitesse);
+    digitalWrite(MOTOR2_IN1, HIGH);
+    digitalWrite(MOTOR2_IN2, LOW);
+    pwmWrite(MOTOR2_EN, speed);
 }
 
-void reculer(int vitesse) {
-    digitalWrite(MOTEUR1_IN1, LOW);
-    digitalWrite(MOTEUR1_IN2, HIGH);
-    pwmWrite(MOTEUR1_EN, vitesse);
+/**
+ * @brief Fait reculer les deux moteurs à une vitesse donnée.
+ * 
+ * @param speed Vitesse des moteurs (valeur entre 0 et 1024).
+ */
+void moveBackward(int speed) {
+    digitalWrite(MOTOR1_IN1, LOW);
+    digitalWrite(MOTOR1_IN2, HIGH);
+    pwmWrite(MOTOR1_EN, speed);
 
-    digitalWrite(MOTEUR2_IN1, LOW);
-    digitalWrite(MOTEUR2_IN2, HIGH);
-    pwmWrite(MOTEUR2_EN, vitesse);
+    digitalWrite(MOTOR2_IN1, LOW);
+    digitalWrite(MOTOR2_IN2, HIGH);
+    pwmWrite(MOTOR2_EN, speed);
 }
 
-void arreter() {
-    digitalWrite(MOTEUR1_IN1, LOW);
-    digitalWrite(MOTEUR1_IN2, LOW);
-    pwmWrite(MOTEUR1_EN, 0);
+/**
+ * @brief Arrête immédiatement les deux moteurs.
+ */
+void stopMotors() {
+    digitalWrite(MOTOR1_IN1, LOW);
+    digitalWrite(MOTOR1_IN2, LOW);
+    pwmWrite(MOTOR1_EN, 0);
 
-    digitalWrite(MOTEUR2_IN1, LOW);
-    digitalWrite(MOTEUR2_IN2, LOW);
-    pwmWrite(MOTEUR2_EN, 0);
+    digitalWrite(MOTOR2_IN1, LOW);
+    digitalWrite(MOTOR2_IN2, LOW);
+    pwmWrite(MOTOR2_EN, 0);
 }
 
-void tournerGauche(int vitesse) {
-  digitalWrite(MOTEUR1_IN1, LOW); // arrete le moteur droit 
-    digitalWrite(MOTEUR1_IN2, LOW);
-    pwmWrite(MOTEUR1_EN, 0);
+/**
+ * @brief Effectue un virage vers la gauche en arrêtant le moteur droit et en faisant avancer le moteur gauche.
+ * 
+ * @param speed Vitesse à laquelle effectuer le virage (valeur entre 0 et 1024).
+ */
+void turnLeft(int speed) {
+    digitalWrite(MOTOR1_IN1, LOW); // Arrête le moteur droit
+    digitalWrite(MOTOR1_IN2, LOW);
+    pwmWrite(MOTOR1_EN, 0);
 
-    digitalWrite(MOTEUR2_IN1, HIGH);
-    digitalWrite(MOTEUR2_IN2, LOW);
-    pwmWrite(MOTEUR2_EN, vitesse);
+    digitalWrite(MOTOR2_IN1, HIGH);
+    digitalWrite(MOTOR2_IN2, LOW);
+    pwmWrite(MOTOR2_EN, speed);
 }
 
-void tournerDroite(int vitesse) {
-    digitalWrite(MOTEUR1_IN1, HIGH);
-    digitalWrite(MOTEUR1_IN2, LOW);
-    pwmWrite(MOTEUR1_EN, vitesse);
+/**
+ * @brief Effectue un virage vers la droite en arrêtant le moteur gauche et en faisant avancer le moteur droit.
+ * 
+ * @param speed Vitesse à laquelle effectuer le virage (valeur entre 0 et 1024).
+ */
+void turnRight(int speed) {
+    digitalWrite(MOTOR1_IN1, HIGH);
+    digitalWrite(MOTOR1_IN2, LOW);
+    pwmWrite(MOTOR1_EN, speed);
 
-    digitalWrite(MOTEUR2_IN1, LOW); // arrete le moteur gauche
-    digitalWrite(MOTEUR2_IN2, LOW);
-    pwmWrite(MOTEUR2_EN, 0);
+    digitalWrite(MOTOR2_IN1, LOW); // Arrête le moteur gauche
+    digitalWrite(MOTOR2_IN2, LOW);
+    pwmWrite(MOTOR2_EN, 0);
 }
-
-int main() {
-    initMoteurs();
-
-    // Test de déplacement vers l'avant
-    avancer(256); // 25% vitesse maximale
-    delay(2000);  //  2 secondes
-
-    avancer(512); // 50% de la vitesse maximale)
-    delay(2000);  
-
-    avancer(1023); // pleine vitesse
-    delay(2000);   
-
-    // Test de freinage
-    arreter();
-    delay(1000); // 
-
-    // Test de recul
-    reculer(512); // vitesse moyenne
-    delay(2000);
-
-    // Test tourner à gauche
-    tournerGauche(512);
-    delay(1000);
-
-    // Test tourner à droite
-    tournerDroite(512);
-    delay(1000);
-
-    // Arrêt final
-    arreter();
-    return 0;
-}
-
-
 
