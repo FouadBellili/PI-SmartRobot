@@ -1,20 +1,53 @@
-#ifndef MOTEURS_H
-#define MOTEURS_H
+#ifndef MOTORS_H
+#define MOTORS_H
 
-#define MOTEUR1_EN 12
-#define MOTEUR1_IN1 17
-#define MOTEUR1_IN2 4
+// Définitions des broches pour le moteur 1
+#define MOTOR1_EN 12    ///< Broche d'activation pour le moteur 1
+#define MOTOR1_IN1 17   ///< Broche d'entrée 1 pour le moteur 1
+#define MOTOR1_IN2 4    ///< Broche d'entrée 2 pour le moteur 1
 
-#define MOTEUR2_EN 13
-#define MOTEUR2_IN1 22
-#define MOTEUR2_IN2 27
+// Définitions des broches pour le moteur 2
+#define MOTOR2_EN 13    ///< Broche d'activation pour le moteur 2
+#define MOTOR2_IN1 22   ///< Broche d'entrée 1 pour le moteur 2
+#define MOTOR2_IN2 27   ///< Broche d'entrée 2 pour le moteur 2
 
-void initMoteurs();
-void avancer(int vitesse);
-void reculer(int vitesse);
-void arreter()
-void tournerGauche(int vitesse);
-void tournerDroite(int vitesse);
+/**
+ * @brief Initialise les moteurs en configurant les broches nécessaires comme sorties.
+ */
+void initMotors();
 
-#endif
+/**
+ * @brief Fait avancer les deux moteurs à une vitesse donnée.
+ * 
+ * @param speed La vitesse des moteurs (plage selon l'implémentation, typiquement 0-255 pour le PWM).
+ */
+void moveForward(int speed);
+
+/**
+ * @brief Fait reculer les deux moteurs à une vitesse donnée.
+ * 
+ * @param speed La vitesse des moteurs (plage selon l'implémentation, typiquement 0-255 pour le PWM).
+ */
+void moveBackward(int speed);
+
+/**
+ * @brief Arrête immédiatement les deux moteurs.
+ */
+void stopMotors();
+
+/**
+ * @brief Effectue une rotation vers la gauche en contrôlant la vitesse ou la direction des moteurs.
+ * 
+ * @param speed La vitesse à laquelle effectuer le virage (plage selon l'implémentation).
+ */
+void turnLeft(int speed);
+
+/**
+ * @brief Effectue une rotation vers la droite en contrôlant la vitesse ou la direction des moteurs.
+ * 
+ * @param speed La vitesse à laquelle effectuer le virage (plage selon l'implémentation).
+ */
+void turnRight(int speed);
+
+#endif // MOTORS_H
 
