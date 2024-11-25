@@ -3,38 +3,42 @@
 
 #include <stdbool.h>
 
-#define MAX_ELEMENTS 50
-
 typedef unsigned int NaturelNonNul;  ///< Type pour un naturel non nul (valeur positive)
 
-/// Structure pour un élément de la liste chaînée
+/**
+ * @brief Structure représentant une seule connexion entre 2 cases du Labyrinthe.
+ */
+
+typedef struct Connexion {
+    NaturelNonNul case1; ///< Première case de la connexion
+    NaturelNonNul case2; ///< Deuxième case de la connexion
+} Connexion;
+
+/**
+ * @brief Structure représentant une liste chaînée d'éléments (de connexions).
+ */
+
 typedef struct Element {
-    NaturelNonNul case;       ///< Valeur de l'élément (naturel non nul)
-    struct Element* suivant;    ///< Pointeur vers l'élément suivant dans la liste chaînée
+    Connexion connexion;           ///< La connexion entre deux cases
+    struct Element* caseSuivante;  ///< Pointeur vers l’élément suivant
 } Element;
 
 /**
- * @brief Structure représentant une liste chaînée d'éléments.
+ * @brief Structure représentant une file de connexions.
  */
-typedef struct Connexions {
-    Element* lesConnexions;  ///< Pointeur vers le premier élément de la liste chaînée
-    unsigned int nbConnexions; ///< Nombre d'éléments dans la liste
-} Connexions;
 
-/**
- * @brief Structure représentant une file.
- */
-typedef struct File {
-    Connexions* debut; ///< Liste chaînée du début de la file
-    Connexions* fin;   ///< Liste chaînée de la fin de la file
-} File;
+typedef struct FileConnexions {
+    Element* premier; ///< Pointeur vers le premier élément de la liste
+    Element* dernier; ///< Pointeur vers le dernier élément de la liste (facilite l’ajout)
+    unsigned int taille; ///< Nombre de connexions dans cette liste
+} FileConnexions;
 
 /**
  * @brief Crée une nouvelle file vide.
  * 
  * @return Pointeur vers la structure File nouvellement créée.
  */
-File* creerFile();
+FileConnexions* creerFile();
 
 /**
  * @brief Vérifie si la file est vide.
@@ -42,7 +46,7 @@ File* creerFile();
  * @param file Pointeur vers la file.
  * @return true si la file est vide, sinon false.
  */
-bool estVide(const File* file);
+bool estVide(const FileConnexions* file);
 
 /**
  * @brief Ajoute un élément à la file.
@@ -50,7 +54,7 @@ bool estVide(const File* file);
  * @param file Pointeur vers la file.
  * @param valeur La valeur à ajouter à la file.
  */
-void enfiler(File* file, NaturelNonNul valeur);
+void enfiler(FileConnexions* file, Element element);
 
 /**
  * @brief Retire et retourne l'élément en début de file.
@@ -58,14 +62,14 @@ void enfiler(File* file, NaturelNonNul valeur);
  * @param file Pointeur vers la file.
  * @return La valeur de l'élément retiré.
  */
-NaturelNonNul defiler(File* file);
+Element defiler(FileConnexions* file);
 
 /**
  * @brief Libère la mémoire utilisée par la file.
  * 
  * @param file Pointeur vers la file.
  */
-void detruireFile(File* file);
+void detruireFile(FileConnexions* file);
 
 /**
  * @brief Retourne la taille actuelle de la file.
@@ -73,7 +77,24 @@ void detruireFile(File* file);
  * @param file Pointeur vers la file.
  * @return La taille de la file.
  */
-int tailleFile(const File* file);
+int tailleFile(const FileConnexions* file);
+
+/**
+ * @brief Ajoute une connexion à la file. 
+ *
+ * @param file Pointeur vers la file. 
+ * @param case1 Première case de la connexion. 
+ * @param case2 Deuxième case de la connexion. 
+ */ 
+ void ajouterConnexion(Connexion connexion, NaturelNonNul case1, NaturelNonNul case2);
+ 
+ /**
+ * @brief Supprime la première connexion correspondant à case1 et case2. 
+ * 
+ * @param file Pointeur vers la file. 
+ */ 
+ void supprimerConnexion(Connexion connexion);
+
 
 #endif // FILE_H
 
