@@ -20,6 +20,7 @@ all: doc pdf
 # Génération des PDF depuis Latex
 pdf:
 	@echo "Génération des pdf depuis .tex...."
+	@mkdir -p doc/output
 	@for tex in $(TEX_FILES); do \
 		pdflatex -output-directory=doc/output $$tex > /dev/null 2>&1; \
 		if [ $$? -ne 0 ]; then \
