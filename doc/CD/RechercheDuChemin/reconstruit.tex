@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{algorithmeUTF8}
+
+\begin{document}
+
+\begin{algorithme}
+    \small
+    \procedureAvecPreconditions
+    {reconstruct}
+    {\textbf{E/S} path : \textbf{file$<$NNN$>$},\textbf{E} predecessor : \textbf{liste[1..MAX] d'entier}, \textbf{E} current,start: \textbf{NNN}}
+    {predecessor $\neq$ listeVide()}
+    {}
+    {
+        \sialorssinon{current$=$start}
+        {
+            \retourner{ajouter(path,current)}
+        }
+        {
+            \instruction{ajouter(path,current)}
+            \retourner{reconstruct(path,predecessor,predecessor[current],start)}
+        }
+    }
+\end{algorithme}
+\end{document}
