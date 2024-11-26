@@ -1,28 +1,26 @@
-#ifndef Labyrinthe
-#define Labyrinthe
+#ifndef LABYRINTHE_H
+#define LABYRINTHE_H
 
-#include <stddef.h>
+#include <stddef.h> // Pour size_t
 
-
-// Définition du labyrinthe
+// Définition de la structure Labyrinthe
 typedef struct {
-    unsigned int largeur;          // Largeur du labyrinthe
-    unsigned int hauteur;          // Hauteur du labyrinthe
-    unsigned int caseDEntree;           // Case d'entrée dans le labyrinthe
-    unsigned int caseDeSortie;           // Case de sortie du labyrinthe
-    size_t nbConnexions;           // Nombre de connexions
-    unsigned int* casesAccessibles; // Liste des cases accessibles à partir des connexions
-    size_t nbCasesAccessibles;     // Nombre de cases accessibles
+    unsigned int width;          // Largeur du labyrinthe
+    unsigned int height;         // Hauteur du labyrinthe
+    unsigned int entryBox;       // Case d'entrée
+    unsigned int exitBox;        // Case de sortie
+    unsigned int* accessibleCases; // Tableau des cases accessibles
+    size_t nbAccessibleCases;    // Nombre de cases accessibles
 } Labyrinthe;
 
 // Prototypes des fonctions
-Labyrinthe* labyrinthe(unsigned int largeur, unsigned int hauteur, unsigned int caseDEntree, unsigned int caseDeSortie);
-Labyrinthe* casserMur(Labyrinthe* laby, unsigned int case1, unsigned int case2);
-unsigned int largeur(const Labyrinthe* laby);
-unsigned int hauteur(const Labyrinthe* laby);
-unsigned int caseDEntree(const Labyrinthe* laby);
-unsigned int caseDeSortie(const Labyrinthe* laby);
-unsigned int* caseAccessibles(const Labyrinthe* laby, size_t* nbCases); // Renvoie un tableau des cases accessibles
+Labyrinthe* labyrinthe(unsigned int width, unsigned int height, unsigned int entryBox, unsigned int exitBox);
+Labyrinthe* breakWall(Labyrinthe* laby, unsigned int box1, unsigned int box2);
+unsigned int width(const Labyrinthe* laby);
+unsigned int height(const Labyrinthe* laby);
+unsigned int entryBox(const Labyrinthe* laby);
+unsigned int exitBox(const Labyrinthe* laby);
+unsigned int* accessibleCases(const Labyrinthe* laby, size_t* nbCases);
 
-#endif // Labyrinthe
+#endif // LABYRINTHE_H
 
