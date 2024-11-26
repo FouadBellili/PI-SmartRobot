@@ -1,30 +1,26 @@
-#ifndef Labyrinthe
-#define Labyrinthe
+#ifndef LABYRINTHE_H
+#define LABYRINTHE_H
 
-#include <stddef.h>
+#include <stddef.h> // Pour size_t
 
-// Définition d'une structure pour représenter une case du labyrinthe (Liste Chainée)
-typedef struct Case {
-    unsigned int value;            // Naturel non nul représentant l'identifiant de la case
-    struct Case* Liste_Suivante;   // Pointeur vers la prochaine case dans la liste chaînée
-} Case;
-
-// Définition de la structure principale du TAD Labyrinthe
-typedef struct Labyrinthe {
-    Case** tableauDeListes;        // Tableau de pointeurs vers des listes de cases accessibles
-    unsigned int largeur;          // Largeur du labyrinthe (en nombre de cases)
-    unsigned int hauteur;          // Hauteur du labyrinthe (en nombre de cases)
-    unsigned int caseDEntree;      // Case d'entrée du labyrinthe
-    unsigned int caseDeSortie;     // Case de sortie du labyrinthe
+// Définition de la structure Labyrinthe
+typedef struct {
+    unsigned int width;          // Largeur du labyrinthe
+    unsigned int height;         // Hauteur du labyrinthe
+    unsigned int entryBox;       // Case d'entrée
+    unsigned int exitBox;        // Case de sortie
+    unsigned int* accessibleCases; // Tableau des cases accessibles
+    size_t nbAccessibleCases;    // Nombre de cases accessibles
 } Labyrinthe;
 
-// Fonctions associées au TAD Labyrinthe
-Labyrinthe* labyrinthe(unsigned int largeur, unsigned int hauteur, unsigned int entree, unsigned int sortie);
-Labyrinthe* casserMur(Labyrinthe* labyrinthe, unsigned int c, unsigned int v);
-unsigned int largeur(const Labyrinthe* labyrinthe);
-unsigned int hauteur(const Labyrinthe* labyrinthe);
-unsigned int caseDEntree(const Labyrinthe* labyrinthe);
-unsigned int caseDeSortie(const Labyrinthe* labyrinthe);
-Case* caseAccessibles(const Labyrinthe* labyrinthe, unsigned int c);
+// Prototypes des fonctions
+Labyrinthe* labyrinthe(unsigned int width, unsigned int height, unsigned int entryBox, unsigned int exitBox);
+Labyrinthe* breakWall(Labyrinthe* laby, unsigned int box1, unsigned int box2);
+unsigned int width(const Labyrinthe* laby);
+unsigned int height(const Labyrinthe* laby);
+unsigned int entryBox(const Labyrinthe* laby);
+unsigned int exitBox(const Labyrinthe* laby);
+unsigned int* accessibleCases(const Labyrinthe* laby, size_t* nbCases);
 
-#endif
+#endif // LABYRINTHE_H
+

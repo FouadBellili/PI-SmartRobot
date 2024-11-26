@@ -1,0 +1,77 @@
+\documentclass[a4paper]{article}
+\usepackage[utf8]{inputenc} % Encodage UTF-8 strict
+\usepackage[T1]{fontenc}    % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}  % Langue française
+\usepackage{amsmath}        % Commandes mathématiques
+\usepackage{listings}       % Code source avec formatage
+\usepackage{textcomp}       % Symboles supplémentaires
+
+\lstset{ 
+  basicstyle=\ttfamily\small, % Style pour le code
+  frame=single,              % Encadrer le code
+  breaklines=true,           % Retour à la ligne automatique
+  numbers=left,              % Numérotation à gauche
+  numberstyle=\tiny,         % Style des numéros de ligne
+  tabsize=2,                 % Taille des tabulations
+  captionpos=b,              % Position des légendes
+}
+
+\title{Pseudocode Direction et Instructions}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Pseudocode}
+
+\subsection*{Fonctions et Procédures}
+
+\begin{lstlisting}
+fonction labyrintheDirectionTarget(origin, target: Integer): Direction
+
+fonction labyrintheDirectionsToInstruction(entryDirection, exitDirection: Direction): Instruction
+
+fonction labyrintheGiveInstruction(origin, target: Integer; entryDirection: Direction): Instruction
+
+fonction labyrintheGenerateOrders(lab: Labyrinth; entryDirection, exitDirection: Direction): Queue<Instruction>
+
+fonction labyrintheGenerate(labWidth, labHeight, entry, exit: Integer;
+queue: Queue<connections>): Labyrinth
+- preconditions :
+  0 <= entry <= labWidth * labHeight
+  0 <= exit <= labWidth * labHeight
+  entry != exit
+
+fonction labyrintheMinCost(list: Array [1..MAX] of (Integer, Integer)): (Integer, Integer)
+- preconditions : list != emptyList()
+
+fonction labyrintheHeuristicFunction(cell1: Integer, cell2: Integer): Integer
+
+fonction labyrinthePathSearch(labyrinth: Labyrinth): Queue<Integer>
+
+fonction labyrintheEntryCell(labyrinth: Labyrinth): Integer
+
+fonction labyrintheExitCell(labyrinth: Labyrinth): Integer
+
+fonction labyrintheAccessibleCells(labyrinth: Labyrinth, cell: Integer): Integer
+- preconditions : cell <= labWidth(labyrinth) * labHeight(labyrinth)
+
+procedure labyrintheBreakWall(E/S lab: Labyrinth, E cell1, cell2: Integer)
+- preconditions :
+  cell1 < labWidth(lab) * labHeight(lab) et
+  cell2 < labWidth(lab) * labHeight(lab) et
+  non(isPresent(labyrintheAccessibleCells(lab, cell1), cell2))
+
+fonction labyrintheHeight(labyrinth: Labyrinth): Integer
+
+fonction labyrintheWidth(labyrinth: Labyrinth): Integer
+
+fonction labyrintheDecryptFile(infoLabyrinth: TextFile): (Integer, Direction, Queue<connections>)
+
+fonction labyrintheWriteResultFile(instructions: Queue<Instruction>): TextFile
+\end{lstlisting}
+
+\end{document}
+

@@ -8,17 +8,17 @@
 
     \small
     \fonction
-    {fonctionHeuristique}
+    {HeuristicFonction}
     {case1 : \textbf{NNN},case2 : \textbf{NNN}}
     {\textbf{NNN}}
     {}
     { \remarque{On utilise ici la distnace de Manhattan mais on peux aussi une autre distance comme la distance euclidienne}
-     \affecter {hauteur}{labyrinthe.hauteur}
-     \affecter {largeur}{labyrinthe.largeur}
-     \affecter {x1}{case1 mod largeur}
-     \affecter {x2}{case2 mod largeur}
-     \affecter {y1}{case1 mod hauteur}
-     \affecter {y2}{case2 mod hauteur}
+     \affecter {height}{labyrinthe.height}
+     \affecter {width}{labyrinthe.width}
+     \affecter {x1}{case1 mod width}
+     \affecter {x2}{case2 mod width}
+     \affecter {y1}{case1 mod height}
+     \affecter {y2}{case2 mod height}
      \retourner {abs(x1 $-$ x2) $+$ abs(y1 $-$ y2)}
     }
     

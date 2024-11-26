@@ -8,35 +8,36 @@
 \begin{algorithme}
     \small
     \fonction
-    {RechercheDuChemin}
-    {labyrinthe : \textbf{Labyrinthe}}
+    {pathFinder}
+    {labyrinth : \textbf{Labyrinthe}}
     {\textbf{file$<$NNN$>$}}
-    {precond abc}
+    {}
     {
-     \affecter {sortie}{labyrinthe.caseDeSortie}
-     \affecter {debut}{labyrinthe.caseDentree}
-     \affecter {Précedant}{ListeVide()}
+     \affecter {end}{labyrinthe.caseDeSortie}
+     \affecter {start}{labyrinthe.caseDentree}
+     \affecter {predecessor}{ListeVide()}
      \affecter {listO}{ListeVide()}
-     \instruction {ajouter(listO),(debut,h(start))}
+     \instruction {add(listO),(start,HeuristicFonction(start,end))}
      \tantque {listO $\neq$ ListeVide()}
     {
-        \affecter{caseActuelle}{coutMin(listO)}
-        \sialorssinon{caseActuelle$[0]$ $=$ sortie}
+        \affecter{current}{coutMin(listO)}
+        \sialorssinon{current$[0]$ $=$ end}
         	{
-        		\retourner {reconstruit(Précédent,caseActuelle)}
+                path = list()
+        		\retourner {reconstruct(path,predecessor,current,start)}
         	}
         	{
-        		\affecter {voisins}{ObtenirVoisins(labyrinth,caseActuelle[0])}
-        		\pour {vois}{1}{longueur(voisins)}{}
+        		\affecter {neighbors}{getNeighbors(labyrinth,current.case)}
+        		\pour {neighbor}{1}{length(neighbors)}{}
         		{
-        			\affecter{coutprovisoir}{caseActuelle$[1]$ $+$ fonctionHeuristique(vois)}
-        			\sialors{vois$[1]$ $>$ coutprovisoir}
+        			\affecter{tempCost}{current.cost $+$ HeuristicFonction(neighbor,end)}
+        			\sialors{neighbor.cost $>$ tempCost}
         			{
-        			\instruction {ajouter(listO,caseActuelle)}
-        			\affecter {vois$[1]$}{coutprovisoir}
-        			\sialors{non(estPresent(listO,vois)}
+        			\instruction {add(listO,current)}
+        			\affecter {neighbor.cost}{tempCost}
+        			\sialors{non(estPresent(listO,neighbor))}
         				{
-        				\instruction {ajouter(listO,vois)}
+        				\instruction {add(listO,vois)}
         				}
         			}
         		}
