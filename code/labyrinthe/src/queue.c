@@ -12,7 +12,7 @@ ConnexionsQueue* createQueue() {
     ConnexionsQueue* queue = (ConnexionsQueue*)malloc(sizeof(ConnexionsQueue));
     if (!queue) {
         printf("Memory allocation error for the queue.\n");
-        exit(1); // Stop on allocation failure
+        return NULL;
     }
     (*queue).front = NULL;
     (*queue).rear = NULL;
@@ -26,7 +26,7 @@ ConnexionsQueue* createQueue() {
  * @param queue Pointeur vers la file.
  * @return true si la file est vide, sinon false.
  */
-bool isEmpty(const ConnexionsQueue* queue) {
+bool isEmpty(ConnexionsQueue* queue) {
     return (*queue).size == 0;
 }
 
@@ -36,11 +36,11 @@ bool isEmpty(const ConnexionsQueue* queue) {
  * @param queue Pointeur vers la file.
  * @param element L'élément à ajouter à la file.
  */
-void enqueue(ConnexionsQueue* queue, Element element) {
+int enqueue(ConnexionsQueue* queue, Element element) {
     Element* newElement = (Element*)malloc(sizeof(Element));
     if (!newElement) {
         printf("Memory allocation error for a new element.\n");
-        exit(1);
+        return -1;
     }
     (*newElement).connexion = element.connexion;
     (*newElement).nextElement = NULL;
@@ -54,6 +54,7 @@ void enqueue(ConnexionsQueue* queue, Element element) {
     }
 
     (*queue).size++;
+    return 0;
 }
 
 /**
@@ -65,7 +66,7 @@ void enqueue(ConnexionsQueue* queue, Element element) {
 Element dequeue(ConnexionsQueue* queue) {
     if (isEmpty(queue)) {
         printf("The queue is empty. Cannot dequeue.\n");
-        exit(1); 
+        return -1; 
     }
 
     Element* removedElement = (*queue).front;
@@ -99,7 +100,7 @@ void destroyQueue(ConnexionsQueue* queue) {
  * @param queue Pointeur vers la file.
  * @return La taille de la file.
  */
-int queueSize(const ConnexionsQueue* queue) {
+int queueSize(ConnexionsQueue* queue) {
     return (*queue).size;
 }
 
