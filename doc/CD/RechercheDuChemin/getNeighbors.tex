@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{algorithmeUTF8}
+
+\begin{document}
+
+\begin{algorithme}
+
+    \small
+    \FonctionAvecPreconditions
+    {getNeighbors}
+    {labyrinth : \textbf{Labyrinth},case : \textbf{NNN}}
+    {case < hauteur*largeur }
+    {}
+    {
+        \retourner{caseAccessible(labyrinth,case)}
+    }
+\end{algorithme}
+\end{document}

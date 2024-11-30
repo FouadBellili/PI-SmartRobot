@@ -11,11 +11,11 @@
     {pathFinder}
     {labyrinth : \textbf{Labyrinthe}}
     {\textbf{file$<$NNN$>$}}
-    {}
+    {end,start :}
     {
      \affecter {end}{labyrinthe.caseDeSortie}
      \affecter {start}{labyrinthe.caseDentree}
-     \affecter {predecessor}{ListeVide()}
+     \affecter {predecessor}{Liste[hauteur*largeur] filled with 0}
      \affecter {listO}{ListeVide()}
      \instruction {add(listO),(start,HeuristicFonction(start,end))}
      \tantque {listO $\neq$ ListeVide()}
@@ -23,7 +23,7 @@
         \affecter{current}{coutMin(listO)}
         \sialorssinon{current$[0]$ $=$ end}
         	{
-                path = list()
+                \affecter{path}{ListeVide()}
         		\retourner {reconstruct(path,predecessor,current,start)}
         	}
         	{
@@ -33,11 +33,11 @@
         			\affecter{tempCost}{current.cost $+$ HeuristicFonction(neighbor,end)}
         			\sialors{neighbor.cost $>$ tempCost}
         			{
-        			\instruction {add(listO,current)}
+        			\affecter {predecessor[neighbor.case]}{current}
         			\affecter {neighbor.cost}{tempCost}
         			\sialors{non(estPresent(listO,neighbor))}
         				{
-        				\instruction {add(listO,vois)}
+        				\instruction {add(listO,neighbor)}
         				}
         			}
         		}
