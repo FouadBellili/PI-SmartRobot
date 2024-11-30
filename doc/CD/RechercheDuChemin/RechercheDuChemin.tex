@@ -11,7 +11,7 @@
     {pathFinder}
     {labyrinth : \textbf{Labyrinthe}}
     {\textbf{file$<$NNN$>$}}
-    {end,start :}
+    {end,start,current,tempCost : \textbf{NNN} ; neighbors : \textbf{liste[1..MAX] de (NNN,NNN)}; predecessor: \textbf{liste[1..MAX] de NNN}; neighbor : \textbf{(NNN,NNN)}; path : \textbf{file$<$NNN$>$};listO : \textbf{file$<$(NNN,NNN)$>$} }
     {
      \affecter {end}{labyrinthe.caseDeSortie}
      \affecter {start}{labyrinthe.caseDentree}
@@ -21,9 +21,9 @@
      \tantque {listO $\neq$ ListeVide()}
     {
         \affecter{current}{coutMin(listO)}
-        \sialorssinon{current$[0]$ $=$ end}
+        \sialorssinon{current.case $=$ end}
         	{
-                \affecter{path}{ListeVide()}
+                \affecter{path}{EmptyQueue()}
         		\retourner {reconstruct(path,predecessor,current,start)}
         	}
         	{
