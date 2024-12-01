@@ -1,47 +1,41 @@
 #include <wiringPi.h>
 #include <stdio.h>
 #include <sys/time.h>
-#include "ultraSound.h"
+#include "ultraSound.h"  // Header file for ultrasonic sensor
+#include "moteurs.h"  // Header file for motor control functions
 
-
+// Initialize the ultrasonic sensor
 void ULTRASOUND_init(void) {
-  pinMode(ULTRA_ECHO, INPUT);
-  pinMode(ULTRA_TRIG, OUTPUT); }
-
-float ULTRASOUND_disMeasure(void) {
-  struct timeval tv1, tv2;
-  long start, stop;
-  float dis;
-  digitalWrite(ULTRA_TRIG, LOW);
-  delayMicroseconds(2);
-  digitalWrite(ULTRA_TRIG, HIGH);
-  // Produire une impulsion
-  delayMicroseconds(10);
-  digitalWrite(ULTRA_TRIG, LOW);
-  while (!(digitalRead(ULTRA_ECHO)));
-  // Attendre le signal haut
-  gettimeofday(&tv1, NULL);
-  // Temps de départ
-  while (digitalRead(ULTRA_ECHO));
-  // Attendre le signal bas
-  gettimeofday(&tv2, NULL);
-  // Temps de fin
-  start = tv1.tv_sec * 1000000 + tv1.tv_usec;
-  stop = tv2.tv_sec * 1000000 + tv2.tv_usec;
-  dis = (float)(stop - start) / 1000000 * 34000 / 2;
-  // Calcul de la distance
-  return dis;
+    pinMode(ULTRA_ECHO, INPUT);
+    pinMode(ULTRA_TRIG, OUTPUT);
 }
 
-int main() {
-  wiringPiSetupGpio();
-  // Initialiser la bibliothèque WiringPi
-  ULTRASOUND_init();
-  while (1) {
-    float res = ULTRASOUND_disMeasure();
-    printf("Distance: %.2f cm\n", res);
-    // Afficher la distance en centimètres
-    delay(500);
-    // Petite pause pour éviter une boucle trop rapide
-  } return 0;
+// Measure distance using the ultrasonic sensor
+float ULTRASOUND_disMeasure(void) {
+    struct timeval tv1, tv2;
+    long start, stop;
+    float dis;
+
+    // Generate a pulse to trigger the ultrasonic sensor
+    digitalWrite(ULTRA_TRIG, LOW);
+    delayMicroseconds(2);
+    digitalWrite(ULTRA_TRIG, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(ULTRA_TRIG, LOW);
+    
+    // Wait for echo to go HIGH
+    while (!(digitalRead(ULTRA_ECHO)));
+    gettimeofday(&tv1, NULL);  // Record start time
+    
+    // Wait for echo to go LOW
+    while (digitalRead(ULTRA_ECHO));
+    gettimeofday(&tv2, NULL);  // Record end time
+    
+    // Calculate the duration of the echo pulse
+    start = tv1.tv_sec * 1000000 + tv1.tv_usec;
+    stop = tv2.tv_sec * 1000000 + tv2.tv_usec;
+    
+    // Calculate the distance (speed of sound = 34000 cm/s)
+    dis = (float)(stop - start) / 1000000 * 34000 / 2;  // Divide by 2 to get the round-trip distance
+    return dis;
 }
