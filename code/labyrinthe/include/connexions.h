@@ -6,8 +6,8 @@
 
 // Définition de la structure Connexion
 typedef struct {
-    unsigned int case1; // Première case de la connexion
-    unsigned int case2; // Seconde case de la connexion
+    unsigned int box1; // Première case de la connexion
+    unsigned int box2; // Seconde case de la connexion
 } Connexion;
 
 
@@ -16,8 +16,8 @@ Labyrinthe* LABYRINTHE_generateLabyrinthe(
     unsigned int height,
     unsigned int entryBox,
     unsigned int exitBox,
-    Connexion* file,
-    int fileSize);
+    Connexion* queue,
+    int queueSize);
 
 
 #endif
