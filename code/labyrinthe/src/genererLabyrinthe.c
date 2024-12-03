@@ -2,26 +2,29 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "labyrinthe.h"
-#include "connexions.h"
-
+#include "connections.h"
+#include "queue.h"
 
 Labyrinthe* LABYRINTHE_generateLabyrinthe(
     unsigned int width, unsigned int height, 
     unsigned int entryBox, unsigned int exitBox,
-    Connexion *queue, int queueSize) 
+    Connection *connectionQueue) 
     {
-    Labyrinthe laby =labyrinthe(unsigned int width, unsigned int height, unsigned int entryBox, unsigned int exitBox); // Initialisation du labyrinthe
+    int queueSize = Queue.size
+    Labyrinthe* laby = LABYRINTHE_labyrinthe(width, height, entryBox, exitBox); // Initialisation du labyrinthe
 
-    while (!estVide(queueSize)) {
+    while (!isEmpty(queueSize)) {
+    
         // Obtenir les connexions
-        Connexion connexions = obtenirElement(queue, 0);
+        
+        Connection connections = obtenirElement(queue, 0);
 
         // Récupérer case1 et case2
-        int box1 = connexions.box1;
-        int box2 = connexions.box2;
+        int box1 = connections.box1;
+        int box2 = connections.box2;
 
         // Supprimer le mur entre case1 et case2
-        breakWall(box1, box2, &laby);
+	LABYRINTHE_breakWall(box1, box2, laby);
 
         // Défilement de la file (supprime la première connexion)
         for (int i = 0; i < queueSize - 1; i++) {

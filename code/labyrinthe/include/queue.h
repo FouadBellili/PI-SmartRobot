@@ -17,18 +17,18 @@ typedef struct Element {
  * @brief Structure représentant une file de connexions.
  */
 
-typedef struct ConnectionsQueue {
-    Element* front;    ///< Pointeur vers le premier élément de la liste
-    Element* rear;    ///< Pointeur vers le dernier élément de la liste (facilite l’ajout)
-    unsigned int size; ///< Nombre de connexions dans cette liste
-} ConnectionsQueue;
+typedef struct Queue {
+    Element* front;    ///< Pointeur vers le premier élément de la file
+    Element* rear;    ///< Pointeur vers le dernier élément de la file (facilite l’ajout)
+    unsigned int size; ///< Nombre d'élements dans cette file
+} Queue;
 
 /**
  * @brief Crée une nouvelle file vide.
  *
  * @return Pointeur vers la structure File nouvellement créée.
  */
-ConnectionsQueue* createQueue();
+Queue* createQueue();
 
 /**
  * @brief Vérifie si la file est vide.
@@ -36,7 +36,7 @@ ConnectionsQueue* createQueue();
  * @param file Pointeur vers la file.
  * @return true si la file est vide, sinon false.
  */
-bool isEmpty(const ConnectionsQueue* queue);
+bool isEmpty(unsigned int queueSize);
 
 /**
  * @brief Ajoute un élément à la file.
@@ -44,7 +44,7 @@ bool isEmpty(const ConnectionsQueue* queue);
  * @param file Pointeur vers la file.
  * @param valeur La valeur à ajouter à la file.
  */
-void enqueue(ConnectionsQueue* queue, Element element);
+void enqueue(Queue* queue, Element element);
 
 /**
  * @brief Retire et retourne l'élément en début de file.
@@ -52,14 +52,14 @@ void enqueue(ConnectionsQueue* queue, Element element);
  * @param file Pointeur vers la file.
  * @return La valeur de l'élément retiré.
  */
-Element dequeue(ConnectionsQueue* queue);
+Element dequeue(Queue* queue);
 
 /**
  * @brief Libère la mémoire utilisée par la file.
  *
  * @param file Pointeur vers la file.
  */
-void destroyQueue(ConnectionsQueue* queue);
+void destroyQueue(Queue* queue);
 
 /**
  * @brief Retourne la taille actuelle de la file.
@@ -67,8 +67,7 @@ void destroyQueue(ConnectionsQueue* queue);
  * @param file Pointeur vers la file.
  * @return La taille de la file.
  */
-int queueSize(const ConnectionsQueue* queue);
-
+int queueSize(Queue* queue)
 #endif // QUEUE_H
 
 

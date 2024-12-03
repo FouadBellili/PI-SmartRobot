@@ -8,8 +8,8 @@
  *
  * @return Pointeur vers la structure ConnexionsQueue nouvellement créée.
  */
-ConnexionsQueue* createQueue() {
-    ConnexionsQueue* queue = (ConnexionsQueue*)malloc(sizeof(ConnexionsQueue));
+Queue* createQueue() {
+    Queue* queue = (Queue*)malloc(sizeof(Queue));
     if (!queue) {
         printf("Memory allocation error for the queue.\n");
         return NULL;
@@ -36,7 +36,7 @@ bool isEmpty(ConnexionsQueue* queue) {
  * @param queue Pointeur vers la file.
  * @param element L'élément à ajouter à la file.
  */
-int enqueue(ConnexionsQueue* queue, Element element) {
+int enqueue(Queue* queue, Element element) {
     Element* newElement = (Element*)malloc(sizeof(Element));
     if (!newElement) {
         printf("Memory allocation error for a new element.\n");
@@ -87,7 +87,7 @@ Element dequeue(ConnexionsQueue* queue) {
  *
  * @param queue Pointeur vers la file.
  */
-void destroyQueue(ConnexionsQueue* queue) {
+void destroyQueue(Queue* queue) {
     while (!isEmpty(queue)) {
         dequeue(queue); 
     }
@@ -100,7 +100,7 @@ void destroyQueue(ConnexionsQueue* queue) {
  * @param queue Pointeur vers la file.
  * @return La taille de la file.
  */
-int queueSize(ConnexionsQueue* queue) {
+int queueSize(Queue* queue) {
     return (*queue).size;
 }
 

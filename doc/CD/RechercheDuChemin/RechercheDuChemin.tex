@@ -23,11 +23,11 @@
         \affecter{current}{coutMin(listO)}
         \sialorssinon{current.case $=$ end}
         	{
-                \affecter{path}{EmptyQueue()}
+                \affecter{path}{createQueue()}
         		\retourner {reconstruct(path,predecessor,current,start)}
         	}
         	{
-        		\affecter {neighbors}{getNeighbors(labyrinth,current.case)}
+        		\affecter {neighbors}{accessibleCases(labyrinth,current.case)}
         		\pour {neighbor}{1}{length(neighbors)}{}
         		{
         			\affecter{tempCost}{current.cost $+$ HeuristicFonction(neighbor,end)}

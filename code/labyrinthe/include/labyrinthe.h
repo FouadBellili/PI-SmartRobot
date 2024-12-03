@@ -14,13 +14,13 @@ typedef struct {
 } Labyrinthe;
 
 // Prototypes des fonctions
-Labyrinthe* labyrinthe(unsigned int width, unsigned int height, unsigned int entryBox, unsigned int exitBox);
-Labyrinthe* breakWall(Labyrinthe* laby, unsigned int box1, unsigned int box2);
-unsigned int width(const Labyrinthe* laby);
-unsigned int height(const Labyrinthe* laby);
-unsigned int entryBox(const Labyrinthe* laby);
-unsigned int exitBox(const Labyrinthe* laby);
-unsigned int* accessibleCases(const Labyrinthe* laby, size_t* nbCases);
+Labyrinthe* LABYRINTHE_labyrinthe(unsigned int width, unsigned int height, unsigned int entryBox, unsigned int exitBox);
+Labyrinthe* LABYRINTHE_breakWall(Labyrinthe* laby, unsigned int box1, unsigned int box2);
+unsigned int LABYRINTHE_width(const Labyrinthe* laby);
+unsigned int LABYRINTHE_height(const Labyrinthe* laby);
+unsigned int LABYRINTHE_entryBox(const Labyrinthe* laby);
+unsigned int LABYRINTHE_exitBox(const Labyrinthe* laby);
+unsigned int* LABYRINTHE_accessibleCases(const Labyrinthe* laby, size_t* nbCases);
 
 #endif // LABYRINTHE_H
 
