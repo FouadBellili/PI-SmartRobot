@@ -5,17 +5,25 @@ DOXYFILE = Doxyfile
 DOXYGEN = doxygen
 
 # Variables
-TEX_FILES := $(shell find doc -type f -name '*.tex') 
+TEX_FILES := $(shell find doc -type f -name '*.tex')
 PDF_FILES := $(TEX_FILES:.tex=.pdf)
-C_FILES := $(shell find code -type f -name '*.c')
-H_FILES := $(shell find code -type f -name '*.h')
-
+SRCDIR=src
+LIBDIR=lib
+BINDIR=bin
+INCLUDEDIR=include
+CC = gcc
+AR = ar
+CFLAGS=-Wall -pedantic -I$(INCLUDEDIR) -c
+LDFLAGS=-L$(LIBDIR)
+EXEC=tri
+ROBOTDIR = code/robot
+LABYDIR = code/labyrinthe
 
 # Cibles
 .PHONY: all clean doc pdf
 
 # Cible principale
-all: doc pdf 
+all: doc pdf labyrinthe robot
 
 # Génération des PDF depuis Latex
 pdf:
@@ -40,6 +48,18 @@ clean:
 	@find doc -type f -name '*.pdf' -delete
 	@find doc -type f -name '*.aux' -delete
 	@find doc -type f -name '*.log' -delete
+
+#compilation de la partie labyrinthe
+labyrinthe:
+	INCLUDEDIR=$(LABYDIR)/include
+	CFLAGS=-Wall -pedantic -I$(INCLUDEDIR) -c
+	C_FILES = $(shell find $(LABYDIR)/$(SRCDIR) -type f -name '*.c')
+	for c in $(C_FILES); do \
+		$(CC) -o $(c:.c=.o) $(CFLAGS) c
+	
+
+#compilation de la partie robot
+robot:
 
 # Vérification de l'existence du fichier de configuration Doxygen
 $(DOXYFILE):
