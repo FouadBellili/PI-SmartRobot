@@ -9,7 +9,7 @@
  */
 
 typedef struct Element {
-    Connection connection;           ///< La connexion entre deux cases
+    Connection connections;           ///< La connexion entre deux cases
     struct Element* nextElement;  ///< Pointeur vers l’élément suivant
 } Element;
 
@@ -67,7 +67,8 @@ void destroyQueue(Queue* queue);
  * @param file Pointeur vers la file.
  * @return La taille de la file.
  */
-int queueSize(Queue* queue)
+int queueSize(Queue* queue);
+
 #endif // QUEUE_H
 
 
