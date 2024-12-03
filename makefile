@@ -13,11 +13,12 @@ BINDIR=bin
 INCLUDEDIR=include
 CC = gcc
 AR = ar
-CFLAGS=-Wall -pedantic -I$(INCLUDEDIR) -c
 LDFLAGS=-L$(LIBDIR)
 EXEC=tri
 ROBOTDIR = code/robot
 LABYDIR = code/labyrinthe
+ROBOTCFLAGS=-Wall -pedantic -I$(ROBOTDIR)/$(INCLUDEDIR)
+LABYCFLAGS=-Wall -pedantic -I$(LABYDIR)/$(INCLUDEDIR)
 
 # Cibles
 .PHONY: all clean doc pdf
@@ -49,17 +50,26 @@ clean:
 	@find doc -type f -name '*.aux' -delete
 	@find doc -type f -name '*.log' -delete
 
-#compilation de la partie labyrinthe
-labyrinthe:
-	INCLUDEDIR=$(LABYDIR)/include
-	CFLAGS=-Wall -pedantic -I$(INCLUDEDIR) -c
-	C_FILES = $(shell find $(LABYDIR)/$(SRCDIR) -type f -name '*.c')
-	for c in $(C_FILES); do \
-		$(CC) -o $(c:.c=.o) $(CFLAGS) c
-	
 
-#compilation de la partie robot
-robot:
+robot : $(ROBOTDIR)/$(BINDIR)/robot
+
+$(ROBOTDIR)/$(BINDIR)/robot : $(ROBOTDIR)/$(LIBDIR)
+
+$(ROBOTDIR)/$(LIBDIR)/lib%.a : (ROBOTDIR)/$(SRCDIR)/%.o
+	$(AR) -r $@ $^
+
+$(ROBOTDIR)/$(SRCDIR)/%.o : $(ROBOTDIR)/$(SRCDIR)/%.c
+	$(CC) -o $@ -c $< $(ROBOTCFLAGS)
+
+labyrinthe : $(LABYDIR)/$(BINDIR)/labyrinthe
+
+$(LABYDIR)/$(BINDIR)/labyrinthe : $(LABYDIR)/$(LIBDIR)
+
+$(LABYDIR)/$(LIBDIR)/lib%.a : (LABYDIR)/$(SRCDIR)/%.o
+	$(AR) -r $@ $^
+
+$(LABYDIR)/$(SRCDIR)/%.o : $(LABYDIR)/$(SRCDIR)/%.c
+	$(CC) -o $@ -c $< $(LABYCFLAGS)
 
 # Vérification de l'existence du fichier de configuration Doxygen
 $(DOXYFILE):
