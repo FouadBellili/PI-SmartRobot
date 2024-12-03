@@ -9,13 +9,17 @@
 
     \small
     \fonctionAvecPreconditions
-    {getNeighbors}
-    {labyrinth : \textbf{Labyrinth},case : \textbf{NNN}}
-    {}
-    {case < hauteur*largeur }
-    {}
+    {estPresent}
+    {queue : \textbf{file<(NNN,NNN)>},element : \textbf{(NNN,NNN)}}
+    {\textbf{Booleen}}
+    {non(isEmpty(queue))}
+    {i: \textbf{NNN},temp :\textbf{file<(NNN,NNN)>}}
     {
-        \retourner{caseAccessible(labyrinth,case)}
+        \pour{i}{1}{queueSize(queue)}{}
+        {
+            \affecter{element}{dequeue(queue)}
+            \sialors{}
+        }
     }
 \end{algorithme}
 \end{document}
