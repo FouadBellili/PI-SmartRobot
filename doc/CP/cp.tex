@@ -1,22 +1,20 @@
-\documentclass[a4paper]{article}
-\usepackage[utf8]{inputenc} % Encodage UTF-8 strict
-\usepackage[T1]{fontenc}    % Meilleure gestion des caractères accentués
-\usepackage[french]{babel}  % Langue française
-\usepackage{amsmath}        % Commandes mathématiques
-\usepackage{listings}       % Code source avec formatage
-\usepackage{textcomp}       % Symboles supplémentaires
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
 
-\lstset{ 
-  basicstyle=\ttfamily\small, % Style pour le code
-  frame=single,              % Encadrer le code
-  breaklines=true,           % Retour à la ligne automatique
-  numbers=left,              % Numérotation à gauche
-  numberstyle=\tiny,         % Style des numéros de ligne
-  tabsize=2,                 % Taille des tabulations
-  captionpos=b,              % Position des légendes
+% Configuration pour les blocs de pseudocode
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
 }
 
-\title{Pseudocode Direction et Instructions}
+\title{Pseudocode: Directions et Instructions}
 \author{}
 \date{}
 
@@ -28,7 +26,7 @@
 
 \subsection*{Fonctions et Procédures}
 
-\begin{lstlisting}
+\begin{lstlisting}[language=Python, caption=Définitions des fonctions et procédures]
 fonction labyrintheDirectionTarget(origin, target: Integer): Direction
 
 fonction labyrintheDirectionsToInstruction(entryDirection, exitDirection: Direction): Instruction
@@ -37,8 +35,7 @@ fonction labyrintheGiveInstruction(origin, target: Integer; entryDirection: Dire
 
 fonction labyrintheGenerateOrders(lab: Labyrinth; entryDirection, exitDirection: Direction): Queue<Instruction>
 
-fonction labyrintheGenerate(labWidth, labHeight, entry, exit: Integer;
-queue: Queue<connections>): Labyrinth
+fonction labyrintheGenerate(labWidth, labHeight, entry, exit: Integer; queue: Queue<connections>): Labyrinth
 - preconditions :
   0 <= entry <= labWidth * labHeight
   0 <= exit <= labWidth * labHeight
