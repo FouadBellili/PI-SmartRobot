@@ -8,15 +8,15 @@ void initRobotController(RobotController* controller) {
     controller->nombreCommandes = 0;
 }
 
-Commande convertirCommande(const char* ligne) {
+Command convertirCommande(const char* ligne) {
     if (strcmp(ligne, "AV") == 0) {
-        return AVANCER;
+        return FORWARD;
     } else if (strcmp(ligne, "TG") == 0) {
-        return TOURNER_GAUCHE;
+        return LEFT;
     } else if (strcmp(ligne, "TD") == 0) {
-        return TOURNER_DROITE;
+        return RIGHT;
     } else {
-        return INVALIDE;
+        return INVALID;
     }
 }
 
@@ -66,3 +66,7 @@ void detruireRobotController(RobotController* controller) {
     }
     controller->nombreCommandes = 0;
 }
+
+Commande CONTROLLER_readCommand(RobotController* controller, int index) (
+    return controller.commands[index];
+)

@@ -4,21 +4,22 @@
 #include <stddef.h>
 
 typedef enum {
-    AVANCER,
-    TOURNER_GAUCHE,
-    TOURNER_DROITE,
-    INVALIDE
-} Commande;
+    FORWARD,
+    LEFT,
+    RIGHT,
+    INVALID
+} Command;
 
 typedef struct {
-    Commande* commandes;
-    size_t nombreCommandes;
+    Command* commands;
+    size_t numCommands;
 } RobotController;
 
-void initRobotController(RobotController* controller);
+void CONTROLLER_initRobotController(RobotController* controller);
 
-int chargerCommandes(RobotController* controller, const char* cheminFichier);
+int CONTROLLER_chargerCommandes(RobotController* controller, const char* cheminFichier);
 
-void detruireRobotController(RobotController* controller);
+void CONTROLLER_detruireRobotController(RobotController* controller);
 
+Command CONTROLLER_readCommand(RobotController* controller, int index);
 #endif
