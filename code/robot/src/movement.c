@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include "movement.h"
-#include "moteurs.h"
+#include "motors.h"
 #include "lineFollower.h"
 #include "robotController.h"
 #include "ultraSound.h"
@@ -13,9 +13,9 @@ void MOVEMENT_handleForward(int lcdHandle) {
 		float distance = ULTRASOUND_disMeasure();
 		if (distance > DIST_THRESHOLD) {
 			i=0;
-			moveForward(500);
+			MOTORS_moveForward(500);
 		} else {
-			stopMotors();
+			MOTORS_stopMotors();
 			i=i+1;
 			playtone(notes[(i%8)+1], duration);
 		}
@@ -29,9 +29,9 @@ void MOVEMENT_handleRight(int lcdHandle) {
 		float distance = ULTRASOUND_disMeasure();
 		if (distance > DIST_THRESHOLD) {
 			i=0;
-			turnRight(500);
+			MOTORS_turnRight(500);
 		} else {
-			stopMotors();
+			MOTORS_stopMotors();
 			i=i+1;
 			playtone(notes[(i%8)+1], duration);
 		}
@@ -45,9 +45,9 @@ void MOVEMENT_handleLeft(int lcdHandle) {
 		float distance = ULTRASOUND_disMeasure();
 		if (distance > DIST_THRESHOLD) {
 			i=0;
-			turnLeft(500);
+			MOTORS_turnLeft(500);
 		} else {
-			stopMotors();
+			MOTORS_stopMotors();
 			i=i+1;
 			playtone(notes[(i%8)+1], duration);
 		}
@@ -61,11 +61,11 @@ void MOVEMENT_robotLogic(RobotController* controller, int lcdHandle){
 		command = CONTROLLER_readCommand(controller, compteur);
 		switch (command) {
 			case LEFT: 
-				handleLeft(lcdHandle); 
+				MOVEMENT_handleLeft(lcdHandle); 
 			case RIGHT: 
-				handleRight(lcdHandle); 
+				MOVEMENT_handleRight(lcdHandle); 
 			case FORWARD: 
-				handleForward(lcdHandle); 
+				MOVEMENT_handleForward(lcdHandle); 
 		lcdClear(lcdHandle);
 		}
 }

@@ -1,11 +1,11 @@
-#include "moteurs.h"
+#include "motors.h"
 #include <wiringPi.h>
 #include <stdio.h>
 
 /**
  * @brief Initialise les moteurs en configurant les broches comme sorties et en réglant l'état initial à l'arrêt.
  */
-void initMotors() {
+void MOTORS_initMotors() {
     wiringPiSetupGpio();
     pinMode(MOTOR1_EN, PWM_OUTPUT);
     pinMode(MOTOR1_IN1, OUTPUT);
@@ -29,7 +29,7 @@ void initMotors() {
  * 
  * @param speed Vitesse des moteurs (valeur entre 0 et 1024).
  */
-void moveForward(int speed) {
+void MOTORS_moveForward(int speed) {
     digitalWrite(MOTOR1_IN1, HIGH);
     digitalWrite(MOTOR1_IN2, LOW);
     pwmWrite(MOTOR1_EN, speed); // Vitesse entre 0 et 1024
@@ -44,7 +44,7 @@ void moveForward(int speed) {
  * 
  * @param speed Vitesse des moteurs (valeur entre 0 et 1024).
  */
-void moveBackward(int speed) {
+void MOTORS_moveBackward(int speed) {
     digitalWrite(MOTOR1_IN1, LOW);
     digitalWrite(MOTOR1_IN2, HIGH);
     pwmWrite(MOTOR1_EN, speed);
@@ -57,7 +57,7 @@ void moveBackward(int speed) {
 /**
  * @brief Arrête immédiatement les deux moteurs.
  */
-void stopMotors() {
+void MOTORS_stopMotors() {
     digitalWrite(MOTOR1_IN1, LOW);
     digitalWrite(MOTOR1_IN2, LOW);
     pwmWrite(MOTOR1_EN, 0);
@@ -72,7 +72,7 @@ void stopMotors() {
  * 
  * @param speed Vitesse à laquelle effectuer le virage (valeur entre 0 et 1024).
  */
-void turnLeft(int speed) {
+void MOTORS_turnLeft(int speed) {
     digitalWrite(MOTOR1_IN1, LOW); // Arrête le moteur droit
     digitalWrite(MOTOR1_IN2, LOW);
     pwmWrite(MOTOR1_EN, 0);
@@ -87,7 +87,7 @@ void turnLeft(int speed) {
  * 
  * @param speed Vitesse à laquelle effectuer le virage (valeur entre 0 et 1024).
  */
-void turnRight(int speed) {
+void MOTORS_turnRight(int speed) {
     digitalWrite(MOTOR1_IN1, HIGH);
     digitalWrite(MOTOR1_IN2, LOW);
     pwmWrite(MOTOR1_EN, speed);

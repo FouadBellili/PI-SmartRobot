@@ -14,40 +14,40 @@
 /**
  * @brief Initialise les moteurs en configurant les broches nécessaires comme sorties.
  */
-void initMotors();
+void MOTORS_initMotors();
 
 /**
  * @brief Fait avancer les deux moteurs à une vitesse donnée.
  * 
  * @param speed La vitesse des moteurs (plage selon l'implémentation, typiquement 0-255 pour le PWM).
  */
-void moveForward(int speed);
+void MOTORS_moveForward(int speed);
 
 /**
  * @brief Fait reculer les deux moteurs à une vitesse donnée.
  * 
  * @param speed La vitesse des moteurs (plage selon l'implémentation, typiquement 0-255 pour le PWM).
  */
-void moveBackward(int speed);
+void MOTORS_moveBackward(int speed);
 
 /**
  * @brief Arrête immédiatement les deux moteurs.
  */
-void stopMotors();
+void MOTORS_stopMotors();
 
 /**
  * @brief Effectue une rotation vers la gauche en contrôlant la vitesse ou la direction des moteurs.
  * 
  * @param speed La vitesse à laquelle effectuer le virage (plage selon l'implémentation).
  */
-void turnLeft(int speed);
+void MOTORS_turnLeft(int speed);
 
 /**
  * @brief Effectue une rotation vers la droite en contrôlant la vitesse ou la direction des moteurs.
  * 
  * @param speed La vitesse à laquelle effectuer le virage (plage selon l'implémentation).
  */
-void turnRight(int speed);
+void MOTORS_turnRight(int speed);
 
 #endif // MOTORS_H
 

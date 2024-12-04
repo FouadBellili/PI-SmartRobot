@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <sys/time.h>
 #include "ultraSound.h"  // Header file for ultrasonic sensor
-#include "moteurs.h"  // Header file for motor control functions
+#include "motors.h"  // Header file for motor control functions
 
 // Initialize the ultrasonic sensor
 void ULTRASOUND_init(void) {
