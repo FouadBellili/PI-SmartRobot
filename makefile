@@ -49,6 +49,10 @@ clean:
 	@find doc -type f -name '*.pdf' -delete
 	@find doc -type f -name '*.aux' -delete
 	@find doc -type f -name '*.log' -delete
+	@find code -type f -name '*.o' -delete
+	@find code -type f -name '*.a' -delete
+	rm -rf code/labyrinthe/bin
+	rm -rf code/robot/bin
 
 
 robot : $(ROBOTDIR)/$(BINDIR)/robot
