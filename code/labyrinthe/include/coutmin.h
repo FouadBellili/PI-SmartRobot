@@ -3,6 +3,6 @@
 
 #include "tuple.h"
 
-void* coutMin(Tuple *list liste,int length)
+void* coutMin(Queue liste)
 
 #endif
