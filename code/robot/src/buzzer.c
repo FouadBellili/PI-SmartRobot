@@ -19,3 +19,6 @@ void playTone(int frequency, int duration) {
         delayMicroseconds(halfPeriod); // Attends la demi-période
     }
 }
+void buzzerStop(void) {
+    digitalWrite(BUZZER_PIN, LOW);  // Éteint le buzzer
+}

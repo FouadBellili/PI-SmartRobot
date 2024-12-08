@@ -7,5 +7,6 @@
 // Prototype des fonctions
 void buzzerInit(void);
 void playTone(int frequency, int duration);
+void buzzerStop(void);
 
 #endif // BUZZER_H
