@@ -30,8 +30,8 @@ void MOTORS_initMotors() {
  * @param speed Vitesse des moteurs (valeur entre 0 et 1024).
  */
 void MOTORS_moveForward(int speed) {
-    digitalWrite(MOTOR1_IN1, HIGH);
-    digitalWrite(MOTOR1_IN2, LOW);
+    digitalWrite(MOTOR1_IN1, LOW);
+    digitalWrite(MOTOR1_IN2, HIGH);
     pwmWrite(MOTOR1_EN, speed); // Vitesse entre 0 et 1024
 
     digitalWrite(MOTOR2_IN1, HIGH);

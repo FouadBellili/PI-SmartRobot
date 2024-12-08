@@ -4,7 +4,7 @@
 // Définitions des broches pour le moteur 1
 #define MOTOR1_EN 12    ///< Broche d'activation pour le moteur 1
 #define MOTOR1_IN1 17   ///< Broche d'entrée 1 pour le moteur 1
-#define MOTOR1_IN2 4    ///< Broche d'entrée 2 pour le moteur 1
+#define MOTOR1_IN2 18    ///< Broche d'entrée 2 pour le moteur 1
 
 // Définitions des broches pour le moteur 2
 #define MOTOR2_EN 13    ///< Broche d'activation pour le moteur 2
