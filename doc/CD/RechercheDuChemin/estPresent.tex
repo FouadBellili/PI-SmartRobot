@@ -10,16 +10,22 @@
     \small
     \fonctionAvecPreconditions
     {estPresent}
-    {queue : \textbf{file<(NNN,NNN)>},element : \textbf{(NNN,NNN)}}
+    {queue : \textbf{file<(NNN,NNN)>},couple : \textbf{(NNN,NNN)}}
     {\textbf{Booleen}}
     {non(isEmpty(queue))}
-    {i: \textbf{NNN},temp :\textbf{file<(NNN,NNN)>}}
+    {i: \textbf{NNN}}
     {
         \pour{i}{1}{queueSize(queue)}{}
         {
             \affecter{element}{dequeue(queue)}
-            \sialors{}
+            \sialors{element.case = couple.case}
+            {
+                \instruction{enqueue(queue,element)}
+                \retourner{True}
+            }
+            \instruction{enqueue(queue,element)}
         }
+        \retourner{False}
     }
 \end{algorithme}
 \end{document}
