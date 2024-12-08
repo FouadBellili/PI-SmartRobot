@@ -1,17 +1,16 @@
 #include <stdio.h>
 #include "reconstruit.h"
+#include "queue.h"
 
-
-void* reconstruit(int list* path, int *list predecessor, int current, int start){
+void*  reconstruit(Queue* path, int *list predecessor, int current, int start){
 
     if (current == start)
         {
-            
-            return 
+            enqueue(path,current);
         }
-
-
-
-
-
+    else
+        {
+            enqueue(path,current);
+            reconstruit(path,predecessor,predecessor[current],start);
+        }
 }

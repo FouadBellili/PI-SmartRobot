@@ -2,17 +2,24 @@
 #include "coutmin.h"
 #include "tuple.h"
 
-void* coutMin(Tuple *list liste,int length){
+void* coutMin(Queue queue){
     int i;
-    if (liste != NULL){
-        Tuple minimum = liste[0]
-        for (i=1;i<= length;i++)
+    Queue temp;
+    if (not (isEmpty(queue))){
+        Tuple minimum = dequeue(queue);
+        enqueue(temp,minimum)
+        for (i=1;i<= queueSize(queue);i++)
             {
-                if (liste[i].cost < minimum.cost)
+                Tuple element = dequeue(queue);
+                enqueue(temp,element);
+                if (minimum.cost > element.cost) 
                 {
-                    minimum = liste[i];
-                }
+                    minimum=element;
+                } 
+
             }
+        *queue = *temp;
+        destroyQueue(temp);
         return minimum
     }
     return error 
