@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+
+%\input{setup/setup}
+%\input{setup/error}
+%\input{setup/macrox}
+
+\title{ROBOT DESTRUCTEUR}
+%\refproj{ROBOT SUIVEUR DE LIGNE}
+\author{Kawtar EL GUEDDARI, Yohann GUENEGOU, Romann BONHOMME, Fouad BELLILI, Paul FOUGERAY}
+\date{Décembre 2024}
+
+\begin{document}
+
+\input{sections/coverPage}
+\input{sections/colophon}
+\input{sections/titlepage}
+
+\tableofcontents
+
+\chapter{Introduction}
+\input{sections/intro}
+
+\chapter{Développement}
+
+\section{Algorithmique}
+\input{sections/info}
+
+\section{Électronique}
+\input{sections/elec}
+
+
+
+\appendix
+\chapter{Test}
+\thispagestyle{courant} 
+
+Contenu de l'annexe A.
+
+\listoffigures
+\thispagestyle{courant}
+
+\end{document}
