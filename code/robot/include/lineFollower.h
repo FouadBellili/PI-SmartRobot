@@ -28,7 +28,6 @@
  */
 #define RIGHT_FOLLOWER 27
 
-g
 #define LEFT_FOLLOWER 23
 
 /**
