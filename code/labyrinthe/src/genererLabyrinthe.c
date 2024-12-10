@@ -7,10 +7,10 @@
 
 Labyrinthe* LABYRINTHE_generateLabyrinthe(
     unsigned int width, unsigned int height, unsigned int entryBox, unsigned int exitBox, Queue *connectionQueue);  {
-    int size = queueSize(Queue *connectionQueue)
+    int size = QUEUE_queueSize(Queue *connectionQueue)
     Labyrinthe* laby = LABYRINTHE_labyrinthe(width, height, entryBox, exitBox); // Initialisation du labyrinthe
 
-    while (!isEmpty(size)) {
+    while (!QUEUE_isEmpty(size)) {
     
         // Obtenir les connexions
         

@@ -12,15 +12,15 @@ void* pathFinder(labyrinthe* maze){
     int end = LABYRINTHE_exitBox(maze);
     int start = LABYRINTHE_entryBox(maze);
     int predecessor[LABYRINTHE_height(maze)*LABYRINTHE_width(maze)]={0};
-    Queue listO = createQueue();
+    Queue listO = QUEUE_createQueue();
     Tuple debut;
     debut.case=start;
     debut.cost=fonctionHeuristique(maze,start,end);
-    enqueue(listO,debut);
+    QUEUE_enqueue(listO,debut);
     while (not(isEmpty(listO))) {
         Tuple current = coutMin(listO);
         if (current.case = end) {
-            path= createQueue();
+            path= QUEUE_createQueue();
             reconstruct(path*,predecessor,current,start);    
             return *path
         }
@@ -37,7 +37,7 @@ void* pathFinder(labyrinthe* maze){
                     neighbor.cost=tempcost;
                     if (not(isPresent(listO,neighbor)))
                     {
-                        enqueue(listO,neighbor);
+                        QUEUE_enqueue(listO,neighbor);
                     }
                 }
             }

@@ -27,7 +27,7 @@ typedef struct Queue {
  *
  * @return Pointeur vers la structure File nouvellement créée.
  */
-Queue* createQueue();
+Queue* QUEUE_createQueue();
 
 /**
  * @brief Vérifie si la file est vide.
@@ -35,7 +35,7 @@ Queue* createQueue();
  * @param file Pointeur vers la file.
  * @return true si la file est vide, sinon false.
  */
-bool isEmpty(unsigned int queueSize);
+bool QUEUE_isEmpty(unsigned int queueSize);
 
 /**
  * @brief Ajoute un élément à la file.
@@ -43,7 +43,7 @@ bool isEmpty(unsigned int queueSize);
  * @param file Pointeur vers la file.
  * @param valeur La valeur à ajouter à la file.
  */
-void enqueue(Queue* queue, Element element);
+void QUEUE_enqueue(Queue* queue, Element element);
 
 /**
  * @brief Retire et retourne l'élément en début de file.
@@ -51,14 +51,14 @@ void enqueue(Queue* queue, Element element);
  * @param file Pointeur vers la file.
  * @return La valeur de l'élément retiré.
  */
-Element dequeue(Queue* queue);
+Element QUEUE_dequeue(Queue* queue);
 
 /**
  * @brief Libère la mémoire utilisée par la file.
  *
  * @param file Pointeur vers la file.
  */
-void destroyQueue(Queue* queue);
+void QUEUE_destroyQueue(Queue* queue);
 
 /**
  * @brief Retourne la taille actuelle de la file.
@@ -66,7 +66,7 @@ void destroyQueue(Queue* queue);
  * @param file Pointeur vers la file.
  * @return La taille de la file.
  */
-int queueSize(Queue* queue);
+int QUEUE_queueSize(Queue* queue);
 
 #endif // QUEUE_H
 

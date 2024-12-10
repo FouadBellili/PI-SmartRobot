@@ -4,15 +4,15 @@
 
 void* isPresent(Queue queue, Tuple couple) {
     int i;
-    for (i=1;i<= queueSize(queue);i++)
+    for (i=1;i<= QUEUE_queueSize(queue);i++)
     {
-        element=dequeue(queue);
+        element=QUEUE_dequeue(queue);
         if (element.case == Tuple.case)
         {
-            enqueue(queue,element);
+            QUEUE_enqueue(queue,element);
             return true 
         }
-        enqueue(queue,element);
+        QUEUE_enqueue(queue,element);
     }
     return false
 }

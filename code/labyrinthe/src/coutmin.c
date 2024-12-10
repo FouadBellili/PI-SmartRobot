@@ -5,13 +5,13 @@
 void* coutMin(Queue queue){
     int i;
     Queue temp;
-    if (not (isEmpty(queue))){
-        Tuple minimum = dequeue(queue);
-        enqueue(temp,minimum)
-        for (i=1;i<= queueSize(queue);i++)
+    if (not (QUEUE_isEmpty(queue))){
+        Tuple minimum = QUEUE_dequeue(queue);
+        QUEUE_enqueue(temp,minimum)
+        for (i=1;i<= QUEUE_queueSize(queue);i++)
             {
-                Tuple element = dequeue(queue);
-                enqueue(temp,element);
+                Tuple element = QUEUE_dequeue(queue);
+                QUEUE_enqueue(temp,element);
                 if (minimum.cost > element.cost) 
                 {
                     minimum=element;
@@ -19,7 +19,7 @@ void* coutMin(Queue queue){
 
             }
         *queue = *temp;
-        destroyQueue(temp);
+        QUEUE_destroyQueue(temp);
         return minimum
     }
     return error 

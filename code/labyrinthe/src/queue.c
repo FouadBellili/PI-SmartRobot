@@ -6,9 +6,9 @@
 /**
  * @brief Crée une nouvelle file vide.
  *
- * @return Pointeur vers la structure ConnexionsQueue nouvellement créée.
+ * @return Pointeur vers la structure ConnexionsQueue créée.
  */
-Queue* createQueue() {
+Queue* QUEUE_createQueue() {
     Queue* queue = (Queue*)malloc(sizeof(Queue));
     if (!queue) {
         printf("Memory allocation error for the queue.\n");
@@ -26,7 +26,7 @@ Queue* createQueue() {
  * @param queue Pointeur vers la file.
  * @return true si la file est vide, sinon false.
  */
-bool isEmpty(ConnexionsQueue* queue) {
+bool QUEUE_isEmpty(ConnexionsQueue* queue) {
     return (*queue).size == 0;
 }
 
@@ -36,7 +36,7 @@ bool isEmpty(ConnexionsQueue* queue) {
  * @param queue Pointeur vers la file.
  * @param element L'élément à ajouter à la file.
  */
-int enqueue(Queue* queue, Element element) {
+int QUEUE_enqueue(Queue* queue, Element element) {
     Element* newElement = (Element*)malloc(sizeof(Element));
     if (!newElement) {
         printf("Memory allocation error for a new element.\n");
@@ -45,7 +45,7 @@ int enqueue(Queue* queue, Element element) {
     (*newElement).connexion = element.connexion;
     (*newElement).nextElement = NULL;
 
-    if (isEmpty(queue)) {
+    if (QUEUE_isEmpty(queue)) {
         (*queue).front = newElement;
         (*queue).rear = newElement;
     } else {
@@ -63,8 +63,8 @@ int enqueue(Queue* queue, Element element) {
  * @param queue Pointeur vers la file.
  * @return L'élément retiré.
  */
-Element dequeue(ConnexionsQueue* queue) {
-    if (isEmpty(queue)) {
+Element QUEUE_dequeue(ConnexionsQueue* queue) {
+    if (QUEUE_isEmpty(queue)) {
         printf("The queue is empty. Cannot dequeue.\n");
         return -1; 
     }
@@ -87,9 +87,9 @@ Element dequeue(ConnexionsQueue* queue) {
  *
  * @param queue Pointeur vers la file.
  */
-void destroyQueue(Queue* queue) {
-    while (!isEmpty(queue)) {
-        dequeue(queue); 
+void QUEUE_destroyQueue(Queue* queue) {
+    while (!QUEUE_isEmpty(queue)) {
+        QUEUE_dequeue(queue); 
     }
     free(queue); 
 }
@@ -100,7 +100,7 @@ void destroyQueue(Queue* queue) {
  * @param queue Pointeur vers la file.
  * @return La taille de la file.
  */
-int queueSize(Queue* queue) {
+int QUEUE_queueSize(Queue* queue) {
     return (*queue).size;
 }
 
