@@ -29,18 +29,18 @@ int READER_labyrinthe(const char* filePath, int* width, int* height, int* entry,
 
     if (fgets(line, sizeof(line), file) != NULL) {
         *width = atoi(line);  
-        *height = atoi(strchr(line, ' ') + 1);  
+        *height = atoi(line);  
     }
 
     if (fgets(line, sizeof(line), file) != NULL) {
         char currentDir;
-        sscanf(line, "%d %c", entry, &currentDir);  
+        sscanf(line, "%d%c", entry, &currentDir);  
         *initialDir = READER_giveDirection(currentDir);
     }
 
     if (fgets(line, sizeof(line), file) != NULL) {
         char currentDir;
-        sscanf(line, "%d %c", exit, &currentDir);  
+        sscanf(line, "%d%c", exit, &currentDir);  
         *finalDir = READER_giveDirection(currentDir);
     }
 
