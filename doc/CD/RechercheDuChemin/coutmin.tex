@@ -9,20 +9,24 @@
     \small
     \fonctionAvecPreconditions
     {coutMin}
-    {liste : \textbf{liste [1..MAX] de (NNN,NNN)}}
+    {queue : \textbf{Queue $<$(NNN,NNN)$>$}}
     {\textbf{(NNN,NNN)}}
-    {liste $\neq$ ListeVide()}
-    {}
+    {not(isEmpty(queue)}
+    {minimum,element : \textbf{(NNN,NNN)}, i:\textbf{NNN}}
     {
-    \affecter {n}{length(liste)}
-    \affecter {minimum}{ObtenirElement(liste,0)}
-    \pour {i}{1}{n}{}
-    	{
-    	\sialors{ObtenirElement(liste,i)[1] $<$ minimum[1]}
-    		{
-    		\affecter{minimum}{liste[i]}
-    		}
-    	}
+    \affecter{minimum}{dequeue(queue)}
+    \instruction{enqueue(temp,minimum)}
+    \pour{i}{1}{}{queueSize(queue)}
+    {
+    	\affecter{element}{dequeue(queue)}
+	\instruction{enqueue(temp,element)}
+	\sialors{minimum.cost>element.cost}
+	{
+		\affecter{minimum}{element}
+	}
+    }
+    \affecter{*queue}{*temp}
+    \instruction{destroyQueue(temp)}
     \retourner {minimum}
     }
 \end{algorithme}
