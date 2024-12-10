@@ -5,11 +5,11 @@ pfougeray:
 Yohann:
   Added: 1766 Removed: 111
 Romann:
-  Added: 189 Removed: 38
-Fouad:
-  Added: 597 Removed: 254
+  Added: 276 Removed: 113
 Paul:
   Added: 2002 Removed: 19401
+Fouad:
+  Added: 597 Removed: 254
 Fougeray:
   Added: 2002 Removed: 19401
 fbellili:

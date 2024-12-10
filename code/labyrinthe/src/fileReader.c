@@ -44,6 +44,12 @@ int READER_labyrinthe(const char* filePath, int* width, int* height, int* entry,
         *finalDir = READER_giveDirection(currentDir);
     }
 
+    unsigned int box1, box2;
+    while (fscanf(file, "%u-%u", &box1, &box2) == 2) {
+        Connection connection = {box1, box2};
+        enqueue(queue, connection);
+    }
+
     fclose(file);
     return 0;
 }
