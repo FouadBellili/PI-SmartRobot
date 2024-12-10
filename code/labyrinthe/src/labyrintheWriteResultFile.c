@@ -8,11 +8,11 @@ while (!QUEUE_isEmpty(instructions)){
 	Instruction currentInstruction = QUEUE_dequeue(instructions);
 	const char* instToWrite = NULL;
 	switch (currentInstruction){
-		case FORWARD: 
+		case "FORWARD": 
 			instToWrite = "AV";
-		case TURN_LEFT: 
+		case "TURN_LEFT": 
 			instToWrite = "TG";
-		case TURN_RIGHT: 
+		case "TURN_RIGHT": 
 			instToWrite = "TD";
 		default: 
 			instToWrite = "";

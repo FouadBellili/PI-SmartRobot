@@ -26,7 +26,7 @@ Queue* QUEUE_createQueue() {
  * @param queue Pointeur vers la file.
  * @return true si la file est vide, sinon false.
  */
-bool QUEUE_isEmpty(ConnexionsQueue* queue) {
+bool QUEUE_isEmpty(Queue* queue) {
     return (*queue).size == 0;
 }
 
@@ -42,7 +42,7 @@ int QUEUE_enqueue(Queue* queue, Element element) {
         printf("Memory allocation error for a new element.\n");
         return -1;
     }
-    (*newElement).connexion = element.connexion;
+    (*newElement).connection = element.connection;
     (*newElement).nextElement = NULL;
 
     if (QUEUE_isEmpty(queue)) {
@@ -63,7 +63,7 @@ int QUEUE_enqueue(Queue* queue, Element element) {
  * @param queue Pointeur vers la file.
  * @return L'élément retiré.
  */
-Element QUEUE_dequeue(ConnexionsQueue* queue) {
+Element QUEUE_dequeue(Queue* queue) {
     if (QUEUE_isEmpty(queue)) {
         printf("The queue is empty. Cannot dequeue.\n");
         return -1; 
