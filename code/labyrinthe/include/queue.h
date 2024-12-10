@@ -6,8 +6,9 @@
 /**
  * @brief Structure représentant une liste chaînée d'éléments (de connexions).
  */
-
+// test
 typedef struct Element {
+    Connection connection;
     struct Element* nextElement;  ///< Pointeur vers l’élément suivant
 } Element;
 
