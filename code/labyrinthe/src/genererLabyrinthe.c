@@ -6,22 +6,19 @@
 #include "queue.h"
 
 Labyrinthe* LABYRINTHE_generateLabyrinthe(
-    unsigned int width, unsigned int height, 
-    unsigned int entryBox, unsigned int exitBox,
-    Connection *connectionQueue) 
-    {
-    int size = queueSize(connectionQueue)
+    unsigned int width, unsigned int height, unsigned int entryBox, unsigned int exitBox, Queue *connectionQueue);  {
+    int size = queueSize(Queue *connectionQueue)
     Labyrinthe* laby = LABYRINTHE_labyrinthe(width, height, entryBox, exitBox); // Initialisation du labyrinthe
 
     while (!isEmpty(size)) {
     
         // Obtenir les connexions
         
-        Connection connections = obtenirElement(queue, 0);
+        Connection connections = obtenirElement(connectionQueue, 0);
 
         // Récupérer case1 et case2
-        int box1 = connections.box1;
-        int box2 = connections.box2;
+        int box1 = Connection.box1;
+        int box2 = Connection.box2;
 
         // Supprimer le mur entre case1 et case2
 	LABYRINTHE_breakWall(box1, box2, laby);
@@ -30,7 +27,7 @@ Labyrinthe* LABYRINTHE_generateLabyrinthe(
         for (int i = 0; i < queueSize - 1; i++) {
             queue[i] = queue[i + 1];
         }
-        queueSize--;
+        size--;
     }
 
     return laby;

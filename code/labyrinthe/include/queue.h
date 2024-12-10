@@ -2,14 +2,12 @@
 #define QUEUE_H
 
 #include <stdbool.h>
-#include "connections.h"
-
+#include "labyrinthe.h"
 /**
  * @brief Structure représentant une liste chaînée d'éléments (de connexions).
  */
 
 typedef struct Element {
-    Connection connections;           ///< La connexion entre deux cases
     struct Element* nextElement;  ///< Pointeur vers l’élément suivant
 } Element;
 
