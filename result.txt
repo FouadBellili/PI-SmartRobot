@@ -1,0 +1,20 @@
+Kawtar:
+  Added: 756 Removed: 679
+pfougeray:
+  Added: 41349 Removed: 31613
+Yohann:
+  Added: 1766 Removed: 111
+Romann:
+  Added: 189 Removed: 38
+Fouad:
+  Added: 597 Removed: 254
+Paul:
+  Added: 2002 Removed: 19401
+Fougeray:
+  Added: 2002 Removed: 19401
+fbellili:
+  Added: 635 Removed: 255
+Aaqui-nas:
+  Added: 15 Removed: 0
+root:
+  Added: 30 Removed: 1
