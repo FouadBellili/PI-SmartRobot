@@ -1,10 +1,12 @@
 #ifndef GENERATEORDERS_H
 #define GENERATEORDERS_H
 
-#include "labyrinth.h"
+#include "labyrinthe.h"
+#include "queue.h"
 #include "instruction.h"
+#include "direction.h"
 
-Queue generateOrders(Labyrinth labyrinth, Direction entryDirection, Direction exitDirection);
+Queue generateOrders(Labyrinthe labyrinthe, Direction entryDirection, Direction exitDirection);
 
 #endif // GENERATEORDERS_H
 
