@@ -15,10 +15,10 @@
     {
         \sialorssinon{current$=$start}
         {
-            \retourner{ajouter(path,current)}
+            \retourner{enqueue(path,current)}
         }
         {
-            \instruction{ajouter(path,current)}
+            \instruction{enqueue(path,current)}
             \retourner{reconstruct(path,predecessor,predecessor[current],start)}
         }
     }
