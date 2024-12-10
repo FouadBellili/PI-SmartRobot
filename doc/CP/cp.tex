@@ -41,12 +41,16 @@ fonction labyrintheGenerate(labWidth, labHeight, entry, exit: Integer; queue: Qu
   0 <= exit <= labWidth * labHeight
   entry != exit
 
-fonction labyrintheMinCost(list: Array [1..MAX] of (Integer, Integer)): (Integer, Integer)
-- preconditions : list != emptyList()
+fonction labyrintheMinCost(queue: Queue<(Integer, Integer)>): (Integer, Integer)
+- preconditions : not(isEmpty(queue))
 
-fonction labyrintheHeuristicFunction(cell1: Integer, cell2: Integer): Integer
+fonction labyrintheHeuristicFunction(labyrinth: Labyrith, cell1: Integer, cell2: Integer): Integer
 
 fonction labyrinthePathSearch(labyrinth: Labyrinth): Queue<Integer>
+
+procedure labyrinthReconstruct(E/S path; Queue<Integer>, E predecessor: List[1..MAX]of Integer, E current,start : Integer)
+
+fonction labyrinthIsPresent(queue: Queue<(Integer,Integer)>, couple: (Integer,Integer)) : Booleen
 
 fonction labyrintheEntryCell(labyrinth: Labyrinth): Integer
 
