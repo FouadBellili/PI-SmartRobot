@@ -1,5 +1,4 @@
 #include "generateOrders.h"
-#include "giveInstruction.h"
 #include "pathfinding.h" // Assuming this provides `findPath`
 
 Queue generateOrders(Labyrinthe labyrinthe, Direction entryDirection, Direction exitDirection) {

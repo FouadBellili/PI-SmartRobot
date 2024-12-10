@@ -2,6 +2,7 @@
 #define GENERATEORDERS_H
 
 #include "labyrinthe.h"
+#include "giveInstruction.h"
 #include "queue.h"
 #include "instruction.h"
 #include "direction.h"
