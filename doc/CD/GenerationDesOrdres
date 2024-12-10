@@ -4,102 +4,103 @@
 
 \begin{document}
 
-\title{Pseudocode Direction et Instructions}
+\title{Pseudocode Target Direction and Instructions}
 \author{}
 \date{}
 \maketitle
 
 \section*{Pseudocode}
 
-\subsection*{Fonction \texttt{DirectionCible}}
+\subsection*{Function \texttt{targetDirection}}
 
 \begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
-fonction DirectionCible(origine, cible: Entier): Direction
+function targetDirection(origin, target: Integer): Direction
 
-Debut
-    Si cible < origine - 1 alors
-        retourner HAUT
-    SinonSi cible = origine + 1 alors
-        retourner DROITE
-    SinonSi cible = origine - 1 alors
-        retourner GAUCHE
-    SinonSi cible > origine + 1 alors
-        retourner BAS
-    FinSi
-Fin
+Begin
+    If target < origin - 1 then
+        return UP
+    ElseIf target = origin + 1 then
+        return RIGHT
+    ElseIf target = origin - 1 then
+        return LEFT
+    ElseIf target > origin + 1 then
+        return DOWN
+    EndIf
+End
 \end{lstlisting}
 
-\subsection*{Fonction \texttt{DirectionsToInstruction}}
+\subsection*{Function \texttt{directionsToInstruction}}
 
 \begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
-fonction DirectionsToInstruction(directionEntree, directionSortie: Direction): Instruction
+function directionsToInstruction(inputDirection, outputDirection: Direction): Instruction
 
-Debut
-    Cas
-        Si directionEntree = directionSortie alors
-            retourner Avancer
-        SinonSi directionEntree = HAUT et directionSortie = GAUCHE alors
-            retourner Gauche
-        SinonSi directionEntree = HAUT et directionSortie = DROITE alors
-            retourner Droite
-        SinonSi directionEntree = GAUCHE et directionSortie = HAUT alors
-            retourner Droite
-        SinonSi directionEntree = GAUCHE et directionSortie = BAS alors
-            retourner Gauche
-        SinonSi directionEntree = DROITE et directionSortie = HAUT alors
-            retourner Gauche
-        SinonSi directionEntree = DROITE et directionSortie = BAS alors
-            retourner Droite
-        SinonSi directionEntree = BAS et directionSortie = GAUCHE alors
-            retourner Droite
-        SinonSi directionEntree = BAS et directionSortie = DROITE alors
-            retourner Gauche
-        SinonSi directionEntree = HAUT et directionSortie = BAS alors
-            retourner Demi_tour
-        SinonSi directionEntree = BAS et directionSortie = HAUT alors
-            retourner Demi_tour
-        SinonSi directionEntree = GAUCHE et directionSortie = DROITE alors
-            retourner Demi_tour
-        SinonSi directionEntree = DROITE et directionSortie = GAUCHE alors
-            retourner Demi_tour
-    FinCas
-Fin
+Begin
+    Case
+        If inputDirection = outputDirection then
+            return MoveForward
+        ElseIf inputDirection = UP and outputDirection = LEFT then
+            return TurnLeft
+        ElseIf inputDirection = UP and outputDirection = RIGHT then
+            return TurnRight
+        ElseIf inputDirection = LEFT and outputDirection = UP then
+            return TurnRight
+        ElseIf inputDirection = LEFT and outputDirection = DOWN then
+            return TurnLeft
+        ElseIf inputDirection = RIGHT and outputDirection = UP then
+            return TurnLeft
+        ElseIf inputDirection = RIGHT and outputDirection = DOWN then
+            return TurnRight
+        ElseIf inputDirection = DOWN and outputDirection = LEFT then
+            return TurnRight
+        ElseIf inputDirection = DOWN and outputDirection = RIGHT then
+            return TurnLeft
+        ElseIf inputDirection = UP and outputDirection = DOWN then
+            return UTurn
+        ElseIf inputDirection = DOWN and outputDirection = UP then
+            return UTurn
+        ElseIf inputDirection = LEFT and outputDirection = RIGHT then
+            return UTurn
+        ElseIf inputDirection = RIGHT and outputDirection = LEFT then
+            return UTurn
+    EndCase
+End
 \end{lstlisting}
 
-\subsection*{Fonction \texttt{DonneInstruction}}
+\subsection*{Function \texttt{giveInstruction}}
 
 \begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
-fonction DonneInstruction(origine, cible: Entier; directionEntree: Direction): Instruction
+function giveInstruction(origin, target: Integer; inputDirection: Direction): Instruction
 
-Debut
-    directionSortie <- DirectionCible(origine, cible)
-    retourner DirectionsToInstruction(directionEntree, directionSortie)  
-Fin
+Begin
+    outputDirection <- targetDirection(origin, target)
+    return directionsToInstruction(inputDirection, outputDirection)  
+End
 \end{lstlisting}
 
-\subsection*{Fonction \texttt{DonneInstruction}}
+\subsection*{Function \texttt{generateInstructions}}
 
 \begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
-fonction generationDesOrdres (lab: Labyrinthe; directionEntree, directionSortie: Direction): File<Instruction>
+function generateInstructions (maze: Maze; inputDirection, outputDirection: Direction): Queue<Instruction>
 
 Declarations 
-	i:Naturel
-	chemin: File<NNN>
-	case_courante, case_sortie: NNN
-Debut
+	i: Natural
+	path: Queue<NNN>
+	currentCell, exitCell: NNN
+Begin
 	i <- 0
-	chemin <- RechercheDuChemin(lab)
-	case_sortie <- chemin[longueur(chemin)]
-	case_courante <- chemin[0]
+	path <- findPath(maze)
+	exitCell <- path[length(path)]
+	currentCell <- path[0]
 	
-		Tant que non(case_courante=case_sortie) faire
-			instructions[i] <- DonneInstruction(chemin[i], chemin[i+1], directionEntree)
+		While not(currentCell=exitCell) do
+			instructions[i] <- giveInstruction(path[i], path[i+1], inputDirection)
 			i <- i+1
-			case_courante <- chemin[i]
-		FinTantque
+			currentCell <- path[i]
+		EndWhile
 		
-	retourner instructions
-Fin
+	return instructions
+End
 \end{lstlisting}
 
 \end{document}
+
