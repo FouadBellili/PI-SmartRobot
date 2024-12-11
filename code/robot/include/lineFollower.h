@@ -18,7 +18,7 @@
  *
  * Cette macro représente le pin GPIO qui est utilisé pour le capteur avant de suivi de ligne.
  */
-#define FRONT_FOLLOWER 22
+#define FRONT_FOLLOWER 25
 
 /**
  * @def RIGHT_FOLLOWER
@@ -26,7 +26,7 @@
  *
  * Cette macro représente le pin GPIO qui est utilisé pour le capteur droit de suivi de ligne.
  */
-#define RIGHT_FOLLOWER 27
+#define RIGHT_FOLLOWER 24
 
 #define LEFT_FOLLOWER 23
 

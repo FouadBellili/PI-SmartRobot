@@ -23,7 +23,7 @@ void robotControlLoop() {
 
         // Move forward as long as no obstacle is detected (distance > threshold)
         if (distance > DIST_THRESHOLD) {
-            MOTORS_moveForward(500);  // Move forward at 50% speed
+            MOTORS_moveForward(1023);  // Move forward at 50% speed
             buzzerStop();  // Stop the buzzer while moving
         } else {
             // Stop if an obstacle is detected (distance <= threshold)
