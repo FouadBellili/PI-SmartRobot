@@ -44,8 +44,8 @@ void FOLLOWER_setup();
  * Cette fonction lit les valeurs des capteurs gauche et droit de suivi de ligne et effectue les traitements nécessaires
  * pour déterminer si les capteurs détectent une ligne ou non.
  */
-int FOLLOWER_lateralRead();
-
+int FOLLOWER_leftRead();
+int FOLLOWER_rightRead();
 /**
  * @brief Lit les données du capteur frontal.
  *

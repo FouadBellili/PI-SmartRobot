@@ -9,10 +9,11 @@ void FOLLOWER_setup() {
     pinMode(LEFT_FOLLOWER, INPUT);
 }
 
-int FOLLOWER_lateralRead() {
-    int leftState = digitalRead(LEFT_FOLLOWER);
-    int rightState = digitalRead(RIGHT_FOLLOWER);
-    return leftState + rightState;
+int FOLLOWER_rightRead() {
+    return digitalRead(RIGHT_FOLLOWER);
+}
+int FOLLOWER_leftRead() {
+    return digitalRead(LEFT_FOLLOWER);
 }
 
 int FOLLOWER_frontRead() {
