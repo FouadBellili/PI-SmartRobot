@@ -2,19 +2,17 @@
 #define LABYRINTHE_H
 #include "connections.h"
 #include "queue.h"
-#include <stddef.h> // Pour size_t
+#include <stddef.h>
 
-// Définition de la structure Labyrinthe
 typedef struct {
-    unsigned int width;          // Largeur du labyrinthe
-    unsigned int height;         // Hauteur du labyrinthe
-    unsigned int entryBox;       // Case d'entrée
-    unsigned int exitBox;        // Case de sortie
-    unsigned int* accessibleCases; // Tableau des cases accessibles
-    size_t nbAccessibleCases;    // Nombre de cases accessibles
+    unsigned int width;
+    unsigned int height;
+    unsigned int entryBox;
+    unsigned int exitBox;
+    unsigned int* accessibleCases;
+    size_t nbAccessibleCases;
 } Labyrinthe;
 
-// Prototypes des fonctions
 Labyrinthe* LABYRINTHE_labyrinthe(unsigned int width, unsigned int height, unsigned int entryBox, unsigned int exitBox);
 Labyrinthe* LABYRINTHE_breakWall(Labyrinthe* laby, unsigned int box1, unsigned int box2);
 unsigned int LABYRINTHE_width(const Labyrinthe* laby);
@@ -30,4 +28,3 @@ Labyrinthe* LABYRINTHE_generateLabyrinthe(
     Queue *connectionQueue);
 
 #endif // LABYRINTHE_H
-

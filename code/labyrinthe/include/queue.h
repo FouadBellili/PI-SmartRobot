@@ -2,7 +2,7 @@
 #define QUEUE_H
 
 #include <stdbool.h>
-#include "labyrinthe.h"
+#include <connections.h>
 /**
  * @brief Structure représentant une liste chaînée d'éléments (de connexions).
  */
@@ -35,7 +35,7 @@ Queue* QUEUE_createQueue();
  * @param file Pointeur vers la file.
  * @return true si la file est vide, sinon false.
  */
-bool QUEUE_isEmpty(unsigned int queueSize);
+bool QUEUE_isEmpty(Queue* queue);
 
 /**
  * @brief Ajoute un élément à la file.

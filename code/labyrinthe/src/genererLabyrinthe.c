@@ -2,32 +2,50 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "labyrinthe.h"
-#include "connections.h"
 #include "queue.h"
 
-Labyrinthe* LABYRINTHE_generateLabyrinthe(
-    unsigned int width, unsigned int height, unsigned int entryBox, unsigned int exitBox, Queue *connectionQueue);  {
-    int size = QUEUE_queueSize(Queue *connectionQueue)
-    Labyrinthe* laby = LABYRINTHE_labyrinthe(width, height, entryBox, exitBox); // Initialisation du labyrinthe
+// Fonction pour obtenir un élément de la file
+Connection obtenirElement(Queue *queue, int index) {
+    if (index < 0 || (unsigned int)index >= queue->size) {
+        fprintf(stderr, "Index hors limites\n");
+        exit(EXIT_FAILURE);
+    }
+    Element* current = queue->front;
+    for (int i = 0; i < index; i++) {
+        current = current->nextElement;
+    }
+    return current->connection;
+}
 
-    while (!QUEUE_isEmpty(size)) {
-    
-        // Obtenir les connexions
-        
-        Connection connections = obtenirElement(connectionQueue, 0);
+Labyrinthe* LABYRINTHE_generateLabyrinthe(unsigned int width, unsigned int height, unsigned int entryBox, unsigned int exitBox, Queue *connectionQueue) {
+    unsigned int labyWidth = width, labyHeight = height, labyEntryBox = entryBox, labyExitBox = exitBox;
+    Labyrinthe* laby = LABYRINTHE_labyrinthe(labyWidth, labyHeight, labyEntryBox, labyExitBox);
 
-        // Récupérer case1 et case2
-        int box1 = Connection.box1;
-        int box2 = Connection.box2;
+    if (laby == NULL) {
+        fprintf(stderr, "Erreur lors de l'initialisation du labyrinthe\n");
+        return NULL;
+    }
 
-        // Supprimer le mur entre case1 et case2
-	LABYRINTHE_breakWall(box1, box2, laby);
+    // Obtenir les connexions
+    Connection connections = obtenirElement(connectionQueue, 0);
 
-        // Défilement de la file (supprime la première connexion)
-        for (int i = 0; i < queueSize - 1; i++) {
-            queue[i] = queue[i + 1];
-        }
-        size--;
+    // Récupérer case1 et case2
+    int case1 = connections.box1;
+    int case2 = connections.box2;
+
+    // Supprimer le mur entre case1 et case2
+    LABYRINTHE_breakWall(laby, case1, case2);
+
+    // Défilement de la file (supprime la première connexion)
+    QUEUE_dequeue(connectionQueue);
+
+    // Répéter jusqu'à ce que la file soit vide
+    while (!QUEUE_isEmpty(connectionQueue)) {
+        connections = obtenirElement(connectionQueue, 0);
+        case1 = connections.box1;
+        case2 = connections.box2;
+        LABYRINTHE_breakWall(laby, case1, case2);
+        QUEUE_dequeue(connectionQueue);
     }
 
     return laby;
