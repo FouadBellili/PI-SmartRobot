@@ -2,18 +2,18 @@
 #define QUEUE_H
 
 #include <stdbool.h>
-#include <connections.h>
+
 /**
- * @brief Structure représentant une liste chaînée d'éléments (de connexions).
+ * @brief Structure représentant une liste chaînée d'éléments.
  */
 // test
 typedef struct Element {
-    Connection connection;
+    void* data; 
     struct Element* nextElement;  ///< Pointeur vers l’élément suivant
 } Element;
 
 /**
- * @brief Structure représentant une file de connexions.
+ * @brief Structure représentant une file générique.
  */
 
 typedef struct Queue {
@@ -43,7 +43,7 @@ bool QUEUE_isEmpty(Queue* queue);
  * @param file Pointeur vers la file.
  * @param valeur La valeur à ajouter à la file.
  */
-void QUEUE_enqueue(Queue* queue, Element element);
+int QUEUE_enqueue(Queue* queue, void* data);
 
 /**
  * @brief Retire et retourne l'élément en début de file.
@@ -51,7 +51,7 @@ void QUEUE_enqueue(Queue* queue, Element element);
  * @param file Pointeur vers la file.
  * @return La valeur de l'élément retiré.
  */
-Element QUEUE_dequeue(Queue* queue);
+void* QUEUE_dequeue(Queue* queue);
 
 /**
  * @brief Libère la mémoire utilisée par la file.

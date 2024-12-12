@@ -9,15 +9,14 @@
  * @return Pointeur vers la structure ConnexionsQueue créée.
  */
 Queue* QUEUE_createQueue() {
-    Queue* queue = (Queue*)malloc(sizeof(Queue));
-    if (!queue) {
-        printf("Memory allocation error for the queue.\n");
-        return NULL;
-    }
-    (*queue).front = NULL;
-    (*queue).rear = NULL;
-    (*queue).size = 0;
-    return queue;
+	Queue* queue = (Queue*)malloc(sizeof(Queue));
+	if (!queue) {
+		return NULL;
+	}
+	(*queue).front = NULL;
+	(*queue).rear = NULL;
+	(*queue).size = 0;
+	return queue;
 }
 
 /**
@@ -28,7 +27,7 @@ Queue* QUEUE_createQueue() {
  */
 
 bool QUEUE_isEmpty(Queue* queue) {
-    return queue->size == 0;
+	return queue->size == 0;
 }
 
 /**
@@ -39,19 +38,24 @@ bool QUEUE_isEmpty(Queue* queue) {
  */
 
 
-void QUEUE_enqueue(Queue* queue, Element element) {
-    Element* newElement = (Element*)malloc(sizeof(Element));
-    if (newElement == NULL) return;
-    newElement->connection = element.connection;
-    newElement->nextElement = NULL;
+int QUEUE_enqueue(Queue* queue, void* data) {
+	Element* newElement = (Element*)malloc(sizeof(Element));
+	if (!newElement) {
+		return -1;
+	}
+	(*newElement).data = data;
+	(*newElement).nextElement = NULL;
 
-    if (queue->rear == NULL) {
-        queue->front = queue->rear = newElement;
-    } else {
-        queue->rear->nextElement = newElement;
-        queue->rear = newElement;
-    }
-    queue->size++;
+	if (QUEUE_isEmpty(queue)) {
+		(*queue).front = newElement;
+		(*queue).rear = newElement;
+	} else {
+		(*(*queue).rear).nextElement = newElement;
+		(*queue).rear = newElement;
+	}
+
+	(*queue).size++;
+	return 0;
 }
 
 /**
@@ -60,31 +64,34 @@ void QUEUE_enqueue(Queue* queue, Element element) {
  * @param queue Pointeur vers la file.
  * @return L'élément retiré.
  */
-Element QUEUE_dequeue(Queue* queue) {
-    if (QUEUE_isEmpty(queue)) {
-        Element emptyElement = {0};
-        return emptyElement;
-    }
-    Element* temp = queue->front;
-    Element element = *temp;
-    queue->front = queue->front->nextElement;
-    if (queue->front == NULL) {
-        queue->rear = NULL;
-    }
-    free(temp);
-    queue->size--;
-    return element;
+void* QUEUE_dequeue(Queue* queue) {
+	if (QUEUE_isEmpty(queue)){
+		return NULL;
+	}
+	
+	Element* removedElement = (*queue).front;
+	void* data = (*removedElement).data;
+
+	(*queue).front = (*removedElement).nextElement;
+	if ((*queue).front == NULL) {
+		(*queue).rear = NULL; 
+	}
+	free(removedElement);
+	(*queue).size--;
+	return data;
 }
+
 /**
  * @brief Libère la mémoire utilisée par la file.
  *
  * @param queue Pointeur vers la file.
  */
 void QUEUE_destroyQueue(Queue* queue) {
-    while (!QUEUE_isEmpty(queue)) {
-        QUEUE_dequeue(queue); 
-    }
-    free(queue); 
+	while (!QUEUE_isEmpty(queue)) {
+		void* data = QUEUE_dequeue(queue); 
+		free(data);
+	}
+	free(queue); 
 }
 
 /**
@@ -94,5 +101,6 @@ void QUEUE_destroyQueue(Queue* queue) {
  * @return La taille de la file.
  */
 int QUEUE_queueSize(Queue* queue) {
-    return queue->size;
+	return (*queue).size;
 }
+
