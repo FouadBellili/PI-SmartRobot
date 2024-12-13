@@ -2,7 +2,7 @@
 #define TUPLE_H
 
 typedef struct {
-    int case;
+    int cell;
     float cost;
 } Tuple;
 

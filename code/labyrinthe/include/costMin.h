@@ -2,7 +2,8 @@
 #define coutMin_H
 
 #include "tuple.h"
+#include "queue.h"
 
-void* coutMin(Queue liste)
+void* costMin(Queue* liste);
 
 #endif
