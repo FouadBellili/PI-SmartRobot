@@ -2,7 +2,8 @@
 #define CONNECTIONS_H
 
 #include <stddef.h>  // Pour size_t
-#include "labyrinthe.h" // Inclure pour utiliser la structure Labyrinthe si nécessaire
+#include <stdlib.h>
+#include "labyrinth.h" // Inclure pour utiliser la structure Labyrinthe si nécessaire
 // Définition de la structure Connexion
 typedef struct {
     unsigned int box1; // Première case de la connexion

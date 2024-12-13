@@ -1,9 +1,9 @@
-F#include "generateOrders.h"
+#include "generateOrders.h"
 #include "pathfinding.h" // Assuming this provides `findPath`
 
-Queue generateOrders(Labyrinthe labyrinthe, Direction entryDirection, Direction exitDirection) {
+Queue generateOrders(Labyrinth labyrinth, Direction entryDirection, Direction exitDirection) {
     int index = 0;
-    Queue path = findPath(labyrinthe);
+    Queue path = pathFinder(labyrinth);
     Queue instructions = QUEUE_createQueue(); // Create a queue for instructions
     unsigned int currentCell = front(path);
     unsigned int targetCell = back(path);
