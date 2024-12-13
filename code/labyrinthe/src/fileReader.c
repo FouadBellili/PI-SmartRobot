@@ -18,7 +18,7 @@ Direction READER_giveDirection(char d) {
     }
 }
 
-int READER_labyrinthe(const char* filePath, int* width, int* height, int* entry, int* exit, Direction* initialDir, Direction* finalDir, Queue* queue) {
+int READER_labyrinth(const char* filePath, int* width, int* height, int* entry, int* exit, Direction* initialDir, Direction* finalDir, Queue* queue) {
     FILE* file = fopen(filePath, "r");
     if (!file) {
         perror("Error opening file");
@@ -46,7 +46,9 @@ int READER_labyrinthe(const char* filePath, int* width, int* height, int* entry,
 
     unsigned int box1, box2;
     while (fscanf(file, "%u-%u", &box1, &box2) == 2) {
-        Connection connection = {box1, box2};
+        Connection* connection = (Connection*)malloc(sizeof(Connection));
+        connection->box1 = box1;
+        connection->box2 = box2;
         QUEUE_enqueue(queue, connection);
     }
 
