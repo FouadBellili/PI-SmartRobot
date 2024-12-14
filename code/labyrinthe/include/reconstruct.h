@@ -4,6 +4,6 @@
 #include <stdio.h>
 #include "queue.h"
 
-void*  reconstruct(Queue* path, int predecessor, int current, int start);
+void reconstruct(Queue* path, int* predecessor, int current, int start);
 
 #endif
