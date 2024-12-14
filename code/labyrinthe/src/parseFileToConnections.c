@@ -10,7 +10,7 @@ Queue* parseFileToConnections(const char* filepath, unsigned int* width, unsigne
         return NULL;
     }
 
-    Queue* connectionQueue = QUEUE_create();
+    Queue* connectionQueue = QUEUE_createQueue();
     if (!connectionQueue) {
         fclose(file);
         return NULL;
@@ -32,8 +32,19 @@ Queue* parseFileToConnections(const char* filepath, unsigned int* width, unsigne
             token = strtok(NULL, "-");
             unsigned int cell2 = (unsigned int)atoi(token);
 
-            Connection conn = {cell1, cell2};
-            QUEUE_enqueue(connectionQueue, conn);
+            // Crée une connexion dynamique
+            Connection* connectionPtr = malloc(sizeof(Connection));
+            if (!connectionPtr) {
+                // Gérer une erreur mémoire
+                QUEUE_destroyQueue(connectionQueue);
+                fclose(file);
+                return NULL;
+            }
+            connectionPtr->cell1 = cell1;
+            connectionPtr->cell2 = cell2;
+
+            // Enfile la connexion
+            QUEUE_enqueue(connectionQueue, connectionPtr);
         } else if (line[0] == '.') {
             break;
         }
@@ -51,7 +62,7 @@ int main(int argc, char* argv[]) {
     }
 
     unsigned int width, entryCell, exitCell;
-    Queue* connectionQueue = parseFileToConnections("../labyrinth", &width, &entryCell, &exitCell);
+    Queue* connectionQueue = parseFileToConnections(argv[1], &width, &entryCell, &exitCell);
 
     if (!connectionQueue) {
         printf("Error: Could not parse the labyrinth file.\n");
@@ -63,7 +74,7 @@ int main(int argc, char* argv[]) {
 
     if (!laby) {
         printf("Error: Could not generate labyrinth.\n");
-        QUEUE_destroy(connectionQueue);
+        QUEUE_destroyQueue(connectionQueue);
         return 1;
     }
 
@@ -82,7 +93,7 @@ int main(int argc, char* argv[]) {
 
     free(laby->accessibleCells);
     free(laby);
-    QUEUE_destroy(connectionQueue);
+    QUEUE_destroyQueue(connectionQueue);
 
     return 0;
 }
