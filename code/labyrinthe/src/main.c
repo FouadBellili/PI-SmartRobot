@@ -3,32 +3,66 @@
 #include "pathFinder.h"
 #include "labyrinth.h"
 #include "queue.h"
+#include "parseFileToConnections.h"
 
-int main() {
-    Labyrinth laby;
-    
-    // Lire le labyrinthe à partir du fichier
-    if (parseFileToLabyrinth("labyrinth.txt", &laby) == NULL) {
+int main(int argc, char* argv[]) {
+    // Vérification des arguments
+    if (argc < 2) {
+        printf("Usage: %s <labyrinth_file>\n", argv[0]);
+        return 1;
+    }
+
+    unsigned int width, entryCell, exitCell;
+    // Lire les données du fichier et obtenir les connexions
+    Queue* connectionQueue = parseFileToConnections(argv[1], &width, &entryCell, &exitCell);
+    if (!connectionQueue) {
         printf("Error: Could not parse the labyrinth file.\n");
         return 1;
     }
 
-    // Test de pathFinder
-    Queue* path = pathFinder(&laby);
+    unsigned int height = width; // On suppose que le labyrinthe est carré
+    // Générer le labyrinthe
+    Labyrinth* laby = LABYRINTH_generateLabyrinthe(width, height, entryCell, exitCell, connectionQueue);
+    if (!laby) {
+        printf("Error: Could not generate labyrinth.\n");
+        QUEUE_destroyQueue(connectionQueue);
+        return 1;
+    }
 
-    // Affichage du résultat
+    // Affichage des informations sur le labyrinthe généré
+    printf("Labyrinth generated successfully:\n");
+    printf("Width: %u\n", laby->width);
+    printf("Height: %u\n", laby->height);
+    printf("Entry Cell: %u\n", laby->entryCell);
+    printf("Exit Cell: %u\n", laby->exitCell);
+
+    // Récupérer et afficher les cellules accessibles
+    size_t numAccessibleCells;
+    unsigned int* accessibleCells = LABYRINTH_accessibleCells(laby, &numAccessibleCells);
+    printf("Accessible Cells:\n");
+    for (size_t i = 0; i < numAccessibleCells; i += 2) {
+        printf("%u - %u\n", accessibleCells[i], accessibleCells[i + 1]);
+    }
+
+    // Tester le pathFinder pour trouver un chemin dans le labyrinthe
+    Queue* path = pathFinder(laby);
     if (path != NULL) {
         printf("Path found: ");
-        while (!isEmpty(path)) {
-            int cell = *(int*)QUEUE_dequeue(path); // Déqueue chaque cellule
+        while (!QUEUE_isEmpty(path)) {
+            int cell = *(int*)QUEUE_dequeue(path); // Déqueue chaque cellule du chemin
             printf("%d ", cell);
         }
         printf("\n");
-        free(path);
+        free(path); // Libérer la mémoire utilisée par le chemin
     } else {
         printf("No path found.\n");
     }
 
-    free(laby.accessibleCells);
+    // Libération de la mémoire utilisée
+    // Ne pas libérer `laby->accessibleCells` ici si c'est déjà géré dans `LABYRINTH_generateLabyrinthe`
+    free(laby); // Libérer la mémoire allouée pour le labyrinthe
+    QUEUE_destroyQueue(connectionQueue); // Libérer la mémoire de la queue de connexions
+
     return 0;
 }
+

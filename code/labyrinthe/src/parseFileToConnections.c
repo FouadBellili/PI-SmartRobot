@@ -1,5 +1,4 @@
-#include "labyrinth.h"
-#include "queue.h"
+#include "parseFileToConnections.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
