@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include "tuple.h"
 #include "costMin.h"
-#include "reconstruit.h"
+#include "reconstruct.h"
 #include "heuristicFunction.h"
 #include "queue.h"
 #include "labyrinth.h"

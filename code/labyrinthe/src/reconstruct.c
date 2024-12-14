@@ -1,6 +1,6 @@
 #include "reconstruct.h"
 
-void*  reconstruct(Queue* path, int *list predecessor, int current, int start){
+void*  reconstruct(Queue* path, int predecessor, int current, int start){
 
     if (current == start)
         {

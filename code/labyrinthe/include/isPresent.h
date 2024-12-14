@@ -3,6 +3,6 @@
 
 #include "tuple.h"
 
-void* isPresent(Queue queue, Tuple couple)
+bool isPresent(Queue* queue, Tuple couple);
 
 #endif
