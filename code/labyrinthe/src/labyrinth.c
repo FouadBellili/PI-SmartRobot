@@ -54,12 +54,34 @@ unsigned int LABYRINTH_exitCell(const Labyrinth* laby) {
     return laby ? laby->exitCell : 0;
 }
 
-unsigned int* LABYRINTH_accessibleCells(const Labyrinth* laby, size_t* numAccessibleCells) {
-    if (numAccessibleCells) {
-        *numAccessibleCells = laby ? laby->numAccessibleCells : 0;
+unsigned int* LABYRINTH_accessibleCells(const Labyrinth* laby, unsigned int cell, size_t* numAccessibleCells) {
+    if (!laby || !numAccessibleCells) {
+        *numAccessibleCells = 0;
+        return NULL;
     }
-    return laby ? laby->accessibleCells : NULL;
+
+    // Nous allons récupérer uniquement les voisins directs de la cellule donnée.
+    // Crée une liste dynamique pour stocker les voisins accessibles
+    unsigned int* accessibleCells = NULL;
+    size_t accessibleCellCount = 0;
+
+    // Parcours toutes les connexions pour trouver celles qui relient la cellule donnée à une autre
+    for (size_t i = 0; i < laby->numAccessibleCells; i += 2) {
+        if (laby->accessibleCells[i] == cell) {
+            // La cellule i est reliée à la cellule i+1
+            accessibleCells = realloc(accessibleCells, (accessibleCellCount + 1) * sizeof(unsigned int));
+            accessibleCells[accessibleCellCount++] = laby->accessibleCells[i + 1];
+        } else if (laby->accessibleCells[i + 1] == cell) {
+            // La cellule i+1 est reliée à la cellule i
+            accessibleCells = realloc(accessibleCells, (accessibleCellCount + 1) * sizeof(unsigned int));
+            accessibleCells[accessibleCellCount++] = laby->accessibleCells[i];
+        }
+    }
+
+    *numAccessibleCells = accessibleCellCount;
+    return accessibleCells;
 }
+
 
 Labyrinth* LABYRINTH_generateLabyrinthe(
     unsigned int width,

@@ -3,30 +3,30 @@
 
 void* costMin(Queue* queue) {
     if (QUEUE_isEmpty(queue)) {
-        return NULL;  // Return NULL if the queue is empty
+        return NULL;
     }
 
-    Queue tempQueue = { NULL, NULL, 0 };  // Temporary queue to hold elements while processing
-    Tuple* minimum = (Tuple*)QUEUE_dequeue(queue);  // Initialize 'minimum' with the first element
-    QUEUE_enqueue(&tempQueue, minimum);  // Add the first element to the temporary queue
+    Queue tempQueue = { NULL, NULL, 0 };
+    Tuple* minElement = NULL;
+    Tuple* candidate = NULL;
 
-    // Process the rest of the elements
+    // Parcourir les éléments pour trouver le coût minimal
     while (!QUEUE_isEmpty(queue)) {
-        Tuple* element = (Tuple*)QUEUE_dequeue(queue);
-        QUEUE_enqueue(&tempQueue, element);
-
-        // Compare and update the minimum cost element
-        if (element->cost < minimum->cost) {
-            minimum = element;  // Update minimum to the current element if its cost is lower
+        candidate = (Tuple*)QUEUE_dequeue(queue);
+        if (!minElement || candidate->cost < minElement->cost) {
+            if (minElement) {
+                QUEUE_enqueue(&tempQueue, minElement); // Réinsérer l'ancien minimum
+            }
+            minElement = candidate; // Nouveau minimum
+        } else {
+            QUEUE_enqueue(&tempQueue, candidate);
         }
     }
 
-    // Restore the original queue by copying from tempQueue
+    // Restaurer la file avec les autres éléments
     *queue = tempQueue;
-    
-    // Destroy the temporary queue as we no longer need it
-    QUEUE_destroyQueue(&tempQueue);
 
-    return minimum;  // Return the element with the minimum cost
+    return minElement; // Le minimum est retiré
 }
+
 

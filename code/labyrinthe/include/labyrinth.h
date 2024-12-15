@@ -19,7 +19,7 @@ unsigned int LABYRINTH_width(const Labyrinth* laby);
 unsigned int LABYRINTH_height(const Labyrinth* laby);
 unsigned int LABYRINTH_entryCell(const Labyrinth* laby);
 unsigned int LABYRINTH_exitCell(const Labyrinth* laby);
-unsigned int* LABYRINTH_accessibleCells(const Labyrinth* laby, size_t* numAccessibleCells);
+unsigned int* LABYRINTH_accessibleCells(const Labyrinth* laby, unsigned int cell, size_t* numAccessibleCells);
 Labyrinth* LABYRINTH_generateLabyrinthe(
     unsigned int width,
     unsigned int height,

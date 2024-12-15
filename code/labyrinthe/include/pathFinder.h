@@ -10,6 +10,6 @@
 #include "labyrinth.h"
 #include "isPresent.h"
 
-void* pathFinder(Labyrinth* labyrinth);
+Queue* pathFinder(Labyrinth* laby);
 
 #endif
