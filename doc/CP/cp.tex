@@ -27,47 +27,47 @@
 \subsection*{Fonctions et Procédures}
 
 \begin{lstlisting}[language=Python, caption=Définitions des fonctions et procédures]
-fonction labyrintheDirectionTarget(origin, target: Integer): Direction
+fonction directionTarget(origin, target: Integer): Direction
 
-fonction labyrintheDirectionsToInstruction(entryDirection, exitDirection: Direction): Instruction
+fonction directionsToInstruction(entryDirection, exitDirection: Direction): Instruction
 
-fonction labyrintheGiveInstruction(origin, target: Integer; entryDirection: Direction): Instruction
+fonction giveInstruction(origin, target: Integer; inputDirection: Direction): Instruction
 
-fonction labyrintheGenerateOrders(lab: Labyrinth; entryDirection, exitDirection: Direction): Queue<Instruction>
+fonction generateOrders(labyrinth: Labyrinth; entryDirection, exitDirection: Direction): Queue<Instruction>
 
-fonction labyrintheGenerate(labWidth, labHeight, entry, exit: Integer; queue: Queue<connections>): Labyrinth
-- preconditions :
-  0 <= entry <= labWidth * labHeight
-  0 <= exit <= labWidth * labHeight
-  entry != exit
-
-fonction labyrintheMinCost(queue: Queue<(Integer, Integer)>): (Integer, Integer)
+fonction costMin(queue: Queue<(Integer, Integer)>): (Integer, Integer)
 - preconditions : not(isEmpty(queue))
 
-fonction labyrintheHeuristicFunction(labyrinth: Labyrith, cell1: Integer, cell2: Integer): Integer
+fonction heuristicFunction(labyrinth: Labyrith, cell1: Integer, cell2: Integer): Integer
 
 fonction labyrinthePathSearch(labyrinth: Labyrinth): Queue<Integer>
 
 procedure labyrinthReconstruct(E/S path; Queue<Integer>, E predecessor: List[1..MAX]of Integer, E current,start : Integer)
 
-fonction labyrinthIsPresent(queue: Queue<(Integer,Integer)>, couple: (Integer,Integer)) : Booleen
+fonction isPresent(queue: Queue<(Integer,Integer)>, couple: (Integer,Integer)) : Booleen
 
-fonction labyrintheEntryCell(labyrinth: Labyrinth): Integer
+fonction LABYRINTH_generateLabyrinth(width, height, entryBox, exitBox: Integer; queue: Queue<connections>): Labyrinth
+- preconditions :
+  0 <= entry <= labWidth * labHeight
+  0 <= exit <= labWidth * labHeight
+  entry != exit
 
-fonction labyrintheExitCell(labyrinth: Labyrinth): Integer
+fonction LABYRINTH_entryCell(labyrinth: Labyrinth): Integer
 
-fonction labyrintheAccessibleCells(labyrinth: Labyrinth, cell: Integer): Integer
+fonction LABYRINTH_exitCell(labyrinth: Labyrinth): Integer
+
+fonction LABYRINTH_accessibleCells(labyrinth: Labyrinth, cell: Integer): Integer
 - preconditions : cell <= labWidth(labyrinth) * labHeight(labyrinth)
 
-procedure labyrintheBreakWall(E/S lab: Labyrinth, E cell1, cell2: Integer)
+procedure LABYRINTH_breakWall(E/S lab: Labyrinth, E cell1, cell2: Integer)
 - preconditions :
   cell1 < labWidth(lab) * labHeight(lab) et
   cell2 < labWidth(lab) * labHeight(lab) et
   non(isPresent(labyrintheAccessibleCells(lab, cell1), cell2))
 
-fonction labyrintheHeight(labyrinth: Labyrinth): Integer
+fonction LABYRINTH_height(labyrinth: Labyrinth): Integer
 
-fonction labyrintheWidth(labyrinth: Labyrinth): Integer
+fonction LABYRINTH_width(labyrinth: Labyrinth): Integer
 
 fonction labyrintheDecryptFile(infoLabyrinth: TextFile): (Integer, Direction, Queue<connections>)
 
