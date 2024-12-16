@@ -3,6 +3,8 @@
 #include "motors.h"      // Include motor control functions
 #include "ultraSound.h"  // Include ultrasonic sensor functions
 #include "buzzer.h"      // Include buzzer control functions
+#include "lcd_control.h"         // Include LCD control functions 
+
 
 #define DIST_THRESHOLD 30  // Distance threshold for stopping motors (in cm)
 
@@ -11,10 +13,15 @@ void robotControlLoop() {
     ULTRASOUND_init();      // Initialize ultrasonic sensor
     MOTORS_initMotors();    // Initialize motors
     buzzerInit();           // Initialize the buzzer
-
+    int handle;
+	handle = init_lcd();
     unsigned int i = 0;
     int notes[] = {262, 294, 330, 349, 392, 440, 494, 523};  // Do, Ré, Mi, Fa, Sol, La, Si, Do
     int duration = 500;  // Duration of each note in milliseconds
+    unsigned int index =0;
+    RobotController* controller;
+    initRobotController(RobotController* controller);
+    chargerCommandes(RobotController* controller, const char* cheminFichier);
 
     while (1) {
         // Measure the distance from the ultrasonic sensor
@@ -23,7 +30,22 @@ void robotControlLoop() {
 
         // Move forward as long as no obstacle is detected (distance > threshold)
         if (distance > DIST_THRESHOLD) {
-            MOTORS_moveForward(1023);  // Move forward at 50% speed
+            Commande action = CONTROLLER_readCommand(RobotController* controller, int index)
+            switch (action){
+		    case FORWARD: 
+			    MOTORS_moveForward(1023);  // Move forward at 50% speed
+                write_on_lcd(int handle,0,0, AV);
+			    break;
+		    case RIGHT: 
+                MOTORS_turnRight(1023);
+			    write_on_lcd(int handle,0,0, TD);
+			    break;
+		    case LEFT: 
+                MOTORS_turnLeft(1023);
+			    write_on_lcd(int handle,0,0, TG);
+		    	break;
+	}
+            
             buzzerStop();  // Stop the buzzer while moving
         } else {
             // Stop if an obstacle is detected (distance <= threshold)
@@ -31,6 +53,7 @@ void robotControlLoop() {
             MOTORS_stopMotors();  // Stop motors
 
             // Play a tone using the existing playTone() function
+            write_on_lcd(handle, 0, 0, STOP);
             playTone(notes[i % 8], duration);  // Play the next note in the sequence
             buzzerStop();  // Ensure the buzzer is stopped after playing the tone
             i++;  // Increment the note index for the next obstacle detection
