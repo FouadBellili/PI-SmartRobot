@@ -5,6 +5,7 @@
 #include "buzzer.h"      // Include buzzer control functions
 #include "lcd_control.h"         // Include LCD control functions 
 #include "lineFollower.h"        // Include line Fillower functions
+#include "main.h"
 
 #define DIST_THRESHOLD 30  // Distance threshold for stopping motors (in cm)
 
