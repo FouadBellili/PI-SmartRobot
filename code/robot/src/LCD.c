@@ -4,6 +4,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include "lcd_control.h"
 
 #define        AF_BASE    64
 #define        AF_RS                (AF_BASE + 0)
