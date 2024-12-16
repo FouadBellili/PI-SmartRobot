@@ -2,10 +2,9 @@
 #define INSTRUCTION_H
 
 typedef enum {
-    FORWARD,
-    TURN_LEFT,
-    TURN_RIGHT,
-    U_TURN,
+    AV,
+    TG,
+    TD,
     INVALID_INSTRUCTION
 } Instruction;
 

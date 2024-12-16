@@ -2,8 +2,9 @@
 #define DIRECTIONTARGET_H
 
 #include "direction.h"
+#include "labyrinth.h"
 
-Direction directionTarget(int origin, int target);
+Direction directionTarget(Labyrinth laby, int origin, int target);
 
 #endif // DIRECTIONTARGET_H
 

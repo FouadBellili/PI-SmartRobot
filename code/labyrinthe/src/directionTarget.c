@@ -1,14 +1,16 @@
 #include "directionTarget.h"
 
-Direction directionTarget(int origin, int target) {
-    if (target < origin - 1)
-        return UP;
-    else if (target == origin + 1)
+Direction directionTarget(Labyrinth laby, int origin, int target) {
+    if (target == origin + 1) {
         return RIGHT;
-    else if (target == origin - 1)
+    } else if (target == origin - 1) {
         return LEFT;
-    else if (target > origin + 1)
+    } else if (target == origin - laby.width) { // Si l'on se déplace verticalement
+        return UP;
+    } else if (target == origin + laby.width) {
         return DOWN;
-    return INVALID_DIRECTION; // Add a default case if necessary
+    }
+    return INVALID_DIRECTION; // Cas où aucune direction valide n'est trouvée
 }
+
 

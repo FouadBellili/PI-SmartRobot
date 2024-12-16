@@ -103,4 +103,3 @@ void QUEUE_destroyQueue(Queue* queue) {
 int QUEUE_queueSize(Queue* queue) {
 	return (*queue).size;
 }
-

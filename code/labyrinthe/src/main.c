@@ -1,9 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "pathFinder.h"
-#include "labyrinth.h"
 #include "queue.h"
+#include "directionsToInstruction.h"
 #include "parseFileToConnections.h"
+#include "labyrinth.h"
+#include "generateOrders.h"  // Inclure la fonction pour générer les ordres
 
 int main(int argc, char* argv[]) {
     // Vérification des arguments
@@ -12,61 +13,85 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    unsigned int width, entryCell, exitCell;
-    // Lire les données du fichier et obtenir les connexions
+    // Générer les ordres (instructions) pour parcourir le labyrinthe
+    Direction entryDirection = UP;  // Exemple de direction d'entrée
+    Direction exitDirection = DOWN; // Exemple de direction de sortie
+    Queue* orders = generateOrders(argv[1], entryDirection, exitDirection);
+
+    // Vérifier si la génération des ordres a réussi
+    if (orders == NULL) {
+        printf("Error: Could not generate orders.\n");
+        return 1;
+    }
+
+    // Afficher les instructions contenues dans la queue
+    printf("Instructions generated:\n");
+    while (!QUEUE_isEmpty(orders)) {
+        Instruction* instr = (Instruction*)QUEUE_dequeue(orders);
+        if (instr != NULL) {
+            // Afficher l'instruction en fonction de sa valeur
+            switch (*instr) {
+                case AV:
+                    printf("AV\n");
+                    break;
+                case TG:
+                    printf("TG\n");
+                    break;
+                case TD:
+                    printf("TD\n");
+                    break;
+                case INVALID_INSTRUCTION:
+                    printf("Invalid instruction\n");
+                    break;
+                default:
+                    printf("Unknown instruction\n");
+                    break;
+            }
+            free(instr);  // Libérer la mémoire de l'instruction après l'avoir affichée
+        }
+    }
+
+    // Libérer la mémoire de la queue d'instructions
+    QUEUE_destroyQueue(orders);
+
+    // Générer et afficher le chemin trouvé par pathFinder
+    unsigned int width, height, entryCell, exitCell;
     Queue* connectionQueue = parseFileToConnections(argv[1], &width, &entryCell, &exitCell);
     if (!connectionQueue) {
         printf("Error: Could not parse the labyrinth file.\n");
         return 1;
     }
 
-    unsigned int height = width; // On suppose que le labyrinthe est carré
-    // Générer le labyrinthe
+    // Créer un labyrinthe à partir des connexions chargées
     Labyrinth* laby = LABYRINTH_generateLabyrinthe(width, height, entryCell, exitCell, connectionQueue);
     if (!laby) {
-        printf("Error: Could not generate labyrinth.\n");
-        QUEUE_destroyQueue(connectionQueue);
+        printf("Error: Could not generate the labyrinth.\n");
+        QUEUE_destroyQueue(connectionQueue);  // Libérer la mémoire de la queue de connexions
         return 1;
     }
 
-    // Affichage des informations sur le labyrinthe généré
-    printf("Labyrinth generated successfully:\n");
-    printf("Width: %u\n", laby->width);
-    printf("Height: %u\n", laby->height);
-    printf("Entry Cell: %u\n", laby->entryCell);
-    printf("Exit Cell: %u\n", laby->exitCell);
-
-    // Récupérer et afficher les cellules accessibles
-    size_t numAccessibleCells;
-    unsigned int* accessibleCells = LABYRINTH_accessibleCells(laby, entryCell, &numAccessibleCells);
-    printf("Accessible Cells from Entry Cell %u:\n", entryCell);
-    for (size_t i = 0; i < numAccessibleCells; i++) {
-        printf("%u ", accessibleCells[i]);
-    }
-    printf("\n");
-
-    // Tester le pathFinder pour trouver un chemin dans le labyrinthe
+    // Utiliser pathFinder pour obtenir le chemin
     Queue* path = pathFinder(laby);
     if (path != NULL) {
         printf("Path found: ");
         while (!QUEUE_isEmpty(path)) {
-            int* cellPtr = (int*)QUEUE_dequeue(path);  // Déqueue chaque cellule du chemin
+            unsigned int* cellPtr = (unsigned int*)QUEUE_dequeue(path);  // Défile chaque cellule du chemin
             if (cellPtr) {
-                printf("%d ", *cellPtr);
-                free(cellPtr);  // Libérer chaque cellule du chemin
+                printf("%u ", *cellPtr); // Affichage de la cellule
+                free(cellPtr);  // Libérer chaque cellule du chemin après affichage
             }
         }
         printf("\n");
+
+        // Libérer la mémoire utilisée par le chemin
         QUEUE_destroyQueue(path);  // Libérer la file du chemin
     } else {
         printf("No path found.\n");
     }
 
     // Libération de la mémoire utilisée
-    free(laby->accessibleCells);  // Libérer les cellules accessibles
-    free(laby);  // Libérer la mémoire du labyrinthe
-    QUEUE_destroyQueue(connectionQueue);  // Libérer la mémoire des connexions
-
+    free(laby); // Libérer la mémoire allouée pour le labyrinthe
+    QUEUE_destroyQueue(connectionQueue); // Libérer la mémoire de la queue de connexions
     return 0;
 }
 
