@@ -103,3 +103,40 @@ void QUEUE_destroyQueue(Queue* queue) {
 int QUEUE_queueSize(Queue* queue) {
 	return (*queue).size;
 }
+
+Queue* reverseQueue(Queue* originalQueue) {
+    if (!originalQueue || QUEUE_isEmpty(originalQueue)) {
+        return originalQueue; // Si la file est vide ou nulle, rien à inverser
+    }
+
+    // Créer une nouvelle file pour stocker les éléments inversés
+    Queue* reversedQueue = QUEUE_createQueue();
+    if (!reversedQueue) {
+        printf("Error: Could not create reversed queue.\n");
+        return NULL;
+    }
+
+    // Stocker les éléments temporairement dans un tableau
+    int size = QUEUE_queueSize(originalQueue);
+    void** elements = (void**)malloc(size * sizeof(void*));
+    if (!elements) {
+        printf("Error: Could not allocate memory for reversing queue.\n");
+        return NULL;
+    }
+
+    // Déqueue tous les éléments de la file originale dans le tableau
+    for (int i = 0; i < size; i++) {
+        elements[i] = QUEUE_dequeue(originalQueue);
+    }
+
+    // Réenqueue les éléments dans l'ordre inverse
+    for (int i = size - 1; i >= 0; i--) {
+        QUEUE_enqueue(reversedQueue, elements[i]);
+    }
+
+    // Libérer le tableau temporaire
+    free(elements);
+
+    return reversedQueue;
+}
+

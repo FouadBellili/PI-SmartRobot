@@ -1,7 +1,7 @@
 #include "generateOrders.h"
 #include "parseFileToConnections.h"
 #include "pathFinder.h"
-#include "directionsToInstruction.h"
+#include "giveInstruction.h"
 #include "labyrinth.h"
 
 Queue* generateOrders(const char* filepath, Direction entryDirection, Direction exitDirection) {
@@ -18,7 +18,7 @@ Queue* generateOrders(const char* filepath, Direction entryDirection, Direction 
     Labyrinth* laby = LABYRINTH_generateLabyrinthe(width, height, entryCell, exitCell, connectionQueue);
     if (!laby) {
         printf("Error: Could not generate the labyrinth.\n");
-        QUEUE_destroyQueue(connectionQueue);  // Libérer la mémoire de la queue de connexions
+        QUEUE_destroyQueue(connectionQueue);
         return NULL;
     }
 
@@ -26,61 +26,86 @@ Queue* generateOrders(const char* filepath, Direction entryDirection, Direction 
     Queue* path = pathFinder(laby);
     if (!path) {
         printf("Error: No path found in the labyrinth.\n");
-        free(laby);  // Libérer la mémoire du labyrinthe
-        QUEUE_destroyQueue(connectionQueue);  // Libérer la mémoire de la queue de connexions
+        free(laby);
+        QUEUE_destroyQueue(connectionQueue);
         return NULL;
     }
 
-    // Créer une nouvelle queue pour les instructions
+    // Inverser le chemin pour aller de l'entrée vers la sortie
+    Queue* reversedPath = reverseQueue(path);
+    if (!reversedPath) {
+        printf("Error: Could not reverse the path.\n");
+        QUEUE_destroyQueue(path);
+        free(laby);
+        QUEUE_destroyQueue(connectionQueue);
+        return NULL;
+    }
+
+    // Libérer la queue originale après inversion
+    QUEUE_destroyQueue(path);
+
+    // Créer une queue pour stocker les instructions
     Queue* instructions = QUEUE_createQueue();
     if (!instructions) {
-        QUEUE_destroyQueue(path); // Libérer la mémoire de path si échec de la création des instructions
-        free(laby);  // Libérer la mémoire du labyrinthe
-        QUEUE_destroyQueue(connectionQueue);  // Libérer la mémoire de la queue de connexions
+        printf("Error: Could not create instructions queue.\n");
+        QUEUE_destroyQueue(reversedPath);
+        free(laby);
+        QUEUE_destroyQueue(connectionQueue);
         return NULL;
     }
 
     unsigned int currentCell = laby->entryCell; // Cellule de départ
-    unsigned int targetCell = laby->exitCell;  // Cellule d'arrivée
+    Direction currentDirection = entryDirection; // Direction actuelle au départ
 
-    // On continue à générer des instructions tant qu'on n'a pas atteint la cible
-    while (!QUEUE_isEmpty(path)) {
-        unsigned int* nextCellPtr = (unsigned int*)QUEUE_dequeue(path); // Défile la cellule suivante
+    // Générer les instructions à partir du chemin inversé
+    while (!QUEUE_isEmpty(reversedPath)) {
+        unsigned int* nextCellPtr = (unsigned int*)QUEUE_dequeue(reversedPath);
         if (!nextCellPtr) {
-            break; // Si la file est vide, sortir de la boucle
+            break;
         }
         unsigned int nextCell = *nextCellPtr;
 
-        // Calculer l'instruction pour passer de currentCell à nextCell
+        // Calculer la direction cible pour passer de la cellule actuelle à la suivante
+        Direction targetDirection = directionTarget(*laby, currentCell, nextCell);
+        if (targetDirection == INVALID_DIRECTION) {
+            printf("Error: Invalid connection between cells %u and %u.\n", currentCell, nextCell);
+            free(nextCellPtr);
+            continue;
+        }
+
+        // Créer une instruction en fonction des directions
         Instruction* instruction = (Instruction*)malloc(sizeof(Instruction));
         if (!instruction) {
-            QUEUE_destroyQueue(instructions); // Libérer la mémoire en cas d'échec
-            QUEUE_destroyQueue(path); // Libérer la mémoire de path
-            free(laby); // Libérer la mémoire du labyrinthe
-            QUEUE_destroyQueue(connectionQueue); // Libérer la mémoire de la queue de connexions
-            return NULL;
+            printf("Error: Could not allocate memory for instruction.\n");
+            free(nextCellPtr);
+            continue;
         }
 
-        // Convertir la direction en instruction
-        *instruction = giveInstruction(*laby, currentCell, nextCell, entryDirection);
-        QUEUE_enqueue(instructions, instruction); // Ajouter l'instruction à la queue
-
-        // Si l'instruction est un virage (TG ou TD), on ne met pas à jour la cellule
-        if (*instruction == TG || *instruction == TD) {
-            // Pas de changement de cellule, on garde `currentCell`
-        } else if (*instruction == AV) {
-            // Si l'instruction est AV, on met à jour `currentCell`
-            currentCell = nextCell;
+        *instruction = directionsToInstruction(currentDirection, targetDirection);
+        if (*instruction == INVALID_INSTRUCTION) {
+            printf("Error: Invalid instruction generated.\n");
+            free(instruction);
+            free(nextCellPtr);
+            continue;
         }
 
-        // Mettre à jour la direction d'entrée pour le prochain mouvement
-        entryDirection = directionsToInstruction(entryDirection, exitDirection);
+        // Ajouter l'instruction à la queue
+        QUEUE_enqueue(instructions, instruction);
+
+        // Mettre à jour la cellule et la direction actuelles
+        currentCell = nextCell;
+        currentDirection = targetDirection;
+
+        free(nextCellPtr);
     }
 
-    // Libérer la mémoire de path après utilisation
-    QUEUE_destroyQueue(path);
+    // Libérer la queue inversée après traitement
+    QUEUE_destroyQueue(reversedPath);
 
-    // Retourner la queue d'instructions générées
+    // Libérer les ressources inutilisées
+    free(laby);
+    QUEUE_destroyQueue(connectionQueue);
+
+    // Retourner la queue contenant les instructions
     return instructions;
 }
-

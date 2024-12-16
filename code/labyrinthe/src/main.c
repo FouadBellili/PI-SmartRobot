@@ -14,8 +14,8 @@ int main(int argc, char* argv[]) {
     }
 
     // Générer les ordres (instructions) pour parcourir le labyrinthe
-    Direction entryDirection = UP;  // Exemple de direction d'entrée
-    Direction exitDirection = DOWN; // Exemple de direction de sortie
+    Direction entryDirection = RIGHT;  // Exemple de direction d'entrée
+    Direction exitDirection = RIGHT; // Exemple de direction de sortie
     Queue* orders = generateOrders(argv[1], entryDirection, exitDirection);
 
     // Vérifier si la génération des ordres a réussi

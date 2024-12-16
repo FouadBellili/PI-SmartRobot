@@ -1,31 +1,37 @@
 #include "directionsToInstruction.h"
+#include <stdio.h>
 
-Instruction directionsToInstruction(Direction entryDirection, Direction exitDirection) {
-    if (entryDirection == exitDirection)
-        return AV;
-    else if (entryDirection == UP && exitDirection == LEFT)
-        return TG;
-    else if (entryDirection == UP && exitDirection == RIGHT)
-        return TD;
-    else if (entryDirection == LEFT && exitDirection == UP)
-        return TD;
-    else if (entryDirection == LEFT && exitDirection == DOWN)
-        return TG;
-    else if (entryDirection == RIGHT && exitDirection == UP)
-        return TG;
-    else if (entryDirection == RIGHT && exitDirection == DOWN)
-        return TD;
-    else if (entryDirection == DOWN && exitDirection == LEFT)
-        return TD;
-    else if (entryDirection == DOWN && exitDirection == RIGHT)
-        return TG;
-    else if (entryDirection == UP && exitDirection == DOWN)
+Instruction directionsToInstruction(Direction currentDirection, Direction targetDirection) {
+    printf("Checking directions: Current = %d, Target = %d\n", currentDirection, targetDirection);
+    
+    if (currentDirection == targetDirection) {
+        return AV;  // Pas de changement, avancer
+    } else if (currentDirection == UP && targetDirection == LEFT) {
+        return TG;  // Tourner à gauche
+    } else if (currentDirection == UP && targetDirection == RIGHT) {
+        return TD;  // Tourner à droite
+    } else if (currentDirection == LEFT && targetDirection == UP) {
+        return TD;  // Tourner à droite
+    } else if (currentDirection == LEFT && targetDirection == DOWN) {
+        return TG;  // Tourner à gauche
+    } else if (currentDirection == RIGHT && targetDirection == UP) {
+        return TG;  // Tourner à gauche
+    } else if (currentDirection == RIGHT && targetDirection == DOWN) {
+        return TD;  // Tourner à droite
+    } else if (currentDirection == DOWN && targetDirection == LEFT) {
+        return TD;  // Tourner à droite
+    } else if (currentDirection == DOWN && targetDirection == RIGHT) {
+        return TG;  // Tourner à gauche
+    } else if (currentDirection == UP && targetDirection == DOWN) {
         return INVALID_INSTRUCTION;
-    else if (entryDirection == DOWN && exitDirection == UP)
+    } else if (currentDirection == DOWN && targetDirection == UP) {
         return INVALID_INSTRUCTION;
-    else if (entryDirection == LEFT && exitDirection == RIGHT)
+    } else if (currentDirection == LEFT && targetDirection == RIGHT) {
         return INVALID_INSTRUCTION;
-    else if (entryDirection == RIGHT && exitDirection == LEFT)
+    } else if (currentDirection == RIGHT && targetDirection == LEFT) {
         return INVALID_INSTRUCTION;
+    }
+    
+    return INVALID_INSTRUCTION;  // En cas de direction invalide
 }
 

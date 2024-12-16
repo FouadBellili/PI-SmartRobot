@@ -68,6 +68,8 @@ void QUEUE_destroyQueue(Queue* queue);
  */
 int QUEUE_queueSize(Queue* queue);
 
+Queue* reverseQueue(Queue* originalQueue);
+
 #endif // QUEUE_H
 
 
