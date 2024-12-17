@@ -1,0 +1,26 @@
+#include <stdio.h>
+#include <wiringPi.h>
+#include <unistd.h> // Pour la fonction usleep
+#include "lineFollower.h"
+#include "motors.h"
+
+void moveUntilIntersection() {
+    FOLLOWER_setup();
+    setupMotors();
+
+    while (1) {
+        int rightState = FOLLOWER_rightRead();
+        int frontState = FOLLOWER_frontRead();
+	int leftState = FOLLOWER_leftRead();
+        // Si le capteur frontal détecte une ligne ou si les deux capteurs latéraux détectent une ligne
+        if (frontSate && (leftState == 1 || rightState == 1)) {
+            delay(500);
+            MOTORS_stopMotors();
+            printf("Intersection détectée!\n");
+            break;
+        }
+
+        MOTORS_adjust_direction(frontState, rightState, leftState);
+        usleep(10000); // Ajuster le délai selon la vitesse du robot
+    }
+}

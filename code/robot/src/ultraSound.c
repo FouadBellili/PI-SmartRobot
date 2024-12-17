@@ -22,20 +22,24 @@ float ULTRASOUND_disMeasure(void) {
     digitalWrite(ULTRA_TRIG, HIGH);
     delayMicroseconds(10);
     digitalWrite(ULTRA_TRIG, LOW);
-    
+
     // Wait for echo to go HIGH
     while (!(digitalRead(ULTRA_ECHO)));
     gettimeofday(&tv1, NULL);  // Record start time
-    
+
     // Wait for echo to go LOW
     while (digitalRead(ULTRA_ECHO));
     gettimeofday(&tv2, NULL);  // Record end time
-    
+
     // Calculate the duration of the echo pulse
     start = tv1.tv_sec * 1000000 + tv1.tv_usec;
     stop = tv2.tv_sec * 1000000 + tv2.tv_usec;
-    
+
     // Calculate the distance (speed of sound = 34000 cm/s)
     dis = (float)(stop - start) / 1000000 * 34000 / 2;  // Divide by 2 to get the round-trip distance
     return dis;
+}
+
+int ULTRASOUND_checkThreshold() {
+    return ULTRASOUND_disMeasure() < DIST_THRESHOLD;
 }
