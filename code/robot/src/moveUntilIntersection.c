@@ -9,7 +9,7 @@
 
 void moveUntilIntersection() {
     FOLLOWER_setup();
-    MOTORS_setupMotors();
+    MOTORS_initMotors();
 
     while (1) {
         int rightState = FOLLOWER_rightRead();
