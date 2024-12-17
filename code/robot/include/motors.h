@@ -49,6 +49,6 @@ void MOTORS_turnLeft(int speed);
  */
 void MOTORS_turnRight(int speed);
 
-void MOTORS_adjust_direction(int front, int right, int left)
+void MOTORS_adjust_direction(int front, int right, int left);
 
 #endif // MOTORS_H

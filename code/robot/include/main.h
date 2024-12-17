@@ -10,6 +10,6 @@
 #include "lineFollower.h" // Include line follower sensor functions
 
 // Fonction principale pour contrôler le robot
-void robotControlLoop();
+void robotControlLoop(const char*);
 
 #endif // ROBOT_CONTROL_H

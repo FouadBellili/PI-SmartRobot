@@ -1,9 +1,3 @@
-#include <wiringPi.h>
-#include <pcf8574.h>
-#include <lcd.h>
-
-#include <stdio.h>
-#include <stdlib.h>
 #include "lcd_control.h"
 
 #define        AF_BASE    64
@@ -78,11 +72,11 @@ void write_on_lcd(int handle, int x, int y, manoeuvre action)
 	}
 }
 
-int main(void)
-{
-	int handle;
-	handle = init_lcd();
-    write_on_lcd(handle, 0, 0, AV);
+// int main(void)
+// {
+// 	int handle;
+// 	handle = init_lcd();
+//     write_on_lcd(handle, 0, 0, AV);
 
-    return 0;
-}
+//     return 0;
+// }

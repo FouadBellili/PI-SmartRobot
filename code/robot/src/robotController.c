@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-void initRobotController(RobotController* controller) {
+void CONTROLLER_initRobotController(RobotController* controller) {
     controller->commands = NULL;
     controller->numCommands = 0;
 }
@@ -20,7 +20,7 @@ Command convertirCommande(const char* ligne) {
     }
 }
 
-int chargerCommandes(RobotController* controller, const char* cheminFichier) {
+int CONTROLLER_chargerCommandes(RobotController* controller, const char* cheminFichier) {
     FILE* fichier = fopen(cheminFichier, "r");
     if (!fichier) {
         perror("Erreur lors de l'ouverture du fichier");

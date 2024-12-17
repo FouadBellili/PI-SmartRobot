@@ -41,7 +41,7 @@ void robotControlLoop(const char* cheminFichier) {
                     FOLLOWER_read_sensors(&front, &right, &left);
                     while (!(front == 1 && (right == 1 || left == 1 ))|| !(right == 1 && left == 1 && front == 0) || !(right == 1 && left == 0 && front == 0)||!(right == 0 && left == 1 && front == 0)){
                         FOLLOWER_read_sensors(&front, &right, &left);
-                        adjust_direction(front, right, left);
+                        MOTORS_adjust_direction(front, right, left);
                         // Ajouter un délai si nécessaire
                         delay(100);
                     }
@@ -53,7 +53,7 @@ void robotControlLoop(const char* cheminFichier) {
                     FOLLOWER_read_sensors(&front, &right, &left);
                     while (!(front == 1 && (right == 1 || left == 1 ))|| !(right == 1 && left == 1 && front == 0) || !(right == 1 && left == 0 && front == 0)||!(right == 0 && left == 1 && front == 0)){
                         FOLLOWER_read_sensors(&front, &right, &left);
-                        adjust_direction(front, right, left);
+                        MOTORS_adjust_direction(front, right, left);
                         // Ajouter un délai si nécessaire
                         delay(100);
                     }
@@ -92,7 +92,7 @@ void robotControlLoop(const char* cheminFichier) {
 }
 
 int main() {
-    const char* cheminFichier = '1234'
-    robotControlLoop();  // Start the robot control loop
+    const char* cheminFichier = "test.txt";
+    robotControlLoop(cheminFichier);  // Start the robot control loop
     return 0;
 }
