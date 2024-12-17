@@ -3,6 +3,9 @@
 #include <unistd.h> // Pour la fonction usleep
 #include "lineFollower.h"
 #include "motors.h"
+#include "ultraSound.h"
+#include "buzzer.h"
+#include "moveUntilIntersection.h"
 
 void moveUntilIntersection() {
     FOLLOWER_setup();
@@ -13,6 +16,12 @@ void moveUntilIntersection() {
         int frontState = FOLLOWER_frontRead();
 	int leftState = FOLLOWER_leftRead();
         // Si le capteur frontal détecte une ligne ou si les deux capteurs latéraux détectent une ligne
+        float distance = ULTRASOUND_disMeasure();
+        if (distance <= DIST_THRESHOLD) {
+                MOTORS_stopMotors();
+                playTone(126,500);
+          }
+          
         if (frontSate && (leftState == 1 || rightState == 1)) {
             delay(500);
             MOTORS_stopMotors();
