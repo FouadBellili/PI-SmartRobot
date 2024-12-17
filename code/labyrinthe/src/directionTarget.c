@@ -1,6 +1,10 @@
 #include "directionTarget.h"
+#include <stdio.h>
 
 Direction directionTarget(Labyrinth laby, int origin, int target) {
+
+printf("Origin: %d, Target: %d\n", origin, target);
+
     if (target == origin + 1) {
         return RIGHT;
     } else if (target == origin - 1) {
