@@ -7,6 +7,8 @@
 #include "lineFollower.h"        // Include line Follower functions
 #include "main.h"
 #include "robotController.h"
+#include "moveUntilIntersection.h"
+
 
 #define DIST_THRESHOLD 10  // Distance threshold for stopping motors (in cm)
 
@@ -34,53 +36,19 @@ void robotControlLoop(const char* cheminFichier) {
         printf("Command read: %d\n", action);
         switch (action) {
             case FORWARD:
-                MOTORS_moveForward(1023);  // Move forward at 50% speed
-                delay(1000);
                 write_on_lcd(handle, 0, 0, AV);
-                FOLLOWER_read_sensors(&front, &right, &left);
-                while (!(front == 1 && (right == 1 || left == 1)) || !(right == 1 && left == 1 && front == 0) || !(right == 1 && left == 0 && front == 0) || !(right == 0 && left == 1 && front == 0)) {
-                    float distance = ULTRASOUND_disMeasure();
-                    printf("Distance: %.2f cm\n", distance);
-                    if (distance <= DIST_THRESHOLD) {
-                        MOTORS_stopMotors();
-                    } else {
-                        FOLLOWER_read_sensors(&front, &right, &left);
-                        MOTORS_adjust_direction(front, right, left);
-                    }
-                }
+                moveUntilIntersection();
                 index++;
                 break;
             case RIGHT:
                 MOTORS_turnRight(1023);
                 write_on_lcd(handle, 0, 0, TD);
-                FOLLOWER_read_sensors(&front, &right, &left);
-                while (!(front == 1 && (right == 1 || left == 1)) || !(right == 1 && left == 1 && front == 0) || !(right == 1 && left == 0 && front == 0) || !(right == 0 && left == 1 && front == 0)) {
-                    float distance = ULTRASOUND_disMeasure();
-                    printf("Distance: %.2f cm\n", distance);
-                    if (distance <= DIST_THRESHOLD) {
-                        MOTORS_stopMotors();
-                    } else {
-                        FOLLOWER_read_sensors(&front, &right, &left);
-                        MOTORS_adjust_direction(front, right, left);
-                    }
-                }
                 delay(100);
                 index++;
                 break;
             case LEFT:
                 MOTORS_turnLeft(1023);
                 write_on_lcd(handle, 0, 0, TG);
-                FOLLOWER_read_sensors(&front, &right, &left);
-                while (!(front == 1 && (right == 1 || left == 1)) || !(right == 1 && left == 1 && front == 0) || !(right == 1 && left == 0 && front == 0) || !(right == 0 && left == 1 && front == 0)) {
-                    float distance = ULTRASOUND_disMeasure();
-                    printf("Distance: %.2f cm\n", distance);
-                    if (distance <= DIST_THRESHOLD) {
-                        MOTORS_stopMotors();
-                    } else {
-                        FOLLOWER_read_sensors(&front, &right, &left);
-                        MOTORS_adjust_direction(front, right, left);
-                    }
-                }
                 delay(100);
                 index++;
                 break;
