@@ -86,7 +86,7 @@ void robotControlLoop(const char* cheminFichier) {
         }
 
         buzzerStop();  // Stop the buzzer while moving
-
+    }
 
     delay(500);  // Small delay to avoid excessive CPU usage
 }
