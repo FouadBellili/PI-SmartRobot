@@ -41,5 +41,6 @@ float ULTRASOUND_disMeasure(void) {
 }
 
 int ULTRASOUND_checkThreshold() {
+    int DIST_THRESHOLD=10;
     return ULTRASOUND_disMeasure() < DIST_THRESHOLD;
 }
