@@ -35,6 +35,7 @@ void robotControlLoop(const char* cheminFichier) {
         switch (action) {
             case FORWARD:
                 MOTORS_moveForward(1023);  // Move forward at 50% speed
+                delay(1000);
                 write_on_lcd(handle, 0, 0, AV);
                 FOLLOWER_read_sensors(&front, &right, &left);
                 while (!(front == 1 && (right == 1 || left == 1)) || !(right == 1 && left == 1 && front == 0) || !(right == 1 && left == 0 && front == 0) || !(right == 0 && left == 1 && front == 0)) {
