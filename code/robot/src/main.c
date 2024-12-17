@@ -6,8 +6,8 @@
 #include "lcd_control.h"         // Include LCD control functions
 #include "lineFollower.h"        // Include line Follower functions
 #include "main.h"
-#include "robotController.h"
-#include "moveUntilIntersection.h"
+#include "robotController.h"     // Include robotController functions
+#include "moveUntilIntersection.h"	//Include moveUntilIntersection function
 
 
 
@@ -21,8 +21,8 @@ void robotControlLoop() {
     CONTROLLER_initRobotController(&controller);   // Initialize the RobotController
     FOLLOWER_setup();         // Initialize the sensors for line Follower
     int front, right, left;
-    unsigned int index = 0;  // index of the command in robtController
-    CONTROLLER_chargerCommandes(&controller, cheminFichier);   // Loading the command into the controller
+    unsigned int index = 0;  // index of the command in robotController
+    CONTROLLER_chargerCommandes(&controller);   // Loading the command into the controller
 
     while (index < controller.numCommands) {
         float distance = ULTRASOUND_disMeasure();
@@ -38,12 +38,12 @@ void robotControlLoop() {
                 break;
             case RIGHT:
                 write_on_lcd(handle, 0, 0, TD);
-                int detected=0;
-                while (!(front)) // ou bien a teste !(detected) || !(right)
+                //int detectedLeft=0;
+                while (!(front)) // ou bien a teste (!(detectedLeft) || !(right))
                 {
                 	MOTORS_turnRight(1023);
                 	read_sensors(&front, &right, &left);
-                	//if (left ==1){detected=1;}
+                	//if (left ==1){detectedLeft=1;}
                 	delay(100);
                 }
                 delay(100);
@@ -51,12 +51,12 @@ void robotControlLoop() {
                 break;
             case LEFT:
                 write_on_lcd(handle, 0, 0, TG);
-                int detected=0;
-                while (!(front)) // ou bien a teste ! (detected) || !(left) 
+                //int detectedRight=0;
+                while (!(front)) // ou bien a teste ! ((detectedRight) || !(left))
                 {
                 	MOTORS_turnLeft(1023);
                 	read_sensors(&front, &right, &left);
-                	//if (right ==1){detected=1; }
+                	//if (right ==1){detectedRight=1; }
                 	delay(100);
                 }
                 delay(100);
