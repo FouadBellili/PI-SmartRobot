@@ -55,7 +55,12 @@ Queue* generateOrders(const char* filepath, Direction entryDirection, Direction 
     }
 
     unsigned int currentCell = laby->entryCell; // Cellule de départ
-    Direction currentDirection = entryDirection; // Direction actuelle au départ
+    Direction currentDirection = entryDirection;
+    QUEUE_dequeue(reversedPath); // Direction actuelle au départ
+    
+    Instruction* instruction_temp = (Instruction*)malloc(sizeof(Instruction));
+    *instruction_temp = AV;
+    QUEUE_enqueue(instructions, instruction_temp);
 
     // Générer les instructions à partir du chemin inversé
     while (!QUEUE_isEmpty(reversedPath)) {
@@ -89,8 +94,15 @@ Queue* generateOrders(const char* filepath, Direction entryDirection, Direction 
             continue;
         }
 
+	else if (*instruction == AV) {
         // Ajouter l'instruction à la queue
+        QUEUE_enqueue(instructions, instruction);}
+        
+        else if (*instruction == TG || *instruction == TD) {
         QUEUE_enqueue(instructions, instruction);
+            Instruction* instruction_temp = (Instruction*)malloc(sizeof(Instruction));
+   	    *instruction_temp = AV;
+            QUEUE_enqueue(instructions, instruction_temp);}
 
         // Mettre à jour la cellule et la direction actuelles
         currentCell = nextCell;

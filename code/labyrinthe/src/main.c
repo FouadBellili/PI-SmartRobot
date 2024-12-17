@@ -71,7 +71,7 @@ int main(int argc, char* argv[]) {
     }
 
     // Utiliser pathFinder pour obtenir le chemin
-    Queue* path = pathFinder(laby);
+    Queue* path = reverseQueue(pathFinder(laby));
     if (path != NULL) {
         printf("Path found: ");
         while (!QUEUE_isEmpty(path)) {
