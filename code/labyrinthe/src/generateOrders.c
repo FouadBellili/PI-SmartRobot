@@ -61,7 +61,7 @@ bool isStraightLine(const Labyrinth* laby, unsigned int cell) {
 }
 
 // Fonction pour générer les instructions à partir du chemin inversé
-Queue* generateInstructions(Labyrinth* laby, Queue* reversedPath, Direction entryDirection) {
+Queue* generateInstructions(Labyrinth* laby, Queue* reversedPath, Direction entryDirection, Direction exitDirection) {
     Queue* instructions = QUEUE_createQueue();
     if (!instructions) {
         printf("Error: Could not create instructions queue.\n");
@@ -122,8 +122,36 @@ Queue* generateInstructions(Labyrinth* laby, Queue* reversedPath, Direction entr
         free(nextCellPtr);
     }
 
+    // Add the final instruction based on the exit direction
+    Instruction* finalInstruction = (Instruction*)malloc(sizeof(Instruction));
+    if (!finalInstruction) {
+        printf("Error: Could not allocate memory for final instruction.\n");
+        return instructions;
+    }
+
+    *finalInstruction = directionsToInstruction(currentDirection, exitDirection);
+    if (*finalInstruction == INVALID_INSTRUCTION) {
+        printf("Error: Invalid final instruction generated.\n");
+        free(finalInstruction);
+        return instructions;
+    }
+
+    QUEUE_enqueue(instructions, finalInstruction);
+
+    // Add an "AV" instruction after the last rotation
+    if (*finalInstruction == TG || *finalInstruction == TD) {
+        Instruction* finalAvInstruction = (Instruction*)malloc(sizeof(Instruction));
+        if (!finalAvInstruction) {
+            printf("Error: Could not allocate memory for final AV instruction.\n");
+            return instructions;
+        }
+        *finalAvInstruction = AV;
+        QUEUE_enqueue(instructions, finalAvInstruction);
+    }
+
     return instructions;
 }
+
 
 // Fonction principale pour générer les ordres
 Queue* generateOrders(const char* filepath, Direction entryDirection, Direction exitDirection) {
@@ -157,7 +185,7 @@ Queue* generateOrders(const char* filepath, Direction entryDirection, Direction 
 
     QUEUE_destroyQueue(path);
 
-    Queue* instructions = generateInstructions(laby, reversedPath, entryDirection);
+    Queue* instructions = generateInstructions(laby, reversedPath, entryDirection, exitDirection);
     if (!instructions) {
         QUEUE_destroyQueue(reversedPath);
         free(laby);
