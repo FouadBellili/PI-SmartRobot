@@ -48,5 +48,7 @@ void ULTRASOUND_init();
  */
 float ULTRASOUND_disMeasure(void);
 
+int ULTRASOUND_checkThreshold();
+
 #endif
 /** @} */

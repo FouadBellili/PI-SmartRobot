@@ -3,6 +3,8 @@
 
 #include <stddef.h>
 
+#define DIST_THRESHOLD 10  // Distance threshold for stopping motors (in cm)
+
 typedef enum {
     FORWARD,
     LEFT,
