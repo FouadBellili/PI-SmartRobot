@@ -41,14 +41,22 @@ void robotControlLoop(const char* cheminFichier) {
                 index++;
                 break;
             case RIGHT:
-                MOTORS_turnRight(1023);
                 write_on_lcd(handle, 0, 0, TD);
+                while () {
+                	MOTORS_turnRight(1023);
+                	read_sensors(&front, &right, &left);
+                	delay(100);
+                }
                 delay(100);
                 index++;
                 break;
             case LEFT:
-                MOTORS_turnLeft(1023);
                 write_on_lcd(handle, 0, 0, TG);
+                while () {
+                	MOTORS_turnLeft(1023);
+                	read_sensors(&front, &right, &left);
+                	delay(100);
+                }
                 delay(100);
                 index++;
                 break;
