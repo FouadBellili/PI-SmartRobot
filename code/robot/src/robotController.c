@@ -1,14 +1,14 @@
-#include "robot_controller.h"
+#include "robotController.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 void initRobotController(RobotController* controller) {
-    controller->commandes = NULL;
-    controller->nombreCommandes = 0;
+    controller->commands = NULL;
+    controller->numCommands = 0;
 }
 
-Commande convertirCommande(const char* ligne) {
+Command convertirCommande(const char* ligne) {
     if (strcmp(ligne, "AV") == 0) {
         return FORWARD;
     } else if (strcmp(ligne, "TG") == 0) {
@@ -32,14 +32,14 @@ int chargerCommandes(RobotController* controller, const char* cheminFichier) {
     while (fgets(ligne, sizeof(ligne), fichier)) {
         // Supprimer le caractère de fin de ligne
         ligne[strcspn(ligne, "\n")] = '\0';
-        if (convertirCommande(ligne) != INVALIDE) {
+        if (convertirCommande(ligne) != INVALID) {
             compteur++;
         }
     }
 
     rewind(fichier);
-    controller->commandes = malloc(compteur * sizeof(Commande));
-    if (!controller->commandes) {
+    controller->commands = malloc(compteur * sizeof(Command));
+    if (!controller->commands) {
         perror("Erreur lors de l'allocation de mémoire");
         fclose(fichier);
         return -1;
@@ -48,26 +48,25 @@ int chargerCommandes(RobotController* controller, const char* cheminFichier) {
     size_t index = 0;
     while (fgets(ligne, sizeof(ligne), fichier)) {
         ligne[strcspn(ligne, "\n")] = '\0';
-        Commande cmd = convertirCommande(ligne);
-        if (cmd != INVALIDE) {
-            controller->commandes[index++] = cmd;
+        Command cmd = convertirCommande(ligne);
+        if (cmd != INVALID) {
+            controller->commands[index++] = cmd;
         }
     }
-    controller->nombreCommandes = compteur;
+    controller->numCommands = compteur;
 
     fclose(fichier);
     return 0;
 }
 
 void detruireRobotController(RobotController* controller) {
-    if (controller->commandes) {
-        free(controller->commandes);
-        controller->commandes = NULL;
+    if (controller->commands) {
+        free(controller->commands);
+        controller->commands = NULL;
     }
-    controller->nombreCommandes = 0;
+    controller->numCommands = 0;
 }
 
-Commande CONTROLLER_readCommand(RobotController* controller, int index) {
-
-    return controller.commands[index];
+Command CONTROLLER_readCommand(RobotController* controller, int index) {
+    return controller->commands[index];
 }

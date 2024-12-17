@@ -53,5 +53,7 @@ int FOLLOWER_rightRead();
  */
 int FOLLOWER_frontRead();
 
+
+void FOLLOWER_read_sensors(int *front, int *right, int *left);
 #endif
 /** @} */

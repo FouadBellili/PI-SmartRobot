@@ -24,7 +24,7 @@ void adjust_direction(int front, int right, int left) {
    if (front == 1 && right == 1 && left == 1) {
 	delay(500);
 	MOTORS_stopMotors();
-	MOTORS_turnRight(500); 
+	MOTORS_turnRight(500);
 	delay(500);
     }  else if (front == 1 && right == 0 && left == 0) {
         // Si seule la ligne droite est détectée, avancer
