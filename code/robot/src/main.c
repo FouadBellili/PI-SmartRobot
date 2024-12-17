@@ -11,7 +11,7 @@
 
 
 
-void robotControlLoop(const char* cheminFichier) {
+void robotControlLoop() {
     wiringPiSetupGpio();    // Initialize WiringPi library with GPIO pin numbering
     ULTRASOUND_init();      // Initialize ultrasonic sensor
     MOTORS_initMotors();    // Initialize motors
@@ -21,10 +21,6 @@ void robotControlLoop(const char* cheminFichier) {
     CONTROLLER_initRobotController(&controller);   // Initialize the RobotController
     FOLLOWER_setup();         // Initialize the sensors for line Follower
     int front, right, left;
-    int DIST_THRESHOLD=10;
-    unsigned int i = 0;
-    int notes[] = {262, 294, 330, 349, 392, 440, 494, 523};  // Do, Ré, Mi, Fa, Sol, La, Si, Do
-    int duration = 500;  // Duration of each note in milliseconds
     unsigned int index = 0;  // index of the command in robtController
     CONTROLLER_chargerCommandes(&controller, cheminFichier);   // Loading the command into the controller
 
@@ -42,9 +38,12 @@ void robotControlLoop(const char* cheminFichier) {
                 break;
             case RIGHT:
                 write_on_lcd(handle, 0, 0, TD);
-                while () {
+                int detected=0;
+                while (!(front)) // ou bien a teste !(detected) || !(right)
+                {
                 	MOTORS_turnRight(1023);
                 	read_sensors(&front, &right, &left);
+                	//if (left ==1){detected=1;}
                 	delay(100);
                 }
                 delay(100);
@@ -52,9 +51,12 @@ void robotControlLoop(const char* cheminFichier) {
                 break;
             case LEFT:
                 write_on_lcd(handle, 0, 0, TG);
-                while () {
+                int detected=0;
+                while (!(front)) // ou bien a teste ! (detected) || !(left) 
+                {
                 	MOTORS_turnLeft(1023);
                 	read_sensors(&front, &right, &left);
+                	//if (right ==1){detected=1; }
                 	delay(100);
                 }
                 delay(100);
@@ -69,7 +71,6 @@ void robotControlLoop(const char* cheminFichier) {
 }
 
 int main() {
-    const char* cheminFichier = "test.txt";
-    robotControlLoop(cheminFichier);  // Start the robot control loop
+    robotControlLoop();  // Start the robot control loop
     return 0;
 }
