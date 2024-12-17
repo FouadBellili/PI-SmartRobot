@@ -86,17 +86,7 @@ void robotControlLoop(const char* cheminFichier) {
         }
 
         buzzerStop();  // Stop the buzzer while moving
-    } else {
-        // Stop if an obstacle is detected (distance <= threshold)
-        printf("Obstacle detected, stopping motors...\n");
-        MOTORS_stopMotors();  // Stop motors
 
-        // Play a tone using the existing playTone() function
-        write_on_lcd(handle, 0, 0, STOP);
-        playTone(notes[i % 8], duration);  // Play the next note in the sequence
-        buzzerStop();  // Ensure the buzzer is stopped after playing the tone
-        i++;  // Increment the note index for the next obstacle detection
-    }
 
     delay(500);  // Small delay to avoid excessive CPU usage
 }
