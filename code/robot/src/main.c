@@ -10,7 +10,6 @@
 #include "moveUntilIntersection.h"
 
 
-#define DIST_THRESHOLD 10  // Distance threshold for stopping motors (in cm)
 
 void robotControlLoop(const char* cheminFichier) {
     wiringPiSetupGpio();    // Initialize WiringPi library with GPIO pin numbering
@@ -22,6 +21,7 @@ void robotControlLoop(const char* cheminFichier) {
     CONTROLLER_initRobotController(&controller);   // Initialize the RobotController
     FOLLOWER_setup();         // Initialize the sensors for line Follower
     int front, right, left;
+    int DIST_THRESHOLD=10;
     unsigned int i = 0;
     int notes[] = {262, 294, 330, 349, 392, 440, 494, 523};  // Do, Ré, Mi, Fa, Sol, La, Si, Do
     int duration = 500;  // Duration of each note in milliseconds
