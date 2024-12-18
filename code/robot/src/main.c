@@ -40,7 +40,7 @@ void robotControlLoop() {
                 delay(100);
                 while (!(front)) // ou bien a teste (!(detectedLeft) || !(right))
                 {
-                	MOTORS_turnRight(1023);
+                	MOTORS_turnRight(500);
                 	FOLLOWER_read_sensors(&front, &right, &left);
                 	//if (left ==1){detectedLeft=1;}
                 }
@@ -52,7 +52,7 @@ void robotControlLoop() {
                 delay(100);
                 while (!(front)) // ou bien a teste ! ((detectedRight) || !(left))
                 {
-                	MOTORS_turnLeft(1023);
+                	MOTORS_turnLeft(500);
                 	FOLLOWER_read_sensors(&front, &right, &left);
                 	//if (right ==1){detectedRight=1; }
                 }
