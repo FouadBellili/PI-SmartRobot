@@ -47,6 +47,7 @@ void robotControlLoop() {
                 }
                 printf("Stop!\n");
                 MOTORS_stopMotors();
+                MOTORS_turnLeft(400);
                 index++;
                 break;
             case LEFT:
