@@ -43,7 +43,6 @@ void robotControlLoop() {
                 {
                     MOTORS_turnRight(400);
                     FOLLOWER_read_sensors(&front, &right, &left);
-                    printf("Sensors: Front=%d, Right=%d, Left=%d\n", front, right, left);
                     //if (left ==1){detectedLeft=1;}
                 }
                 printf("Stop!\n");
@@ -61,7 +60,6 @@ void robotControlLoop() {
                 {
                     MOTORS_turnLeft(400);
                     FOLLOWER_read_sensors(&front, &right, &left);
-                    printf("Sensors: Front=%d, Right=%d, Left=%d\n", front, right, left);
                     //if (right ==1){detectedRight=1; }
                 }
                 printf("Stop!\n");
