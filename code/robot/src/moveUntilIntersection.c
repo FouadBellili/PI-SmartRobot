@@ -31,6 +31,6 @@ void moveUntilIntersection() {
         }
 
         MOTORS_adjust_direction(frontState, rightState, leftState);
-        usleep(1000); // Ajuster le délai selon la vitesse du robot
+        usleep(100000); // Ajuster le délai selon la vitesse du robot
     }
 }
