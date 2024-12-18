@@ -7,6 +7,24 @@
 #include "buzzer.h"
 #include "moveUntilIntersection.h"
 
+void stabiliser() {
+    while (1) {
+        int rightState = FOLLOWER_rightRead();
+        int frontState = FOLLOWER_frontRead();
+        int leftState = FOLLOWER_leftRead();
+
+        // Si le capteur frontal détecte une ligne ou si les deux capteurs latéraux détectent une ligne
+        if (frontState == 1 || (leftState == 1 && rightState == 1)) {
+            MOTORS_stopMotors();
+            printf("Robot stabilisé sur la ligne.\n");
+            break;
+        }
+
+        // Ajuster la direction en fonction des capteurs de ligne
+        MOTORS_adjust_direction(frontState, rightState, leftState);
+    }
+}
+
 void moveUntilIntersection() {
     FOLLOWER_setup();
     MOTORS_initMotors();
@@ -26,6 +44,7 @@ void moveUntilIntersection() {
         delay(100);
         if (frontState == 1 && (leftState == 1 && rightState == 1)) {
             printf("Intersection détectée!\n");
+            stabiliser();
             MOTORS_moveForward(400);
             delay(5000);
             MOTORS_stopMotors();
