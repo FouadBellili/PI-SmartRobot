@@ -23,7 +23,8 @@ void moveUntilIntersection() {
                 playTone(126,500);
           }
         MOTORS_adjust_direction(frontState, rightState, leftState);
-        if (frontState == 1 && (leftState == 1 || rightState == 1)) {
+        delay(100);
+        if (frontState == 1 && (leftState == 1 && rightState == 1)) {
             delay(500);
             MOTORS_stopMotors();
             printf("Intersection détectée!\n");
