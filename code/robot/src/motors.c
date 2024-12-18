@@ -117,6 +117,6 @@ void MOTORS_adjust_direction(int front, int right, int left) {
         MOTORS_moveBackward(400);
     } else {
         // Si aucun capteur ne détecte la ligne, arrêter
-        MOTORS_stopMotors();
+        MOTORS_moveForward(400);
     }
 }
