@@ -28,7 +28,7 @@ void moveUntilIntersection() {
         if (frontState == 1 && (leftState == 1 || rightState == 1)) {
             printf("Intersection détectée!\n");
             MOTORS_moveForward(500);
-            delay(650);
+            delay(750);
             printf("Stop!\n");
             MOTORS_stopMotors();
             delay(200);
