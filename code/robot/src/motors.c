@@ -36,7 +36,7 @@ void MOTORS_moveForward(int speed) {
 
     digitalWrite(MOTOR2_IN1, HIGH);
     digitalWrite(MOTOR2_IN2, LOW);
-    pwmWrite(MOTOR2_EN, speed);
+    pwmWrite(MOTOR2_EN, (speed * 8) / 10);
 }
 
 /**
