@@ -9,7 +9,9 @@
 #include "robotController.h"     // Include robotController functions
 #include "moveUntilIntersection.h"	//Include moveUntilIntersection function
 
-
+// Define constants
+#define DELAY_TIME 100
+#define TURN_DURATION 500
 
 void robotControlLoop() {
     wiringPiSetupGpio();    // Initialize WiringPi library with GPIO pin numbering
@@ -25,7 +27,6 @@ void robotControlLoop() {
     CONTROLLER_chargerCommandes(&controller);   // Loading the command into the controller
 
     while (index < controller.numCommands) {
-
         Command action = CONTROLLER_readCommand(&controller, index);
         printf("Command read: %d\n", action);
         switch (action) {
@@ -36,25 +37,25 @@ void robotControlLoop() {
                 break;
             case RIGHT:
                 write_on_lcd(handle, 0, 0, TD);
-                //int detectedLeft=0;
-                delay(100);
-                while (!(front)) // ou bien a teste (!(detectedLeft) || !(right))
-                {
-                	MOTORS_turnRight(500);
-                	FOLLOWER_read_sensors(&front, &right, &left);
-                	//if (left ==1){detectedLeft=1;}
+                delay(DELAY_TIME);
+                while (1) {
+                    MOTORS_turnRight(TURN_DURATION);
+                    FOLLOWER_read_sensors(&front, &right, &left);
+                    if (front) {
+                        break;
+                    }
                 }
                 index++;
                 break;
             case LEFT:
                 write_on_lcd(handle, 0, 0, TG);
-                //int detectedRight=0;
-                delay(100);
-                while (!(front)) // ou bien a teste ! ((detectedRight) || !(left))
-                {
-                	MOTORS_turnLeft(500);
-                	FOLLOWER_read_sensors(&front, &right, &left);
-                	//if (right ==1){detectedRight=1; }
+                delay(DELAY_TIME);
+                while (1) {
+                    MOTORS_turnLeft(TURN_DURATION);
+                    FOLLOWER_read_sensors(&front, &right, &left);
+                    if (front) {
+                        break;
+                    }
                 }
                 index++;
                 break;
