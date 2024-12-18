@@ -47,7 +47,7 @@ void MOTORS_moveForward(int speed) {
 void MOTORS_moveBackward(int speed) {
     digitalWrite(MOTOR1_IN1, LOW);
     digitalWrite(MOTOR1_IN2, HIGH);
-    pwmWrite(MOTOR1_EN, speed);
+    pwmWrite(MOTOR1_EN, (int)((speed * 9) / 10));
 
     digitalWrite(MOTOR2_IN1, LOW);
     digitalWrite(MOTOR2_IN2, HIGH);
@@ -90,7 +90,7 @@ void MOTORS_turnLeft(int speed) {
 void MOTORS_turnRight(int speed) {
     digitalWrite(MOTOR1_IN1, LOW);
     digitalWrite(MOTOR1_IN2, HIGH);
-    pwmWrite(MOTOR1_EN, speed);
+    pwmWrite(MOTOR1_EN, (int)((speed * 9) / 10));
 
     digitalWrite(MOTOR2_IN1, LOW); // Arrête le moteur gauche
     digitalWrite(MOTOR2_IN2, LOW);
