@@ -27,7 +27,7 @@ void moveUntilIntersection() {
         MOTORS_adjust_direction(frontState, rightState, leftState);
         if (frontState == 1 && (leftState == 1 || rightState == 1)) {
             printf("Intersection détectée!\n");
-            MOTORS_moveForward(600);
+            MOTORS_moveForward(400);
             delay(750);
             printf("Stop!\n");
             MOTORS_stopMotors();
@@ -35,6 +35,6 @@ void moveUntilIntersection() {
             break;}
         }
 
-        usleep(50000); // Ajuster le délai selon la vitesse du robot
+        usleep(1000); // Ajuster le délai selon la vitesse du robot
     }
 }
