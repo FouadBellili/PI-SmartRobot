@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "robotController.h"
 
 // Assumant que les types Command et RobotController sont définis ailleurs
 typedef enum { INVALID, /* autres commandes */ } Command;
