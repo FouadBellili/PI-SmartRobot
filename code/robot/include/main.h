@@ -5,6 +5,6 @@
 #include <stdio.h>
 
 // Fonction principale pour contrôler le robot
-void robotControlLoop(const char*);
+void robotControlLoop();
 
 #endif // ROBOT_CONTROL_H
