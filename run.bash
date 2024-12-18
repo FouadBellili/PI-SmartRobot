@@ -11,7 +11,8 @@ if [ ! -d "bin" ]; then
     echo "Création du dossier bin..."
     mkdir bin
 fi
-
+rm bin/labyrinthe
+rm bin/robot
 # Vérifiez si le fichier exécutable existe
 if [ ! -f "$EXECUTABLE" ]; then
     rm bin/labyrinthe
