@@ -52,7 +52,7 @@ void robotControlLoop() {
             case LEFT:
                 write_on_lcd(handle, 0, 0, TG);
                 //int detectedRight=0;
-                printf("Tourne à droite!\n");
+                printf("Tourne à gauche!\n");
                 MOTORS_turnLeft(600);
                 delay(500);
                 while (!(left)) // ou bien a teste ! ((detectedRight) || !(left))
