@@ -73,9 +73,9 @@ void MOTORS_stopMotors() {
  * @param speed Vitesse à laquelle effectuer le virage (valeur entre 0 et 1024).
  */
 void MOTORS_turnLeft(int speed) {
-    digitalWrite(MOTOR1_IN1, LOW); // Arrête le moteur droit
+    digitalWrite(MOTOR1_IN1, HIGH); // Arrête le moteur droit
     digitalWrite(MOTOR1_IN2, LOW);
-    pwmWrite(MOTOR1_EN, 0);
+    pwmWrite(MOTOR1_EN, (int)((speed) / 10));
 
     digitalWrite(MOTOR2_IN1, HIGH);
     digitalWrite(MOTOR2_IN2, LOW);
@@ -93,8 +93,8 @@ void MOTORS_turnRight(int speed) {
     pwmWrite(MOTOR1_EN, (int)((speed * 9) / 10));
 
     digitalWrite(MOTOR2_IN1, LOW); // Arrête le moteur gauche
-    digitalWrite(MOTOR2_IN2, LOW);
-    pwmWrite(MOTOR2_EN, 0);
+    digitalWrite(MOTOR2_IN2, HIGH);
+    pwmWrite(MOTOR2_EN, (int)((speed) / 10));
 }
 
 void MOTORS_adjust_direction(int front, int right, int left) {
