@@ -13,6 +13,8 @@ void stabiliser() {
         int frontState = FOLLOWER_frontRead();
         int leftState = FOLLOWER_leftRead();
 
+        // Ajuster la direction en fonction des capteurs de ligne
+        MOTORS_adjust_direction(frontState, rightState, leftState);
         // Si le capteur frontal détecte une ligne ou si les deux capteurs latéraux détectent une ligne
         if (frontState == 1 || (leftState == 1 && rightState == 1)) {
             MOTORS_stopMotors();
@@ -20,8 +22,7 @@ void stabiliser() {
             break;
         }
 
-        // Ajuster la direction en fonction des capteurs de ligne
-        MOTORS_adjust_direction(frontState, rightState, leftState);
+
     }
 }
 

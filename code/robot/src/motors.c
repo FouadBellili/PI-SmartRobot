@@ -45,8 +45,8 @@ void MOTORS_moveForward(int speed) {
  * @param speed Vitesse des moteurs (valeur entre 0 et 1024).
  */
 void MOTORS_moveBackward(int speed) {
-    digitalWrite(MOTOR1_IN1, LOW);
-    digitalWrite(MOTOR1_IN2, HIGH);
+    digitalWrite(MOTOR1_IN1, HIGH);
+    digitalWrite(MOTOR1_IN2, LOW);
     pwmWrite(MOTOR1_EN, (int)((speed * 9) / 10));
 
     digitalWrite(MOTOR2_IN1, LOW);
@@ -101,7 +101,7 @@ void MOTORS_adjust_direction(int front, int right, int left) {
    if (front == 1 && right == 1 && left == 1) {
 	delay(500);
 	MOTORS_stopMotors();
-	MOTORS_turnRight(400);
+	MOTORS_moveBackward(400);
 	delay(500);
     }  else if (front == 1 && right == 0 && left == 0) {
         // Si seule la ligne droite est détectée, avancer
