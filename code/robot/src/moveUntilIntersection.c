@@ -10,7 +10,7 @@
 
 
 void* moveRobot(void* arg) {
-    while (1) {
+    while (!intersectionDetected) {
         int rightState = FOLLOWER_rightRead();
         int frontState = FOLLOWER_frontRead();
         int leftState = FOLLOWER_leftRead();
@@ -29,6 +29,7 @@ void* moveRobot(void* arg) {
                 printf("Stop!\n");
                 MOTORS_stopMotors();
                 delay(400);
+                intersectionDetected = 1; // Set the flag to indicate intersection detected
                 break;
             }
         }
@@ -39,7 +40,7 @@ void* moveRobot(void* arg) {
 }
 
 void* readSensors(void* arg) {
-    while (1) {
+    while (!intersectionDetected) {
         int front, right, left;
         FOLLOWER_read_sensors(&front, &right, &left);
         usleep(100000); // Ajuster le délai selon la vitesse du robot
@@ -48,11 +49,15 @@ void* readSensors(void* arg) {
 }
 
 
+
 void moveUntilIntersection() {
     FOLLOWER_setup();
     MOTORS_initMotors();
 
     pthread_t moveThread, sensorThread;
+
+    // Réinitialiser la variable de contrôle
+    intersectionDetected = 0;
 
     // Créer les threads
     pthread_create(&moveThread, NULL, moveRobot, NULL);
