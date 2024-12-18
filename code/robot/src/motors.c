@@ -97,26 +97,59 @@ void MOTORS_turnRight(int speed) {
     pwmWrite(MOTOR2_EN, 0);
 }
 
+// Définir une variable globale pour stocker la dernière instruction
+int last_instruction = 0;
+
+// Fonction pour ajuster la direction des moteurs
 void MOTORS_adjust_direction(int front, int right, int left) {
-   if (front == 1 && right == 1 && left == 1) {
-	delay(500);
-	MOTORS_stopMotors();
-	MOTORS_turnRight(400);
-	delay(500);
-    }  else if (front == 1 && right == 0 && left == 0) {
+    if (front == 1 && right == 1 && left == 1) {
+        delay(500);
+        MOTORS_stopMotors();
+        MOTORS_turnRight(400);
+        delay(500);
+        last_instruction = 1; // Tourner à droite
+    } else if (front == 1 && right == 0 && left == 0) {
         // Si seule la ligne droite est détectée, avancer
         MOTORS_moveForward(400);
+        last_instruction = 2; // Avancer
     } else if (right == 1 && front == 0) {
         // Si le capteur droit détecte la ligne, tourner légèrement à droite
         MOTORS_turnRight(400);
+        last_instruction = 3; // Tourner légèrement à droite
     } else if (left == 1 && front == 0) {
         // Si le capteur gauche détecte la ligne, tourner légèrement à gauche
         MOTORS_turnLeft(400);
+        last_instruction = 4; // Tourner légèrement à gauche
     } else if (right == 1 && left == 1 && front == 0) {
         // Si les deux capteurs latéraux détectent la ligne, reculer ou ajuster
         MOTORS_moveBackward(400);
+        last_instruction = 5; // Reculer
     } else {
         // Si aucun capteur ne détecte la ligne, arrêter
-        MOTORS_stopMotors();
+        MOTORS_return_to_last_instruction();
+    }
+}
+
+// Fonction pour revenir à la dernière instruction
+void MOTORS_return_to_last_instruction() {
+    switch (last_instruction) {
+        case 1:
+            MOTORS_turnLeft(400); // Annuler le tourner à droite
+            break;
+        case 2:
+            MOTORS_moveBackward(400); // Annuler l'avancer
+            break;
+        case 3:
+            MOTORS_turnLeft(400); // Annuler le tourner légèrement à droite
+            break;
+        case 4:
+            MOTORS_turnRight(400); // Annuler le tourner légèrement à gauche
+            break;
+        case 5:
+            MOTORS_moveForward(400); // Annuler le reculer
+            break;
+        default:
+            // Aucune instruction précédente
+            break;
     }
 }
