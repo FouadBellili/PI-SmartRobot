@@ -66,6 +66,7 @@ void robotControlLoop() {
         //         break;
         // }
         // buzzerStop();  // Stop the buzzer while moving
+        index++;
     }
   // Small delay to avoid excessive CPU usage
 }
