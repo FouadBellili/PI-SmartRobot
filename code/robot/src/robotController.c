@@ -4,7 +4,6 @@
 #include "robotController.h"
 
 // Assumant que les types Command et RobotController sont définis ailleurs
-typedef enum { INVALID, /* autres commandes */ } Command;
 
 typedef struct {
     Command* commands;
