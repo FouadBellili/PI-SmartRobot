@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <wiringPi.h>
 #include <unistd.h> // Pour la fonction usleep
+#include <pthread.h>
 #include "lineFollower.h"
 #include "motors.h"
 #include "ultraSound.h"
@@ -8,33 +9,56 @@
 #include "moveUntilIntersection.h"
 
 
+void* moveRobot(void* arg) {
+    while (1) {
+        int rightState = FOLLOWER_rightRead();
+        int frontState = FOLLOWER_frontRead();
+        int leftState = FOLLOWER_leftRead();
+
+        float distance = ULTRASOUND_disMeasure();
+        int DIST_THRESHOLD = 10;
+        if (distance <= DIST_THRESHOLD) {
+            MOTORS_stopMotors();
+            playTone(126, 500);
+        } else {
+            MOTORS_adjust_direction(frontState, rightState, leftState);
+            if (frontState == 1 && (leftState == 1 || rightState == 1)) {
+                printf("Intersection détectée!\n");
+                MOTORS_moveForward(400);
+                delay(750);
+                printf("Stop!\n");
+                MOTORS_stopMotors();
+                delay(400);
+                break;
+            }
+        }
+
+        usleep(100000); // Ajuster le délai selon la vitesse du robot
+    }
+    return NULL;
+}
+
+void* readSensors(void* arg) {
+    while (1) {
+        int front, right, left;
+        FOLLOWER_read_sensors(&front, &right, &left);
+        usleep(100000); // Ajuster le délai selon la vitesse du robot
+    }
+    return NULL;
+}
+
+
 void moveUntilIntersection() {
     FOLLOWER_setup();
     MOTORS_initMotors();
 
-    while (1) {
-        int rightState = FOLLOWER_rightRead();
-        int frontState = FOLLOWER_frontRead();
-	    int leftState = FOLLOWER_leftRead();
-        // Si le capteur frontal détecte une ligne ou si les deux capteurs latéraux détectent une ligne
-        float distance = ULTRASOUND_disMeasure();
-        int DIST_THRESHOLD = 10;
-        if (distance <= DIST_THRESHOLD) {
-                MOTORS_stopMotors();
-                playTone(126,500);
-          }
-        else {
-        MOTORS_adjust_direction(frontState, rightState, leftState);
-        if (frontState == 1 && (leftState == 1 || rightState == 1)) {
-            printf("Intersection détectée!\n");
-            MOTORS_moveForward(400);
-            delay(750);
-            printf("Stop!\n");
-            MOTORS_stopMotors();
-            delay(400);
-            break;}
-        }
+    pthread_t moveThread, sensorThread;
 
-        usleep(25000); // Ajuster le délai selon la vitesse du robot
-    }
+    // Créer les threads
+    pthread_create(&moveThread, NULL, moveRobot, NULL);
+    pthread_create(&sensorThread, NULL, readSensors, NULL);
+
+    // Attendre que les threads se terminent
+    pthread_join(moveThread, NULL);
+    pthread_join(sensorThread, NULL);
 }
