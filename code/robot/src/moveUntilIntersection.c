@@ -35,6 +35,6 @@ void moveUntilIntersection() {
             break;}
         }
 
-        usleep(100000); // Ajuster le délai selon la vitesse du robot
+        usleep(50000); // Ajuster le délai selon la vitesse du robot
     }
 }

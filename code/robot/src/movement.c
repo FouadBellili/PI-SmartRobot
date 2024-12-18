@@ -29,7 +29,7 @@ void MOVEMENT_handleRight(int lcdHandle) {
 		float distance = ULTRASOUND_disMeasure();
 		if (distance > DIST_THRESHOLD) {
 			i=0;
-			MOTORS_turnRight(500);
+			MOTORS_turnRight(400);
 		} else {
 			MOTORS_stopMotors();
 			i=i+1;
@@ -45,7 +45,7 @@ void MOVEMENT_handleLeft(int lcdHandle) {
 		float distance = ULTRASOUND_disMeasure();
 		if (distance > DIST_THRESHOLD) {
 			i=0;
-			MOTORS_turnLeft(500);
+			MOTORS_turnLeft(400);
 		} else {
 			MOTORS_stopMotors();
 			i=i+1;
@@ -60,14 +60,12 @@ void MOVEMENT_robotLogic(RobotController* controller, int lcdHandle){
 	for (size_t compteur = 0; compteur < (*controller).numCommands; compteur++) {
 		command = CONTROLLER_readCommand(controller, compteur);
 		switch (command) {
-			case LEFT: 
-				MOVEMENT_handleLeft(lcdHandle); 
-			case RIGHT: 
-				MOVEMENT_handleRight(lcdHandle); 
-			case FORWARD: 
-				MOVEMENT_handleForward(lcdHandle); 
+			case LEFT:
+				MOVEMENT_handleLeft(lcdHandle);
+			case RIGHT:
+				MOVEMENT_handleRight(lcdHandle);
+			case FORWARD:
+				MOVEMENT_handleForward(lcdHandle);
 		lcdClear(lcdHandle);
 		}
 }
-			
-
