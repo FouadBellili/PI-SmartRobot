@@ -14,7 +14,7 @@ void moveUntilIntersection() {
     while (1) {
         int rightState = FOLLOWER_rightRead();
         int frontState = FOLLOWER_frontRead();
-	int leftState = FOLLOWER_leftRead();
+	    int leftState = FOLLOWER_leftRead();
         // Si le capteur frontal détecte une ligne ou si les deux capteurs latéraux détectent une ligne
         float distance = ULTRASOUND_disMeasure();
         int DIST_THRESHOLD = 10;
@@ -24,13 +24,12 @@ void moveUntilIntersection() {
           }
 
         if (frontState == 1 && (leftState == 1 || rightState == 1)) {
-            delay(500);
+            delay(800);
             MOTORS_stopMotors();
             printf("Intersection détectée!\n");
             break;
         }
 
         MOTORS_adjust_direction(frontState, rightState, leftState);
-        usleep(10000); // Ajuster le délai selon la vitesse du robot
     }
 }
