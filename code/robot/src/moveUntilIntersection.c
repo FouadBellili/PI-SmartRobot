@@ -32,12 +32,12 @@ void moveUntilIntersection() {
         }
 
         // Check for intersection
-        if (frontState == 1 && (leftState == 1 || rightState == 1)) {
-            MOTORS_stopMotors();
-            printf("Intersection détectée!\n");
-            break;
-        } else {
+        // if (frontState == 1 && (leftState == 1 || rightState == 1)) {
+        //     MOTORS_stopMotors();
+        //     printf("Intersection détectée!\n");
+        //     break;
+        // } else {
             MOTORS_adjust_direction(frontState, rightState, leftState);
-        }
+        // }
     }
 }
