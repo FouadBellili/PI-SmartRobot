@@ -14,12 +14,11 @@
 void moveUntilIntersection() {
     FOLLOWER_setup();
     MOTORS_initMotors();
-
+    int rightState;
+    int frontState;
+    int leftState;
     while (1) {
-        int rightState = FOLLOWER_rightRead();
-        int frontState = FOLLOWER_frontRead();
-        int leftState = FOLLOWER_leftRead();
-
+        FOLLOWER_read_sensors(&frontState, &rightState, &leftState)
         // Measure distance using ultrasound sensor
         float distance = ULTRASOUND_disMeasure();
 
