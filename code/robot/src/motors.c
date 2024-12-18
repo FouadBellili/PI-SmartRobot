@@ -101,23 +101,20 @@ void MOTORS_adjust_direction(int front, int right, int left) {
    if (front == 1 && right == 1 && left == 1) {
 	delay(500);
 	MOTORS_stopMotors();
-	MOTORS_turnRight(500);
+	MOTORS_turnRight(100);
 	delay(500);
     }  else if (front == 1 && right == 0 && left == 0) {
         // Si seule la ligne droite est détectée, avancer
-        MOTORS_moveForward(500);
+        MOTORS_moveForward(100);
     } else if (right == 1 && front == 0) {
         // Si le capteur droit détecte la ligne, tourner légèrement à droite
-        MOTORS_turnRight(500);
+        MOTORS_turnRight(100);
     } else if (left == 1 && front == 0) {
         // Si le capteur gauche détecte la ligne, tourner légèrement à gauche
-        MOTORS_turnLeft(500);
+        MOTORS_turnLeft(100);
     } else if (right == 1 && left == 1 && front == 0) {
         // Si les deux capteurs latéraux détectent la ligne, reculer ou ajuster
-        MOTORS_moveBackward(300);
-    } else if (front == 1 && (right == 1 || left == 1)) {
-        // Si la ligne est en face et détectée sur les côtés, continuer à avancer
-        MOTORS_moveForward(500);
+        MOTORS_moveBackward(100);
     } else {
         // Si aucun capteur ne détecte la ligne, arrêter
         MOTORS_stopMotors();
