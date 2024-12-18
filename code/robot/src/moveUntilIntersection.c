@@ -25,7 +25,7 @@ void* moveRobot(void* arg) {
             MOTORS_adjust_direction(frontState, rightState, leftState);
         }
 
-        usleep(100000); // Ajuster le délai selon la vitesse du robot
+        usleep(50000); // Ajuster le délai selon la vitesse du robot
     }
     return NULL;
 }
@@ -34,7 +34,7 @@ void* readSensors(void* arg) {
     while (!intersectionDetected) {
         int front, right, left;
         FOLLOWER_read_sensors(&front, &right, &left);
-        usleep(100000); // Ajuster le délai selon la vitesse du robot
+        usleep(50000); // Ajuster le délai selon la vitesse du robot
     }
     return NULL;
 }
@@ -56,7 +56,7 @@ void* detectIntersection(void* arg) {
             break;
         }
 
-        usleep(100000); // Ajuster le délai selon la vitesse du robot
+        usleep(50000); // Ajuster le délai selon la vitesse du robot
     }
     return NULL;
 }
