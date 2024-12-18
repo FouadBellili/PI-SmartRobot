@@ -22,12 +22,13 @@ void moveUntilIntersection() {
                 MOTORS_stopMotors();
                 playTone(126,500);
           }
-        if (leftState == 1 || rightState == 1){
+        if (frontState=1 &&(leftState == 1 || rightState == 1)){
             delay(800);
             MOTORS_stopMotors();
             printf("Intersection détectée!\n");
             break;
+        } else {
+            MOTORS_adjust_direction(frontState, rightState, leftState);
         }
-        MOTORS_adjust_direction(frontState, rightState, leftState);
     }
 }

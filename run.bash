@@ -29,7 +29,7 @@ if [ ! -f "$EXECUTABLE" ]; then
         exit 1
     fi
 
-    gcc -o robot code/robot/src/motors.c code/robot/src/ultraSound.c code/robot/src/buzzer.c code/robot/src/LCD.c code/robot/src/lineFollower.c code/robot/src/robotController.c code/robot/src/main.c src/moveUntilIntersection.c -Icode/src/include -lwiringPi -lwiringPiDev
+    gcc -o robot code/robot/src/motors.c code/robot/src/ultraSound.c code/robot/src/buzzer.c code/robot/src/LCD.c code/robot/src/lineFollower.c code/robot/src/robotController.c code/robot/src/main.c code/roboto/src/moveUntilIntersection.c -Icode/src/include -lwiringPi -lwiringPiDev
 
     if [ $? -eq 0 ]; then
         echo "Compilation réussie."
