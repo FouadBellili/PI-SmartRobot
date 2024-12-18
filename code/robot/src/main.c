@@ -31,7 +31,7 @@ void robotControlLoop() {
         switch (action) {
             case FORWARD:
                 write_on_lcd(handle, 0, 0, AV);
-                moveUntilIntersection();
+                                	MOTORS_turnRight(400);
                 index++;
                 break;
             case RIGHT:
