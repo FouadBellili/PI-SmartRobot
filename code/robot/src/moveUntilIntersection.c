@@ -22,7 +22,7 @@ void moveUntilIntersection() {
                 MOTORS_stopMotors();
                 playTone(126,500);
           }
-
+        MOTORS_adjust_direction(frontState, rightState, leftState);
         if (frontState == 1 && (leftState == 1 || rightState == 1)) {
             delay(500);
             MOTORS_stopMotors();
@@ -30,7 +30,6 @@ void moveUntilIntersection() {
             break;
         }
 
-        MOTORS_adjust_direction(frontState, rightState, leftState);
         usleep(100000); // Ajuster le délai selon la vitesse du robot
     }
 }
