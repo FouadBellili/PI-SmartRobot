@@ -28,44 +28,44 @@ void robotControlLoop() {
 
         Command action = CONTROLLER_readCommand(&controller, index);
         printf("Command read: %d\n", action);
-        switch (action) {
-            case FORWARD:
-                write_on_lcd(handle, 0, 0, AV);
-                moveUntilIntersection();
-                index++;
-                break;
-            case RIGHT:
-                write_on_lcd(handle, 0, 0, TD);
-                //int detectedLeft=0;
-                printf("Tourne à droite!\n");
-                MOTORS_turnRight(1023);
-                delay(2000);
-                while (!(right)) // ou bien a teste (!(detectedLeft) || !(right))
-                {
-                	MOTORS_turnRight(1023);
-                	FOLLOWER_read_sensors(&front, &right, &left);
-                	//if (left ==1){detectedLeft=1;}
-                }
-                printf("Stop!\n");
-                index++;
-                break;
-            case LEFT:
-                write_on_lcd(handle, 0, 0, TG);
-                //int detectedRight=0;
-                printf("Tourne à droite!\n");
-                MOTORS_turnLeft(1023);
-                delay(2000);
-                while (!(left)) // ou bien a teste ! ((detectedRight) || !(left))
-                {
-                	MOTORS_turnLeft(1023);
-                	FOLLOWER_read_sensors(&front, &right, &left);
-                	//if (right ==1){detectedRight=1; }
-                }
-                printf("Stop!\n");
-                index++;
-                break;
-        }
-        buzzerStop();  // Stop the buzzer while moving
+        // switch (action) {
+        //     case FORWARD:
+        //         write_on_lcd(handle, 0, 0, AV);
+        //         moveUntilIntersection();
+        //         index++;
+        //         break;
+        //     case RIGHT:
+        //         write_on_lcd(handle, 0, 0, TD);
+        //         //int detectedLeft=0;
+        //         printf("Tourne à droite!\n");
+        //         MOTORS_turnRight(1023);
+        //         delay(2000);
+        //         while (!(right)) // ou bien a teste (!(detectedLeft) || !(right))
+        //         {
+        //         	MOTORS_turnRight(1023);
+        //         	FOLLOWER_read_sensors(&front, &right, &left);
+        //         	//if (left ==1){detectedLeft=1;}
+        //         }
+        //         printf("Stop!\n");
+        //         index++;
+        //         break;
+        //     case LEFT:
+        //         write_on_lcd(handle, 0, 0, TG);
+        //         //int detectedRight=0;
+        //         printf("Tourne à droite!\n");
+        //         MOTORS_turnLeft(1023);
+        //         delay(2000);
+        //         while (!(left)) // ou bien a teste ! ((detectedRight) || !(left))
+        //         {
+        //         	MOTORS_turnLeft(1023);
+        //         	FOLLOWER_read_sensors(&front, &right, &left);
+        //         	//if (right ==1){detectedRight=1; }
+        //         }
+        //         printf("Stop!\n");
+        //         index++;
+        //         break;
+        // }
+        // buzzerStop();  // Stop the buzzer while moving
     }
   // Small delay to avoid excessive CPU usage
 }
