@@ -25,7 +25,6 @@ int main(int argc, char* argv[]) {
     }
 
     // Afficher les instructions contenues dans la queue
-    printf("Instructions generated:\n");
     while (!QUEUE_isEmpty(orders)) {
         Instruction* instr = (Instruction*)QUEUE_dequeue(orders);
         if (instr != NULL) {
