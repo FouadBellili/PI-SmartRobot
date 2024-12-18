@@ -8,6 +8,7 @@
 #include "buzzer.h"
 #include "moveUntilIntersection.h"
 
+volatile int intersectionDetected = 0;
 
 void* moveRobot(void* arg) {
     while (!intersectionDetected) {
