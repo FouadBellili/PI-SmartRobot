@@ -29,6 +29,7 @@ void moveUntilIntersection() {
             printf("Intersection détectée!\n");
             MOTORS_moveForward(400);
             delay(5000);
+            printf("Stop!\n");
             MOTORS_stopMotors();
             break;
         }
