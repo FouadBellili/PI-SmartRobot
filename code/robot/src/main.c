@@ -63,7 +63,6 @@ void robotControlLoop() {
                 index++;
                 break;
         }
-
         buzzerStop();  // Stop the buzzer while moving
     }
 
