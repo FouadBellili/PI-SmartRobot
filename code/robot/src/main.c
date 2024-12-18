@@ -38,6 +38,7 @@ void robotControlLoop() {
                 printf("Tourne à droite!\n");
                 MOTORS_turnRight(600);
                 delay(300);
+                FOLLOWER_read_sensors(&front, &right, &left);
                 while (left == 0) // ou bien a teste (!(detectedLeft) || !(right))
                 {
                     MOTORS_turnRight(600);
@@ -54,6 +55,7 @@ void robotControlLoop() {
                 printf("Tourne à gauche!\n");
                 MOTORS_turnLeft(600);
                 delay(300);
+                FOLLOWER_read_sensors(&front, &right, &left);
                 while (left == 0 && front == 0) // ou bien a teste ! ((detectedRight) || !(left))
                 {
                     MOTORS_turnLeft(600);
