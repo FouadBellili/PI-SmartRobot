@@ -41,14 +41,13 @@ void robotControlLoop() {
                 FOLLOWER_read_sensors(&front, &right, &left);
                 while (left == 0) // ou bien a teste (!(detectedLeft) || !(right))
                 {
-                    MOTORS_turnRight(400);
+                    MOTORS_turnRight(600);
                     FOLLOWER_read_sensors(&front, &right, &left);
                     printf("Sensors: Front=%d, Right=%d, Left=%d\n", front, right, left);
                     //if (left ==1){detectedLeft=1;}
                 }
                 printf("Stop!\n");
-                MOTORS_stopMotors;
-                MOTORS_turnLeft(400);
+                MOTORS_stopMotors();
                 index++;
                 break;
             case LEFT:
@@ -60,12 +59,13 @@ void robotControlLoop() {
                 FOLLOWER_read_sensors(&front, &right, &left);
                 while (left == 0 && front == 0) // ou bien a teste ! ((detectedRight) || !(left))
                 {
-                    MOTORS_turnLeft(400);
+                    MOTORS_turnLeft(600);
                     FOLLOWER_read_sensors(&front, &right, &left);
                     printf("Sensors: Front=%d, Right=%d, Left=%d\n", front, right, left);
                     //if (right ==1){detectedRight=1; }
                 }
                 printf("Stop!\n");
+                MOTORS_stopMotors();
                 index++;
                 break;
         }
