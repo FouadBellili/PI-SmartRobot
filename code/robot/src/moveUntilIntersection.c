@@ -31,7 +31,7 @@ void moveUntilIntersection() {
             delay(650);
             printf("Stop!\n");
             MOTORS_stopMotors();
-            delay(100);
+            delay(200);
             break;}
         }
 
