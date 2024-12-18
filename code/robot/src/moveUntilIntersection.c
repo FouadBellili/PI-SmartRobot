@@ -47,7 +47,7 @@ void* detectIntersection(void* arg) {
 
         if (frontState == 1 && (leftState == 1 || rightState == 1)) {
             printf("Intersection détectée!\n");
-            MOTORS_moveForward(400);
+            MOTORS_moveForward(600);
             delay(750);
             printf("Stop!\n");
             MOTORS_stopMotors();
