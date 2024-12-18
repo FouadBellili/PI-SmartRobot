@@ -99,7 +99,14 @@ void MOTORS_turnRight(int speed) {
 
 void MOTORS_adjust_direction(int front, int right, int left) {
     if (front == 1 && (right == 1 || left == 1)) {
-        MOTORS_stopMotors;
+        if (frontState == 1 && (leftState == 1 || rightState == 1)) {
+            printf("Intersection détectée!\n");
+            MOTORS_moveForward(400);
+            delay(1250);
+            printf("Stop!\n");
+            MOTORS_stopMotors();
+            delay(400);
+            break;}
     }
    else if (front == 1 && right == 0 && left == 0) {
         // Si seule la ligne droite est détectée, avancer
