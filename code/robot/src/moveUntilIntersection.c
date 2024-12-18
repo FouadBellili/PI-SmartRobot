@@ -33,9 +33,7 @@ void moveUntilIntersection() {
 
         // Check for intersection
         if (frontState == 1 && (leftState == 1 || rightState == 1)) {
-            delay(DELAY_TIME);
             MOTORS_stopMotors();
-            delay(DELAY_TIME);
             printf("Intersection détectée!\n");
             break;
         } else {
