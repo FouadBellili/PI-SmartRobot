@@ -3,7 +3,6 @@
 
 Direction directionTarget(Labyrinth laby, int origin, int target) {
 
-printf("Origin: %d, Target: %d\n", origin, target);
 
     if (target == origin + 1) {
         return RIGHT;
@@ -16,5 +15,3 @@ printf("Origin: %d, Target: %d\n", origin, target);
     }
     return INVALID_DIRECTION; // Cas où aucune direction valide n'est trouvée
 }
-
-

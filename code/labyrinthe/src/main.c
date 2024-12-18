@@ -73,11 +73,9 @@ int main(int argc, char* argv[]) {
     // Utiliser pathFinder pour obtenir le chemin
     Queue* path = reverseQueue(pathFinder(laby));
     if (path != NULL) {
-        printf("Path found: ");
         while (!QUEUE_isEmpty(path)) {
             unsigned int* cellPtr = (unsigned int*)QUEUE_dequeue(path);  // Défile chaque cellule du chemin
             if (cellPtr) {
-                printf("%u ", *cellPtr); // Affichage de la cellule
                 free(cellPtr);  // Libérer chaque cellule du chemin après affichage
             }
         }
@@ -94,4 +92,3 @@ int main(int argc, char* argv[]) {
     QUEUE_destroyQueue(connectionQueue); // Libérer la mémoire de la queue de connexions
     return 0;
 }
-

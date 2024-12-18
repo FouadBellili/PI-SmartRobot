@@ -2,8 +2,7 @@
 #include <stdio.h>
 
 Instruction directionsToInstruction(Direction currentDirection, Direction targetDirection) {
-    printf("Checking directions: Current = %d, Target = %d\n", currentDirection, targetDirection);
-    
+
     if (currentDirection == targetDirection) {
         return AV;  // Pas de changement, avancer
     } else if (currentDirection == UP && targetDirection == LEFT) {
@@ -31,7 +30,6 @@ Instruction directionsToInstruction(Direction currentDirection, Direction target
     } else if (currentDirection == RIGHT && targetDirection == LEFT) {
         return INVALID_INSTRUCTION;
     }
-    
+
     return INVALID_INSTRUCTION;  // En cas de direction invalide
 }
-
