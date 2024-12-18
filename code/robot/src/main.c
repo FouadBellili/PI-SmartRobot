@@ -37,7 +37,7 @@ void robotControlLoop() {
             case RIGHT:
                 write_on_lcd(handle, 0, 0, TD);
                 //int detectedLeft=0;
-                MOTORS_turnRight(400);
+                MOTORS_turnRight(1023);
                 delay(2000);
                 while (!(right)) // ou bien a teste (!(detectedLeft) || !(right))
                 {
