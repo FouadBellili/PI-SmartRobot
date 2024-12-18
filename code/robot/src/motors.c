@@ -105,7 +105,6 @@ void MOTORS_adjust_direction(int front, int right, int left) {
             printf("Stop!\n");
             MOTORS_stopMotors();
             delay(400);
-            break; 
     }
    else if (front == 1 && right == 0 && left == 0) {
         // Si seule la ligne droite est détectée, avancer
