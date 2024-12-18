@@ -15,6 +15,13 @@ typedef struct {
     size_t numCommands;
 } RobotController;
 
+
+
+typedef struct {
+    Command* commands;
+    size_t numCommands;
+} RobotController;
+
 void CONTROLLER_initRobotController(RobotController* controller);
 
 int CONTROLLER_chargerCommandes(RobotController* controller);

@@ -5,11 +5,6 @@
 
 // Assumant que les types Command et RobotController sont définis ailleurs
 
-typedef struct {
-    Command* commands;
-    size_t numCommands;
-} RobotController;
-
 
 void CONTROLLER_initRobotController(RobotController* controller) {
     controller->commands = NULL;
