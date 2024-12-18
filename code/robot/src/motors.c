@@ -32,7 +32,7 @@ void MOTORS_initMotors() {
 void MOTORS_moveForward(int speed) {
     digitalWrite(MOTOR1_IN1, LOW);
     digitalWrite(MOTOR1_IN2, HIGH);
-    pwmWrite(MOTOR1_EN, (int)((speed * 8) / 10)); // Vitesse entre 0 et 1024
+    pwmWrite(MOTOR1_EN, (int)((speed * 9) / 10)); // Vitesse entre 0 et 1024
 
     digitalWrite(MOTOR2_IN1, HIGH);
     digitalWrite(MOTOR2_IN2, LOW);
