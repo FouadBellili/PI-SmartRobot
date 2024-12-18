@@ -25,8 +25,6 @@ void robotControlLoop() {
     CONTROLLER_chargerCommandes(&controller);   // Loading the command into the controller
 
     while (index < controller.numCommands) {
-        float distance = ULTRASOUND_disMeasure();
-        printf("Distance: %.2f cm\n", distance);  // Print the current distance
 
         Command action = CONTROLLER_readCommand(&controller, index);
         printf("Command read: %d\n", action);
@@ -39,27 +37,25 @@ void robotControlLoop() {
             case RIGHT:
                 write_on_lcd(handle, 0, 0, TD);
                 //int detectedLeft=0;
+                delay(100);
                 while (!(front)) // ou bien a teste (!(detectedLeft) || !(right))
                 {
                 	MOTORS_turnRight(1023);
                 	FOLLOWER_read_sensors(&front, &right, &left);
                 	//if (left ==1){detectedLeft=1;}
-                	delay(100);
                 }
-                delay(100);
                 index++;
                 break;
             case LEFT:
                 write_on_lcd(handle, 0, 0, TG);
                 //int detectedRight=0;
+                delay(100);
                 while (!(front)) // ou bien a teste ! ((detectedRight) || !(left))
                 {
                 	MOTORS_turnLeft(1023);
                 	FOLLOWER_read_sensors(&front, &right, &left);
                 	//if (right ==1){detectedRight=1; }
-                	delay(100);
                 }
-                delay(100);
                 index++;
                 break;
         }
