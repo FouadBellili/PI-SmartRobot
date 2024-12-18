@@ -5,7 +5,6 @@
 
 // Assumant que les types Command et RobotController sont définis ailleurs
 
-
 void CONTROLLER_initRobotController(RobotController* controller) {
     controller->commands = NULL;
     controller->numCommands = 0;
@@ -23,14 +22,15 @@ Command convertirCommande(const char* ligne) {
     }
 }
 
-
 int CONTROLLER_chargerCommandes(RobotController* controller) {
     char ligne[256];
     size_t compteur = 0;
 
     // Premier passage pour compter le nombre de commandes valides
     while (fscanf(stdin, "%255s", ligne) == 1) {
-        if (convertirCommande(ligne) != INVALID) {
+        Command cmd = convertirCommande(ligne);
+        printf("Ligne lue: %s, Commande convertie: %d\n", ligne, cmd); // Message de débogage
+        if (cmd != INVALID) {
             compteur++;
         }
     }
@@ -49,6 +49,7 @@ int CONTROLLER_chargerCommandes(RobotController* controller) {
     // Deuxième passage pour stocker les commandes valides
     while (fscanf(stdin, "%255s", ligne) == 1) {
         Command cmd = convertirCommande(ligne);
+        printf("Ligne lue: %s, Commande convertie: %d\n", ligne, cmd); // Message de débogage
         if (cmd != INVALID) {
             controller->commands[index++] = cmd;
         }
