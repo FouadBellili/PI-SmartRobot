@@ -41,12 +41,12 @@ void robotControlLoop() {
                 FOLLOWER_read_sensors(&front, &right, &left);
                 while (left == 0) // ou bien a teste (!(detectedLeft) || !(right))
                 {
-                    MOTORS_turnRight(600);
+                    MOTORS_turnRight(450);
                     FOLLOWER_read_sensors(&front, &right, &left);
                     //if (left ==1){detectedLeft=1;}
                 }
                 printf("Stop!\n");
-                MOTORS_turnLeft(400);
+                MOTORS_stopMotors();
                 index++;
                 break;
             case LEFT:
