@@ -53,9 +53,8 @@ void write_on_lcd(int handle, int x, int y, manoeuvre action)
 	switch (action)
 	{
 		case AV:
-			lcdPuts(handle, "Avancer ^");
+			lcdPuts(handle, "Avancer ↓");
 			lcdPosition(handle, 8,1);
-			lcdPuts(handle, "|");
 			break;
 		case TD:
 			lcdPuts(handle, "Virage a droite ->");
