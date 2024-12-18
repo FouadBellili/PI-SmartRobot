@@ -60,32 +60,29 @@ bool isStraightLine(const Labyrinth* laby, unsigned int cell) {
            (dir1 == RIGHT && dir2 == LEFT) || (dir1 == LEFT && dir2 == RIGHT);
 }
 
-// Fonction pour générer les instructions à partir du chemin inversé
-Queue* generateInstructions(Labyrinth* laby, Queue* reversedPath, Direction entryDirection, Direction exitDirection) {
+Queue* createInstructionsQueue() {
     Queue* instructions = QUEUE_createQueue();
     if (!instructions) {
         printf("Error: Could not create instructions queue.\n");
-        return NULL;
     }
+    return instructions;
+}
 
-    unsigned int currentCell = laby->entryCell; // Cellule de départ
-    Direction currentDirection = entryDirection;
-    QUEUE_dequeue(reversedPath); // Direction actuelle au départ
-
+void addInitialInstruction(Queue* instructions) {
     Instruction* instruction_temp = (Instruction*)malloc(sizeof(Instruction));
     *instruction_temp = AV;
     QUEUE_enqueue(instructions, instruction_temp);
+}
 
+void processPath(Labyrinth* laby, Queue* instructions, Queue* reversedPath, Direction* currentDirection, unsigned int* currentCell) {
     while (!QUEUE_isEmpty(reversedPath)) {
         unsigned int* nextCellPtr = (unsigned int*)QUEUE_dequeue(reversedPath);
-        if (!nextCellPtr) {
-            break;
-        }
-        unsigned int nextCell = *nextCellPtr;
+        if (!nextCellPtr) break;
 
-        Direction targetDirection = directionTarget(*laby, currentCell, nextCell);
+        unsigned int nextCell = *nextCellPtr;
+        Direction targetDirection = directionTarget(*laby, *currentCell, nextCell);
         if (targetDirection == INVALID_DIRECTION) {
-            printf("Error: Invalid connection between cells %u and %u.\n", currentCell, nextCell);
+            printf("Error: Invalid connection between cells %u and %u.\n", *currentCell, nextCell);
             free(nextCellPtr);
             continue;
         }
@@ -97,7 +94,7 @@ Queue* generateInstructions(Labyrinth* laby, Queue* reversedPath, Direction entr
             continue;
         }
 
-        *instruction = directionsToInstruction(currentDirection, targetDirection);
+        *instruction = directionsToInstruction(*currentDirection, targetDirection);
         if (*instruction == INVALID_INSTRUCTION) {
             printf("Error: Invalid instruction generated.\n");
             free(instruction);
@@ -105,53 +102,68 @@ Queue* generateInstructions(Labyrinth* laby, Queue* reversedPath, Direction entr
             continue;
         }
 
-        if (*instruction == AV && isStraightLine(laby, currentCell)) {
-            free(instruction);
-        } else {
+        if (*instruction != AV || !isStraightLine(laby, *currentCell)) {
             QUEUE_enqueue(instructions, instruction);
             if (*instruction == TG || *instruction == TD) {
                 Instruction* instruction_temp = (Instruction*)malloc(sizeof(Instruction));
                 *instruction_temp = AV;
                 QUEUE_enqueue(instructions, instruction_temp);
             }
+        } else {
+            free(instruction);
         }
 
-        currentCell = nextCell;
-        currentDirection = targetDirection;
-
+        *currentCell = nextCell;
+        *currentDirection = targetDirection;
         free(nextCellPtr);
     }
+}
 
-    // Add the final instruction based on the exit direction
+void addFinalInstructions(Queue* instructions, Direction currentDirection, Direction exitDirection) {
     Instruction* finalInstruction = (Instruction*)malloc(sizeof(Instruction));
     if (!finalInstruction) {
         printf("Error: Could not allocate memory for final instruction.\n");
-        return instructions;
+        return;
     }
 
     *finalInstruction = directionsToInstruction(currentDirection, exitDirection);
     if (*finalInstruction == INVALID_INSTRUCTION) {
         printf("Error: Invalid final instruction generated.\n");
         free(finalInstruction);
-        return instructions;
+        return;
     }
 
     QUEUE_enqueue(instructions, finalInstruction);
 
-    // Add an "AV" instruction after the last rotation
     if (*finalInstruction == TG || *finalInstruction == TD) {
         Instruction* finalAvInstruction = (Instruction*)malloc(sizeof(Instruction));
         if (!finalAvInstruction) {
             printf("Error: Could not allocate memory for final AV instruction.\n");
-            return instructions;
+            return;
         }
         *finalAvInstruction = AV;
         QUEUE_enqueue(instructions, finalAvInstruction);
     }
+}
+
+
+// Fonction pour générer les instructions à partir du chemin inversé
+Queue* generateInstructions(Labyrinth* laby, Queue* reversedPath, Direction entryDirection, Direction exitDirection) {
+    Queue* instructions = createInstructionsQueue();
+    if (!instructions) {
+        return NULL;
+    }
+
+    unsigned int currentCell = laby->entryCell;
+    Direction currentDirection = entryDirection;
+    QUEUE_dequeue(reversedPath);
+
+    addInitialInstruction(instructions);
+    processPath(laby, instructions, reversedPath, &currentDirection, &currentCell);
+    addFinalInstructions(instructions, currentDirection, exitDirection);
 
     return instructions;
 }
-
 
 // Fonction principale pour générer les ordres
 Queue* generateOrders(const char* filepath, Direction entryDirection, Direction exitDirection) {

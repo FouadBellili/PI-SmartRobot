@@ -17,7 +17,7 @@ typedef struct {
 
 void CONTROLLER_initRobotController(RobotController* controller);
 
-int CONTROLLER_chargerCommandes(RobotController* controller, const char* cheminFichier);
+int CONTROLLER_chargerCommandes(RobotController* controller);
 
 void CONTROLLER_detruireRobotController(RobotController* controller);
 

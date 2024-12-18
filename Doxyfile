@@ -1,5 +1,5 @@
 # Fichiers d'entrée
-INPUT = ./code/robot/include ./code/robot/src ./mainpage.md
+INPUT = .code/labyrinthe/include .code/labyrinthe/src ./code/robot/include ./code/robot/src ./mainpage.md
 
 # Activer les diagrammes (facultatif)
 HAVE_DOT = YES
@@ -19,4 +19,3 @@ INPUT_ENCODING = UTF-8
 
 # Ne pas masquer d'informations
 QUIET = NO
-

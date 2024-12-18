@@ -1,7 +1,15 @@
-#include "robotController.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+// Assumant que les types Command et RobotController sont définis ailleurs
+typedef enum { INVALID, /* autres commandes */ } Command;
+
+typedef struct {
+    Command* commands;
+    size_t numCommands;
+} RobotController;
+
 
 void CONTROLLER_initRobotController(RobotController* controller) {
     controller->commands = NULL;
@@ -20,34 +28,31 @@ Command convertirCommande(const char* ligne) {
     }
 }
 
-int CONTROLLER_chargerCommandes(RobotController* controller, const char* cheminFichier) {
-    FILE* fichier = fopen(cheminFichier, "r");
-    if (!fichier) {
-        perror("Erreur lors de l'ouverture du fichier");
-        return -1;
-    }
 
+int CONTROLLER_chargerCommandes(RobotController* controller) {
     char ligne[256];
     size_t compteur = 0;
-    while (fgets(ligne, sizeof(ligne), fichier)) {
-        // Supprimer le caractère de fin de ligne
-        ligne[strcspn(ligne, "\n")] = '\0';
+
+    // Premier passage pour compter le nombre de commandes valides
+    while (fscanf(stdin, "%255s", ligne) == 1) {
         if (convertirCommande(ligne) != INVALID) {
             compteur++;
         }
     }
 
-    rewind(fichier);
+    // Allouer de la mémoire pour les commandes
     controller->commands = malloc(compteur * sizeof(Command));
     if (!controller->commands) {
         perror("Erreur lors de l'allocation de mémoire");
-        fclose(fichier);
         return -1;
     }
 
+    // Réinitialiser le flux d'entrée standard
+    rewind(stdin);
+
     size_t index = 0;
-    while (fgets(ligne, sizeof(ligne), fichier)) {
-        ligne[strcspn(ligne, "\n")] = '\0';
+    // Deuxième passage pour stocker les commandes valides
+    while (fscanf(stdin, "%255s", ligne) == 1) {
         Command cmd = convertirCommande(ligne);
         if (cmd != INVALID) {
             controller->commands[index++] = cmd;
@@ -55,7 +60,6 @@ int CONTROLLER_chargerCommandes(RobotController* controller, const char* cheminF
     }
     controller->numCommands = compteur;
 
-    fclose(fichier);
     return 0;
 }
 
