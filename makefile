@@ -19,6 +19,25 @@ ROBOTDIR = code/robot
 LABYDIR = code/labyrinthe
 ROBOTCFLAGS=-Wall -pedantic -I$(ROBOTDIR)/$(INCLUDEDIR)
 LABYCFLAGS=-Wall -pedantic -I$(LABYDIR)/$(INCLUDEDIR)
+ROBOT_SRCS = $(ROBOTDIR)/$(SRCDIR)/motors.c \
+             $(ROBOTDIR)/$(SRCDIR)/ultraSound.c \
+             $(ROBOTDIR)/$(SRCDIR)/buzzer.c \
+             $(ROBOTDIR)/$(SRCDIR)/LCD.c \
+             $(ROBOTDIR)/$(SRCDIR)/lineFollower.c \
+             $(ROBOTDIR)/$(SRCDIR)/robotController.c \
+             $(ROBOTDIR)/$(SRCDIR)/main.c \
+             $(ROBOTDIR)/$(SRCDIR)/moveUntilIntersection.c
+ROBOT_OBJS = $(ROBOT_SRCS:.c=.o)
+ROBOT_LIBS = -lwiringPi -lwiringPiDev
+LABY_SRCS = $(LABYDIR)/$(SRCDIR)/pathFinder.c \
+            $(LABYDIR)/$(SRCDIR)/queue.c \
+            $(LABYDIR)/$(SRCDIR)/directionsToInstruction.c \
+            $(LABYDIR)/$(SRCDIR)/parseFileToConnections.c \
+            $(LABYDIR)/$(SRCDIR)/generateOrders.c \
+            $(LABYDIR)/$(SRCDIR)/directionTarget.c \
+            $(LABYDIR)/$(SRCDIR)/labyrinth.c \
+            $(LABYDIR)/$(SRCDIR)/main.c
+LABY_OBJS = $(LABY_SRCS:.c=.o)
 
 # Cibles
 .PHONY: all clean doc pdf
@@ -54,23 +73,18 @@ clean:
 	rm -rf code/labyrinthe/bin
 	rm -rf code/robot/bin
 
-
 robot : $(ROBOTDIR)/$(BINDIR)/robot
 
-$(ROBOTDIR)/$(BINDIR)/robot : $(ROBOTDIR)/$(LIBDIR)
-
-$(ROBOTDIR)/$(LIBDIR)/lib%.a : (ROBOTDIR)/$(SRCDIR)/%.o
-	$(AR) -r $@ $^
+$(ROBOTDIR)/$(BINDIR)/robot : $(ROBOT_OBJS)
+	$(CC) -o $@ $^ $(ROBOT_LIBS)
 
 $(ROBOTDIR)/$(SRCDIR)/%.o : $(ROBOTDIR)/$(SRCDIR)/%.c
 	$(CC) -o $@ -c $< $(ROBOTCFLAGS)
 
 labyrinthe : $(LABYDIR)/$(BINDIR)/labyrinthe
 
-$(LABYDIR)/$(BINDIR)/labyrinthe : $(LABYDIR)/$(LIBDIR)
-
-$(LABYDIR)/$(LIBDIR)/lib%.a : (LABYDIR)/$(SRCDIR)/%.o
-	$(AR) -r $@ $^
+$(LABYDIR)/$(BINDIR)/labyrinthe : $(LABY_OBJS)
+	$(CC) -o $@ $^
 
 $(LABYDIR)/$(SRCDIR)/%.o : $(LABYDIR)/$(SRCDIR)/%.c
 	$(CC) -o $@ -c $< $(LABYCFLAGS)
