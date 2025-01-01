@@ -1,17 +1,21 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{amsfonts}
+\usepackage{graphicx} % Pour inclure des images
+\usepackage{array} % Pour des tableaux améliorés
+\usepackage{float} % Pour utiliser l'option [H]
+\usepackage{subcaption} % Pour utiliser des sous-figures
+\usepackage{geometry} % Pour ajuster les marges
 
-%\input{setup/setup}
-%\input{setup/error}
-%\input{setup/macrox}
+\geometry{a4paper, margin=1in}
 
 \title{ROBOT DESTRUCTEUR}
-%\refproj{ROBOT SUIVEUR DE LIGNE}
 \author{Kawtar EL GUEDDARI, Yohann GUENEGOU, Romann BONHOMME, Fouad BELLILI, Paul FOUGERAY}
 \date{Décembre 2024}
 
 \begin{document}
+
+\maketitle
 
 \input{sections/coverPage}
 \input{sections/colophon}
@@ -30,15 +34,13 @@
 \section{Électronique}
 \input{sections/elec}
 
-
-
 \appendix
 \chapter{Test}
-\thispagestyle{courant} 
+\thispagestyle{empty}
 
 Contenu de l'annexe A.
 
 \listoffigures
-\thispagestyle{courant}
+\thispagestyle{empty}
 
 \end{document}

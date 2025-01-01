@@ -1,0 +1,4 @@
+\contentsline {section}{\numberline {1}Objectifs du projet}{2}{}%
+\contentsline {section}{\numberline {2}Répartition des tâches}{2}{}%
+\contentsline {section}{\numberline {3}Algorithmique}{3}{}%
+\contentsline {section}{\numberline {4}Électronique}{3}{}%
