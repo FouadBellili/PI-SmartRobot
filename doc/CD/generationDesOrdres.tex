@@ -1,0 +1,107 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
+
+\begin{document}
+
+\section*{Pseudocode}
+
+\subsection*{Function \texttt{directionTarget}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{directionTarget}}]
+fonction directionTarget(laby : Labyrinth, origin : entier, target : entier) : Direction
+    si target = origin + 1 alors
+        retourner RIGHT
+    sinon si target = origin - 1 alors
+        retourner LEFT
+    sinon si target = origin - laby.width alors
+        retourner UP
+    sinon si target = origin + laby.width alors
+        retourner DOWN
+    retourner INVALID_DIRECTION
+fin fonction
+\end{lstlisting}
+\subsection*{Function \texttt{directionsToInstruction}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{directionsToInstruction}}]
+fonction directionsToInstruction(currentDirection : Direction, targetDirection : Direction) : Instruction
+    si currentDirection = targetDirection alors
+        retourner AV
+    sinon si currentDirection = UP et targetDirection = LEFT alors
+        retourner TG
+    sinon si currentDirection = UP et targetDirection = RIGHT alors
+        retourner TD
+    sinon si currentDirection = LEFT et targetDirection = UP alors
+        retourner TD
+    sinon si currentDirection = LEFT et targetDirection = DOWN alors
+        retourner TG
+    sinon si currentDirection = RIGHT et targetDirection = UP alors
+        retourner TG
+    sinon si currentDirection = RIGHT et targetDirection = DOWN alors
+        retourner TD
+    sinon si currentDirection = DOWN et targetDirection = LEFT alors
+        retourner TD
+    sinon si currentDirection = DOWN et targetDirection = RIGHT alors
+        retourner TG
+    sinon si currentDirection = UP et targetDirection = DOWN alors
+        retourner INVALID_INSTRUCTION
+    sinon si currentDirection = DOWN et targetDirection = UP alors
+        retourner INVALID_INSTRUCTION
+    sinon si currentDirection = LEFT et targetDirection = RIGHT alors
+        retourner INVALID_INSTRUCTION
+    sinon si currentDirection = RIGHT et targetDirection = LEFT alors
+        retourner INVALID_INSTRUCTION
+    fin si
+
+    retourner INVALID_INSTRUCTION
+fin fonction
+\end{lstlisting}
+
+
+\subsection*{Function \texttt{giveInstruction}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{giveInstruction}}]
+fonction giveInstruction(laby : Labyrinth, currentCell : entier, nextCell : entier, entryDirection : Direction) : Instruction
+    targetDirection <- directionTarget(laby, currentCell, nextCell)
+    retourner directionsToInstruction(entryDirection, targetDirection)
+fin fonction
+\end{lstlisting}
+
+\subsection*{Function \texttt{generateInstructions}}
+
+\begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
+function generateInstructions (maze: Maze; inputDirection, outputDirection: Direction): Queue<Instruction>
+
+Declarations 
+	i: Natural
+	path: Queue<NNN>
+	currentCell, exitCell: NNN
+Begin
+	i <- 0
+	path <- findPath(maze)
+	exitCell <- path[length(path)]
+	currentCell <- path[0]
+	
+		While not(currentCell=exitCell) do
+			instructions[i] <- giveInstruction(path[i], path[i+1], inputDirection)
+			i <- i+1
+			currentCell <- path[i]
+		EndWhile
+		
+	return instructions
+End
+\end{lstlisting}
+
+\end{document}
+
