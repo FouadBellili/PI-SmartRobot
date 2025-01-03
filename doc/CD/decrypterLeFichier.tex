@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
+
+\begin{document}
+
+\section*{Pseudocode des fonctions \texttt{READER\_giveDirection} et \texttt{READER\_labyrinth}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{READER\_giveDirection}}]
+fonction READER_giveDirection(d : caractere) : Direction
+    selon d faire
+        cas 'G':
+            retourner LEFT
+        cas 'D':
+            retourner RIGHT
+        cas 'H':
+            retourner UP
+        cas 'B':
+            retourner DOWN
+        par defaut:
+            retourner INVALID_DIRECTION
+    fin selon
+fin fonction
+\end{lstlisting}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{READER\_labyrinth}}]
+fonction READER_labyrinth(filePath : chaine, width : entier, height : entier, 
+                          entry : entier, exit : entier, initialDir : Direction, 
+                          finalDir : Direction, queue : Queue) : entier
+    file <- ouvrirFichier(filePath)
+    si file = NULL alors
+        afficher "Erreur : fichier introuvable"
+        retourner -1
+    fin si
+
+    ligne <- lireLigneFichier(file)
+    si ligne != NULL alors
+        width <- convertirEnEntier(extrairePremiereValeur(ligne))
+        height <- convertirEnEntier(extraireDeuxiemeValeur(ligne))
+    fin si
+
+    ligne <- lireLigneFichier(file)
+    si ligne != NULL alors
+        entry <- extrairePremiereValeur(ligne)
+        currentDir <- extraireDeuxiemeValeur(ligne)
+        initialDir <- READER_giveDirection(currentDir)
+    fin si
+
+    ligne <- lireLigneFichier(file)
+    si ligne != NULL alors
+        exit <- extrairePremiereValeur(ligne)
+        currentDir <- extraireDeuxiemeValeur(ligne)
+        finalDir <- READER_giveDirection(currentDir)
+    fin si
+
+    tant que (ligne <- lireLigneFichier(file)) != NULL faire
+        box1 <- extrairePremiereValeur(ligne)
+        box2 <- extraireDeuxiemeValeur(ligne)
+        connection <- nouveau(Connection)
+        connection.box1 <- box1
+        connection.box2 <- box2
+        QUEUE_enqueue(queue, connection)
+    fin tant que
+
+    fermerFichier(file)
+    retourner 0
+fin fonction
+\end{lstlisting}
+
+\end{document}
+

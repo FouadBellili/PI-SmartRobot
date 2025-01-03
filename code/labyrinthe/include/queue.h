@@ -18,7 +18,7 @@ typedef struct Element {
 
 typedef struct Queue {
     Element* front;    ///< Pointeur vers le premier élément de la file
-    Element* rear;    ///< Pointeur vers le dernier élément de la file (facilite l’ajout)
+    Element* rear;    ///< Pointeur vers le dernier élément de la file 
     unsigned int size; ///< Nombre d'élements dans cette file
 } Queue;
 
