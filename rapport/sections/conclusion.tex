@@ -1,7 +1,7 @@
 % conclusion.tex
 \section*{Conclusion}
 
-Dans le cadre de ce projet, nous avons conçu et développé un robot suiveur de ligne capable de détecter et de suivre un tracé à l'aide de capteurs suiveurs de ligne. Ce projet nous a permis de combiner des compétences en électronique, algorithmique et programmation, et système d'exploitation afin de relever un défi pratique.
+Dans le cadre de ce projet, nous avons conçu et développé un robot suiveur de ligne capable de détecter et de suivre un tracé à l'aide de capteurs suiveurs de ligne. Ce projet nous a permis de combiner des compétences en électronique, algorithmique et programmation, et système d'exploitation afin de résoudre un problème concret.
 
 \subsection*{Répartition des tâches}
 La réalisation de ce projet a nécessité un travail d'équipe bien coordonné. Chaque membre a contribué à une partie spécifique du projet, comme le montre le tableau ci-dessous :
@@ -25,17 +25,17 @@ Bien que chacun ait eu des responsabilités spécifiques, nous avons veillé à 
 \subsection*{Démonstration et analyse des résultats}
 Lors de la démonstration, notre robot a réussi à identifier le chemin le plus court dans un labyrinthe à partir d'un fichier fourni, mais il n'a pas pu le suivre jusqu'à la sortie. Après avoir parcouru les quatre premières cases du labyrinthe, le robot a rencontré des difficultés lors d'un virage étroit. Il a dévié de sa trajectoire et n'a pas pu se réajuster pour retrouver la ligne, ce qui l'a conduit à sortir du parcours.
 
-Dans un premier temps, nous avons pensé que le problème provenait des délais choisis dans les virages. Nous avons tenté d'ajuster ces délais, mais les résultats étaient insatisfaisants : si les délais étaient trop courts, le robot tournait trop tot et manquait de temps pour se réajuster et retrouver la ligne ; si les délais étaient trop longs, le robot tournait trop tard ne suivait plus correctement le tracé du chemin.
+Dans un premier temps, nous avons pensé que le problème pouvait provenir des délais choisis dans les virages. Nous avons tenté d'ajuster ces délais, mais les résultats étaient insatisfaisants : si les délais étaient trop courts, le robot tournait trop tot et manquait de temps pour se réajuster et retrouver la ligne ; si les délais étaient trop longs, le robot tournait trop tard ne suivait plus correctement le tracé du chemin.
 
 Nous avons ensuite compris que le positionnement des capteurs suiveurs de ligne jouait un rôle important dans ce problème. Les capteurs étaient placés trop loin des moteurs, ce qui entraînait une détection des intersections trop tôt. En conséquence, le robot se retrouvait dans une situation où, pendant un moment, aucun capteur ne captait la ligne, ce qui empêchait tout ajustement. De plus, les capteurs étaient placés trop bas, au point de toucher les blocs LEGO qui reliés les plaques du labyrinthe, ce qui perturbait leur fonctionnement.
 
 Nous avons également réalisé qu'un quatrième capteur aurait pu améliorer significativement les déplacements du robot, en permettant une meilleure détection des intersections et une gestion plus précise des virages. 
 
 \subsection*{Apprentissages et perspectives}
-Ce projet a été une expérience riche en apprentissages. Il nous a permis de mieux comprendre le fonctionnement et l'utilisation des composants électroniques dans des circuits plus complexes, comme les capteurs et les moteurs. Nous avons également pu approfondir notre connaissance du langage C et de son utilisation pour la programmation embarquée ainsi que pour la recherche du plus court chemin. Ces compétences ont été renforcées par une approche pratique, où nous avons dû identifier les problèmes techniques, proposer des solutions, et effectuer des ajustements répétés pour optimiser le comportement du robot.
+Ce projet a été une expérience riche en apprentissages. Il nous a permis de mieux comprendre le fonctionnement et l'utilisation des composants électroniques comme les capteurs et les moteurs dans des circuits plus complexes. Nous avons également pu approfondir notre connaissance du langage C et de son utilisation pour la programmation embarquée ainsi que pour la recherche du plus court chemin. Ces compétences ont été renforcées par une approche pratique, où nous avons dû identifier les problèmes techniques, proposer des solutions, et effectuer des ajustements pour optimiser le comportement du robot.
 
 Au-delà des compétences techniques, ce projet nous a également appris à travailler efficacement en équipe, à coordonner nos efforts, et à apprendre à gérer un projet sur une forge comme GitLab. Les difficultés rencontrées nous ont permis de mieux comprendre l'importance de chaque détail dans la conception d’un système complexe. 
 
-Malgré les limitations que nous avons rencontrées, ce projet a été un bel accomplissement. Il nous a permis d'appliquer de manière concrète les connaissances acquises tout au long du semestre et ces apprentissages seront précieux pour nos futurs projets.
+Malgré les problèmes que nous avons rencontrées, ce projet a été un bel accomplissement. Il nous a permis d'appliquer de manière concrète les connaissances acquises tout au long du semestre et ces apprentissages seront précieux pour nos futurs projets.
 
 
