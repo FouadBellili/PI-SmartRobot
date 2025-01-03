@@ -20,7 +20,7 @@
     \label{fig:schema_fritzing}
 \end{figure}
 
-\section*{Contributions au Projet d'Électronique}
+\section*{4.1 Contributions à la partie electronique}
 
 \begin{tabular}{|p{3cm}|p{10cm}|}
     \hline
@@ -38,12 +38,49 @@
     \hline
 \end{tabular}
 
-\section*{Sélection des Composants et Leur Utilisation}
+\section*{4.2 Sélection des Composants et Leur Utilisation}
 
-\subsection*{Rôle et du principe de fonctionnement des composants choisis}
+\subsection*{4.2.1 Rôle et du principe de fonctionnement des composants choisis}
 Le robot est équipé de divers composants qui vous seront fournis au lancement du projet. Le châssis sert de structure de base pour supporter tous les autres composants et assurer la stabilité du robot. Le capteur ultrason est essentiel pour la détection d'obstacles à distance, permettant au robot de naviguer de manière autonome et d'éviter les collisions. Les capteurs détecteurs de ligne sont utilisés pour suivre une ligne noire sur un fond clair. Les deux moteurs, accompagnés de leurs roues et supports, sont responsables de la mobilité du robot. Le contrôleur L293D est un circuit intégré qui permet de contrôler la direction et la vitesse des moteurs. La batterie USB-C pour la Raspberry Pi fournit l'alimentation nécessaire pour le microcontrôleur, tandis que les deux batteries NiMH de 3,7V, accompagnées de leurs supports, alimentent les moteurs et les autres composants électroniques.
 
-En plus de ces composants, le robot est équipé d'un interrupteur on/off, de buzzers, de LED et d'un écran LCD. L'interrupteur permet de contrôler l'alimentation du robot, tandis que les buzzers et les LED servent d'indicateurs visuels et sonores pour diverses alertes et notifications. L'écran LCD affiche des informations en temps réel. Le robot doit être capable de suivre les lignes noires et de rechercher la ligne en cas de déviation. Il doit également pouvoir effectuer un freinage d'urgence en détectant un obstacle et en émettant un signal sonore pour alerter. Les manœuvres doivent être affichées en continu sur le robot.
+En plus de ces composants, le robot est équipé d'un interrupteur on/off, de buzzers, de LED et d'un écran LCD.
 
-\subsection*{Choix Techniques}
+\subsection*{4.2.2 Choix Techniques}
 Pour ce qui est de la théorie, nous avons choisi d'utiliser 3 capteurs de lignes, deux devants éspacès d'un peu plus qu'une largeur de ligne et un au centre. celui au centre permettra au robot de savoir s'il est bel et bien sur la ligne et ceux de devant determinerons s'il fait face a une intersection. Pour ce qui est du positionnement des autres composants, nous avons choisi de mettre tous les composants a l'intérieur du robot, faisant attention a ce que la majorité du poids soit sur l'arrière du robot, la ou se situent les roues, facilitant les virages.
+
+\subsection*{Capteur à ultrasons}
+Le capteur à ultrasons émet un signal sonore qui, après réflexion sur un obstacle, est capté par un récepteur. La distance entre l'objet et le capteur est calculée avec la formule :
+\[ \text{Distance} = \frac{360 \times \text{Temps} \times V_{\text{son}}}{2} \]
+où le temps est en secondes, la distance en mètres, et \( V_{\text{son}} \) est la vitesse du son dans l'air (344 m/s). Le robot s'arrête si l'obstacle est à moins de 15 cm.
+
+\subsection*{Capteurs de ligne}
+Les capteurs de ligne détectent une ligne sombre sur un fond clair. Si la couleur du fond dépasse un seuil défini par le potentiomètre, le capteur renvoie 1, sinon 0. Nous avons utilisé le mode binaire pour détecter la ligne.
+
+\subsection*{Bouton marche/arrêt}
+Le bouton marche/arrêt, branché en série, sert d'interrupteur pour économiser la batterie en ne alimentant les moteurs que lorsque le robot est en fonctionnement.
+
+\subsection*{LED}
+La LED s'allume lorsque le courant dépasse un certain seuil, défini par la couleur de la LED. Dans notre cas, la LED rouge nécessite une tension entre 1.8V et 2.1V. Au-dessus de cette limite, la LED cesse de fonctionner. En dessous, elle ne s'allume pas ou très peu.
+
+\subsection*{Carte de contrôle des moteurs}
+La carte de contrôle des moteurs gère les moteurs en utilisant une alimentation externe et une tension définie par la formule :
+\[ \text{Tension} = \frac{1024 \times \text{Vitesse Moteur}}{100} \]
+La vitesse du moteur est exprimée en pourcentage de la vitesse maximale. La carte renvoie une tension et un courant adaptés pour le moteur, permettant de définir la vitesse de rotation et d'activer ou désactiver un moteur pour effectuer des virages.
+
+\subsection*{Buzzer}
+Le buzzer émet un signal sonore lorsqu'il reçoit une tension de 3.3V.
+
+\subsection*{Écran LCD}
+L'écran LCD affiche les commandes en cours en mettant à jour ses pixels via les ports SDA et SCL pour communiquer avec la carte Raspberry.
+
+\subsection*{Carte Raspberry}
+La carte Raspberry, équipée d'un système d'exploitation Linux, exécute des lignes de code grâce à une barrette de RAM et un processeur intégré. Elle contrôle des éléments externes via des GPIOs. Alimentée par un câble USB-C, elle dispose de ports pour brancher un écran, un clavier, une souris, etc. Une carte réseau intégrée permet de la contrôler à distance via SSH. Le stockage est assuré par une carte micro-SD.
+
+\section*{Câblage}
+La batterie alimente la carte Raspberry, permettant l'exécution du programme de déplacement du robot. La carte Raspberry est connectée via les GPIOs aux différents composants pour recevoir ou émettre des signaux.
+
+Le robot comporte deux circuits électroniques :
+\begin{itemize}
+    \item \textbf{Circuit batterie, carte Raspberry et composants} : Alimente la carte Raspberry et les composants associés.
+    \item \textbf{Circuit piles, carte de contrôle des moteurs et moteurs} : Alimente les moteurs via la carte de contrôle.
+\end{itemize}
