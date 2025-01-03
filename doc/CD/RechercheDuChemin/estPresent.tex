@@ -1,31 +1,43 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{amsfonts}
-\usepackage{algorithmeUTF8}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
 
 \begin{document}
 
-\begin{algorithme}
+\section*{Pseudocode de \texttt{isPresent}}
 
-    \small
-    \fonctionAvecPreconditions
-    {estPresent}
-    {queue : \textbf{file<(NNN,NNN)>},couple : \textbf{(NNN,NNN)}}
-    {\textbf{Booleen}}
-    {non(isEmpty(queue))}
-    {i: \textbf{NNN}}
-    {
-        \pour{i}{1}{queueSize(queue)}{}
-        {
-            \affecter{element}{dequeue(queue)}
-            \sialors{element.case = couple.case}
-            {
-                \instruction{enqueue(queue,element)}
-                \retourner{True}
-            }
-            \instruction{enqueue(queue,element)}
-        }
-        \retourner{False}
-    }
-\end{algorithme}
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{isPresent}}]
+fonction isPresent(queue : Queue, couple : Tuple) : booleen
+    queueSize <- QUEUE_queueSize(queue)
+    
+    pour i allant de 1 a queueSize faire
+        element <- QUEUE_dequeue(queue)
+        si element = NULL alors
+            continuer
+        fin si
+
+        si element.cell = couple.cell alors
+            QUEUE_enqueue(queue, element)
+            retourner vrai
+        fin si
+
+        QUEUE_enqueue(queue, element)
+    fin pour
+
+    retourner faux
+fin fonction
+\end{lstlisting}
+
 \end{document}
+
