@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
+
+\begin{document}
+
+\subsection*{Fonction \texttt{parseFileToConnections}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{parseFileToConnections}}]
+fonction parseFileToConnections(filepath : chaine, width : ^entier, entryCell : ^entier, exitCell : ^entier) : ^Queue
+    Declarations:
+    file : ^Fichier
+    connectionQueue : ^Queue
+    line : tableau de caracteres[256]
+    lineIndex : entier
+    token : chaine
+    cell1, cell2 : entier
+    connectionPtr : ^Connection
+
+    file <- ouvrirFichier(filepath, "r")
+    si file est null alors
+        retourner NULL
+    fin si
+
+    connectionQueue <- QUEUE_creerQueue()
+    si connectionQueue est null alors
+        fermerFichier(file)
+        retourner NULL
+    fin si
+
+    lineIndex <- 0
+    tant que lireLigne(file, line) faire
+        si lineIndex = 0 alors
+            *width <- convertirEnEntier(line)
+        sinon si lineIndex = 1 alors
+            *entryCell <- convertirEnEntier(line)
+        sinon si lineIndex = 2 alors
+            *exitCell <- convertirEnEntier(line)
+        sinon si ligneContient("-") alors
+            token <- strtok(line, "-")
+            cell1 <- convertirEnEntier(token)
+            token <- strtok(NULL, "-")
+            cell2 <- convertirEnEntier(token)
+
+            connectionPtr <- allouerMemoire(sizeof(Connection))
+            si connectionPtr est null alors
+                QUEUE_detruireQueue(connectionQueue)
+                fermerFichier(file)
+                retourner NULL
+            fin si
+            connectionPtr.cell1 <- cell1
+            connectionPtr.cell2 <- cell2
+
+            QUEUE_enfiler(connectionQueue, connectionPtr)
+        sinon si premierCaractereEstPoint(line) alors
+            sortir de la boucle
+        fin si
+        lineIndex <- lineIndex + 1
+    fin tant que
+
+    fermerFichier(file)
+    retourner connectionQueue
+fin fonction
+\end{lstlisting}
+
+\end{document}
+
