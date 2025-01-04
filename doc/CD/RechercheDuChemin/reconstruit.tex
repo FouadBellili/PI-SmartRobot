@@ -1,26 +1,32 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{amsfonts}
-\usepackage{algorithmeUTF8}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
 
 \begin{document}
 
-\begin{algorithme}
-    \small
-    \procedureAvecPreconditions
-    {reconstruct}
-    {\textbf{E/S} path : \textbf{file$<$NNN$>$},\textbf{E} predecessor : \textbf{liste[1..MAX] d'entier}, \textbf{E} current,start: \textbf{NNN}}
-    {predecessor $\neq$ listeVide()}
-    {}
-    {
-        \sialorssinon{current$=$start}
-        {
-            \retourner{enqueue(path,current)}
-        }
-        {
-            \instruction{enqueue(path,current)}
-            \retourner{reconstruct(path,predecessor,predecessor[current],start)}
-        }
-    }
-\end{algorithme}
+\subsection*{Fonction \texttt{reconstruct}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{reconstruct}}]
+fonction reconstruct(path : ^Queue, predecessor : ^int, current : entier, start : entier)
+    si current = start alors
+        QUEUE_enqueue(path, &current)
+    sinon
+        QUEUE_enqueue(path, &current)
+        reconstruct(path, predecessor, predecessor[current], start)
+    fin si
+fin fonction
+\end{lstlisting}
+
 \end{document}
+
