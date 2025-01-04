@@ -1,5 +1,7 @@
 \babel@toc {french}{}\relax 
-\contentsline {section}{\numberline {1}Introduction}{2}{}%
-\contentsline {section}{\numberline {2}Objectifs du projet}{2}{}%
-\contentsline {section}{\numberline {3}Electronique}{3}{}%
-\contentsline {section}{\numberline {4}Conclusion}{7}{}%
+\contentsline {section}{\numberline {1}Introduction}{3}{}%
+\contentsline {section}{\numberline {2}Electronique}{4}{}%
+\contentsline {section}{\numberline {3}Conclusion}{8}{}%
+\contentsline {subsection}{\numberline {3.1}Répartition des tâches}{8}{}%
+\contentsline {subsection}{\numberline {3.2}Démonstration et analyse des résultats}{8}{}%
+\contentsline {subsection}{\numberline {3.3}Apprentissages et perspectives}{9}{}%
