@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
+
+\begin{document}
+
+\subsection*{Fonction \texttt{loadConnections}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{loadConnections}}]
+fonction loadConnections(filepath : chaine, width : ^entier, height : ^entier, entryCell : ^entier, exitCell : ^entier) : ^Queue
+    connectionQueue <- parseFileToConnections(filepath, width, entryCell, exitCell)
+    si connectionQueue est null alors
+        afficher "Erreur : Impossible de parser le fichier du labyrinthe."
+    fin si
+    retourner connectionQueue
+fin fonction
+\end{lstlisting}
+
+\end{document}
+

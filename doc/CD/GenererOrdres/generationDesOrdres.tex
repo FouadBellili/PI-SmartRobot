@@ -68,39 +68,52 @@ fonction directionsToInstruction(currentDirection : Direction, targetDirection :
 fin fonction
 \end{lstlisting}
 
+\subsection*{Fonction \texttt{generateOrders}}
 
-\subsection*{Function \texttt{giveInstruction}}
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{generateOrders}}]
+fonction generateOrders(filepath : chaine, entryDirection : Direction, exitDirection : Direction) : ^Queue
+    connectionQueue <- loadConnections(filepath, ^width, ^height, ^entryCell, ^exitCell)
+    si connectionQueue est null alors
+        retourner NULL
+    fin si
 
-\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{giveInstruction}}]
-fonction giveInstruction(laby : Labyrinth, currentCell : entier, nextCell : entier, entryDirection : Direction) : Instruction
-    targetDirection <- directionTarget(laby, currentCell, nextCell)
-    retourner directionsToInstruction(entryDirection, targetDirection)
+    laby <- createLabyrinth(width, height, entryCell, exitCell, connectionQueue)
+    si laby est null alors
+        QUEUE_destroyQueue(connectionQueue)
+        retourner NULL
+    fin si
+
+    path <- findPath(laby)
+    si path est null alors
+        liberer(laby)
+        QUEUE_destroyQueue(connectionQueue)
+        retourner NULL
+    fin si
+
+    reversedPath <- reversePath(path)
+    si reversedPath est null alors
+        QUEUE_destroyQueue(path)
+        liberer(laby)
+        QUEUE_destroyQueue(connectionQueue)
+        retourner NULL
+    fin si
+
+    QUEUE_destroyQueue(path)
+
+    instructions <- generateInstructions(laby, reversedPath, entryDirection, exitDirection)
+    si instructions est null alors
+        QUEUE_destroyQueue(reversedPath)
+        liberer(laby)
+        QUEUE_destroyQueue(connectionQueue)
+        retourner NULL
+    fin si
+
+    QUEUE_destroyQueue(reversedPath)
+    liberer(laby)
+    QUEUE_destroyQueue(connectionQueue)
+
+    retourner instructions
 fin fonction
-\end{lstlisting}
-
-\subsection*{Function \texttt{generateInstructions}}
-
-\begin{lstlisting}[basicstyle=\ttfamily\small, frame=none, breaklines=true]
-function generateInstructions (maze: Maze; inputDirection, outputDirection: Direction): Queue<Instruction>
-
-Declarations 
-	i: Natural
-	path: Queue<NNN>
-	currentCell, exitCell: NNN
-Begin
-	i <- 0
-	path <- findPath(maze)
-	exitCell <- path[length(path)]
-	currentCell <- path[0]
-	
-		While not(currentCell=exitCell) do
-			instructions[i] <- giveInstruction(path[i], path[i+1], inputDirection)
-			i <- i+1
-			currentCell <- path[i]
-		EndWhile
-		
-	return instructions
-End
 \end{lstlisting}
 
 \end{document}

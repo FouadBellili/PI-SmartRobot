@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
+
+\begin{document}
+
+\subsection*{Fonction \texttt{generateInstructions}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{generateInstructions}}]
+fonction generateInstructions(laby : ^Labyrinth, reversedPath : ^Queue, entryDirection : Direction, exitDirection : Direction) : ^Queue
+    instructions <- createInstructionsQueue()
+    si instructions est null alors
+        retourner NULL
+    fin si
+
+    currentCell <- laby.entryCell
+    currentDirection <- entryDirection
+    QUEUE_dequeue(reversedPath)
+
+    addInitialInstruction(instructions)
+    processPath(laby, instructions, reversedPath, &currentDirection, &currentCell)
+    addFinalInstructions(instructions, currentDirection, exitDirection)
+
+    retourner instructions
+fin fonction
+\end{lstlisting}
+
+\end{document}
+
