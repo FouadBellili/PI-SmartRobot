@@ -1,25 +1,42 @@
 \documentclass{article}
 \usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{algorithmeUTF8}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
 
 \begin{document}
 
-\section*{Procedure: casserMur}
+\subsection*{Function \texttt{LABYRINTH\_breakWall}}
 
-\begin{algorithme}
-    \small
-    \procedureAvecPreconditions
-    {casserMur}
-    {\paramEntreeSortie{laby : \textbf{Labyrinthe}}, \paramEntree{c1, c2 : \textbf{NNN}}}
-    {$c1 < \texttt{largeur}(laby) \times \texttt{hauteur}(laby)$ \textbf{et}\\ $c2 < \texttt{largeur}(laby) \times \texttt{hauteur}(laby)$ \textbf{et} \\ \texttt{non(estPresent(casesAccessibles(laby, c1), c2))}}
-    {temp : \textbf{Ensemble$<$NaturelNonNul$>$}}
-    {\affecter{temp}{obtenirValeur(laby.casesAccessibles, c1)}
-    \instruction{ajouter(temp, c2)}
-    \instruction{ajouter(laby.casesAccessibles, c1, temp)}
-    \affecter{temp}{obtenirValeur(laby.casesAccessibles, c2)}
-    \instruction{ajouter(temp, c1)}
-    \instruction{ajouter(laby.casesAccessibles, c2, temp)}
-    }
-\end{algorithme}
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{LABYRINTH\_breakWall}}]
+fonction LABYRINTH_breakWall(laby : Labyrinth*, cell1 : entier, cell2 : entier) : Labyrinth*
+    si laby est null ou cell1 = cell2 alors
+        retourner laby
+    fin si
+
+    newSize <- laby.numAccessibleCells + 2
+    newCells <- redimensionner(laby.accessibleCells, newSize * taille(entier))
+    si newCells est null alors
+        retourner NULL
+    fin si
+
+    laby.accessibleCells <- newCells
+    laby.accessibleCells[laby.numAccessibleCells] <- cell1
+    laby.accessibleCells[laby.numAccessibleCells + 1] <- cell2
+    laby.numAccessibleCells <- newSize
+
+    retourner laby
+fin fonction
+\end{lstlisting}
+
 \end{document}
+
