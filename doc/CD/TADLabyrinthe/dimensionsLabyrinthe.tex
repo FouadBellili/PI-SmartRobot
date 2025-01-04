@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
+
+\begin{document}
+
+\subsection*{Functions for Labyrinth Dimensions}
+
+\begin{lstlisting}[language=C,caption={Pseudocode pour accéder aux dimensions du labyrinthe}]
+fonction LABYRINTH_width(pLaby : ^Labyrinth) : entier
+    si pLaby est null alors
+        retourner 0
+    fin si
+    retourner pLaby.width
+fin fonction
+
+fonction LABYRINTH_height(pLaby : ^Labyrinth) : entier
+    si pLaby est null alors
+        retourner 0
+    fin si
+    retourner pLaby.height
+fin fonction
+
+fonction LABYRINTH_entryCell(pLaby : ^Labyrinth) : entier
+    si pLaby est null alors
+        retourner 0
+    fin si
+    retourner pLaby.entryCell
+fin fonction
+
+fonction LABYRINTH_exitCell(pLaby : ^Labyrinth) : entier
+    si pLaby est null alors
+        retourner 0
+    fin si
+    retourner pLaby.exitCell
+fin fonction
+\end{lstlisting}
+
+
+\end{document}
