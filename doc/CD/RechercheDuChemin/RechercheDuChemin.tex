@@ -1,50 +1,149 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{amsfonts}
-\usepackage{~/PI_SmartRobot_24-25_BelliliFouad_BonhommeRomann_ElGueddariKawtar_FougerayPaul_GuenegouYohann/algorithmeUTF8}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
 
 \begin{document}
 
-\begin{algorithme}
-    \small
-    \fonction
-    {pathFinder}
-    {labyrinth : \textbf{Labyrinthe}}
-    {\textbf{file$<$NNN$>$}}
-    {end,start,current,tempCost : \textbf{NNN} ; neighbors : \textbf{liste[1..MAX] de (NNN,NNN)}; predecessor: \textbf{liste[1..MAX] de NNN}; neighbor : \textbf{(NNN,NNN)}; path : \textbf{file$<$NNN$>$};listO : \textbf{file$<$(NNN,NNN)$>$} }
-    {
-     \affecter {end}{labyrinthe.caseDeSortie}
-     \affecter {start}{labyrinthe.caseDentree}
-     \affecter {predecessor}{Liste[hauteur*largeur] filled with 0}
-     \affecter {listO}{ListeVide()}
-     \instruction {add(listO),(start,HeuristicFonction(start,end))}
-     \tantque {listO $\neq$ ListeVide()}
-    {
-        \affecter{current}{coutMin(listO)}
-        \sialorssinon{current.case $=$ end}
-        	{
-                \affecter{path}{createQueue()}
-        		\retourner {reconstruct(path,predecessor,current,start)}
-        	}
-        	{
-        		\affecter {neighbors}{accessibleCases(labyrinth,current.case)}
-        		\pour {neighbor}{1}{length(neighbors)}{}
-        		{
-        			\affecter{tempCost}{current.cost $+$ HeuristicFonction(neighbor,end)}
-        			\sialors{neighbor.cost $>$ tempCost}
-        			{
-        			\affecter {predecessor[neighbor.case]}{current.case}
-        			\affecter {neighbor.cost}{tempCost}
-        			\sialors{non(estPresent(listO,neighbor))}
-        				{
-        				\instruction {add(listO,neighbor)}
-        				}
-        			}
-        		}
-        	
-        	}
-    }
-    \retourner {pas de solution}
-    }
-\end{algorithme}
+\subsection*{Fonction \texttt{pathFinder}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{pathFinder}}]
+fonction initializePredecessorArray(numCells : entier) : ^entier
+    Declarations:
+    predecessor : ^entier
+    predecessor <- allouerMemoire(numCells * sizeof(entier))
+    si predecessor est null alors
+        afficher("Echec de l'allocation memoire pour le tableau des predecesseurs.")
+        retourner NULL
+    fin si
+    pour i de 0 a numCells - 1 faire
+        predecessor[i] <- -1
+    fin pour
+    retourner predecessor
+fin fonction
+
+fonction createAndInitializeOpenQueue(start : entier) : ^Queue
+    Declarations:
+    openQueue : ^Queue
+    startCell : ^entier
+    openQueue <- QUEUE_creerQueue()
+    si openQueue est null alors
+        retourner NULL
+    fin si
+    startCell <- allouerMemoire(sizeof(entier))
+    si startCell est null alors
+        QUEUE_detruireQueue(openQueue)
+        retourner NULL
+    fin si
+    *startCell <- start
+    QUEUE_enfiler(openQueue, startCell)
+    retourner openQueue
+fin fonction
+
+fonction exploreLabyrinth(laby : ^Labyrinth, openQueue : ^Queue, predecessor : ^entier, start : entier, end : entier) : ^Queue
+    Declarations:
+    currentCell : ^entier
+    tant que QUEUE_estVide(openQueue) = faux faire
+        currentCell <- (entier*) QUEUE_defiler(openQueue)
+        si currentCell est null alors
+            continuer
+        fin si
+        si *currentCell = end alors
+            retourner reconstructPath(predecessor, start, end)
+        fin si
+        processNeighbors(laby, openQueue, predecessor, *currentCell)
+    fin tant que
+    retourner NULL
+fin fonction
+
+fonction processNeighbors(laby : ^Labyrinth, openQueue : ^Queue, predecessor : ^entier, currentCell : entier)
+    Declarations:
+    numNeighbors : entier
+    neighbors : tableau d'entiers
+    neighbors <- LABYRINTH_accessibleCells(laby, currentCell, numNeighbors)
+    pour i de 0 a numNeighbors - 1 faire
+        neighborCell <- neighbors[i]
+        si predecessor[neighborCell] = -1 alors
+            predecessor[neighborCell] <- currentCell
+            neighborPtr <- allouerMemoire(sizeof(entier))
+            si neighborPtr est null alors
+                libererMemoire(predecessor)
+                QUEUE_detruireQueue(openQueue)
+                quitter(1)
+            fin si
+            *neighborPtr <- neighborCell
+            QUEUE_enfiler(openQueue, neighborPtr)
+        fin si
+    fin pour
+    libererMemoire(neighbors)
+fin fonction
+
+fonction reconstructPath(predecessor : ^entier, start : entier, end : entier) : ^Queue
+    Declarations:
+    path : ^Queue
+    current : entier
+    path <- QUEUE_creerQueue()
+    current <- end
+    tant que current <> start faire
+        cellPtr <- allouerMemoire(sizeof(entier))
+        si cellPtr est null alors
+            QUEUE_detruireQueue(path)
+            retourner NULL
+        fin si
+        *cellPtr <- current
+        QUEUE_enfiler(path, cellPtr)
+        current <- predecessor[current]
+    fin tant que
+    startPtr <- allouerMemoire(sizeof(entier))
+    si startPtr est null alors
+        QUEUE_detruireQueue(path)
+        retourner NULL
+    fin si
+    *startPtr <- start
+    QUEUE_enfiler(path, startPtr)
+    retourner path
+fin fonction
+
+fonction pathFinder(laby : ^Labyrinth) : ^Queue
+    Declarations:
+    start, end : entier
+    predecessor : ^entier
+    openQueue : ^Queue
+    path : ^Queue
+
+    si laby est null alors
+        retourner NULL
+    fin si
+
+    start <- laby.entryCell
+    end <- laby.exitCell
+    predecessor <- initializePredecessorArray(laby.numAccessibleCells)
+    si predecessor est null alors
+        retourner NULL
+    fin si
+
+    openQueue <- createAndInitializeOpenQueue(start)
+    si openQueue est null alors
+        libererMemoire(predecessor)
+        retourner NULL
+    fin si
+
+    path <- exploreLabyrinth(laby, openQueue, predecessor, start, end)
+    libererMemoire(predecessor)
+    QUEUE_detruireQueue(openQueue)
+    retourner path
+fin fonction
+\end{lstlisting}
+
 \end{document}
+
