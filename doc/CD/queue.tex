@@ -1,0 +1,146 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
+
+\begin{document}
+
+\subsection*{Fonction \texttt{QUEUE\_createQueue}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{QUEUE\_createQueue}}]
+fonction QUEUE_createQueue() : ^Queue
+    Declarations:
+    queue : ^Queue
+    queue <- allouerMemoire(sizeof(Queue))
+    si queue est null alors
+        retourner NULL
+    fin si
+    queue.front <- NULL
+    queue.rear <- NULL
+    queue.size <- 0
+    retourner queue
+fin fonction
+\end{lstlisting}
+
+\subsection*{Fonction \texttt{QUEUE\_isEmpty}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{QUEUE\_isEmpty}}]
+fonction QUEUE_isEmpty(queue : ^Queue) : booleen
+    retourner queue.size = 0
+fin fonction
+\end{lstlisting}
+
+\subsection*{Fonction \texttt{QUEUE\_enqueue}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{QUEUE\_enqueue}}]
+fonction QUEUE_enqueue(queue : ^Queue, data : ^void) : entier
+    Declarations:
+    newElement : ^Element
+    newElement <- allouerMemoire(sizeof(Element))
+    si newElement est null alors
+        retourner -1
+    fin si
+    newElement.data <- data
+    newElement.nextElement <- NULL
+
+    si QUEUE_isEmpty(queue) alors
+        queue.front <- newElement
+        queue.rear <- newElement
+    sinon
+        queue.rear.nextElement <- newElement
+        queue.rear <- newElement
+    fin si
+
+    queue.size <- queue.size + 1
+    retourner 0
+fin fonction
+\end{lstlisting}
+
+\subsection*{Fonction \texttt{QUEUE\_dequeue}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{QUEUE\_dequeue}}]
+fonction QUEUE_dequeue(queue : ^Queue) : ^void
+    si QUEUE_isEmpty(queue) alors
+        retourner NULL
+    fin si
+
+    removedElement <- queue.front
+    data <- removedElement.data
+    queue.front <- removedElement.nextElement
+
+    si queue.front = NULL alors
+        queue.rear <- NULL
+    fin si
+
+    libererMemoire(removedElement)
+    queue.size <- queue.size - 1
+    retourner data
+fin fonction
+\end{lstlisting}
+
+\subsection*{Fonction \texttt{QUEUE\_destroyQueue}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{QUEUE\_destroyQueue}}]
+fonction QUEUE_destroyQueue(queue : ^Queue)
+    tant que QUEUE_isEmpty(queue) = faux faire
+        data <- QUEUE_dequeue(queue)
+        libererMemoire(data)
+    fin tant que
+    libererMemoire(queue)
+fin fonction
+\end{lstlisting}
+
+\subsection*{Fonction \texttt{QUEUE\_queueSize}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{QUEUE\_queueSize}}]
+fonction QUEUE_queueSize(queue : ^Queue) : entier
+    retourner queue.size
+fin fonction
+\end{lstlisting}
+
+\subsection*{Fonction \texttt{reverseQueue}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{reverseQueue}}]
+fonction reverseQueue(originalQueue : ^Queue) : ^Queue
+    si originalQueue est null ou QUEUE_isEmpty(originalQueue) alors
+        retourner originalQueue
+    fin si
+
+    reversedQueue <- QUEUE_createQueue()
+    si reversedQueue est null alors
+        afficher("Erreur : Impossible de creer la file inversee.")
+        retourner NULL
+    fin si
+
+    size <- QUEUE_queueSize(originalQueue)
+    elements <- allouerMemoire(size * sizeof(void*))
+    si elements est null alors
+        afficher("Erreur : Impossible d'allouer de la memoire pour inverser la file.")
+        retourner NULL
+    fin si
+
+    pour i de 0 a size - 1 faire
+        elements[i] <- QUEUE_dequeue(originalQueue)
+    fin pour
+
+    pour i de size - 1 a 0 faire
+        QUEUE_enqueue(reversedQueue, elements[i])
+    fin pour
+
+    libererMemoire(elements)
+    retourner reversedQueue
+fin fonction
+\end{lstlisting}
+
+\end{document}
+
