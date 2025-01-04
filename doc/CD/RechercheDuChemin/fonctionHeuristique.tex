@@ -1,26 +1,35 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{amsfonts}
-\usepackage{algorithmeUTF8}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
 
 \begin{document}
-\begin{algorithme}
 
-    \small
-    \fonction
-    {HeuristicFonction}
-    {case1 : \textbf{NNN},case2 : \textbf{NNN}}
-    {\textbf{NNN}}
-    {}
-    { \remarque{On utilise ici la distnace de Manhattan mais on peux aussi une autre distance comme la distance euclidienne}
-     \affecter {height}{labyrinthe.height}
-     \affecter {width}{labyrinthe.width}
-     \affecter {x1}{case1 mod width}
-     \affecter {x2}{case2 mod width}
-     \affecter {y1}{case1 mod height}
-     \affecter {y2}{case2 mod height}
-     \retourner {abs(x1 $-$ x2) $+$ abs(y1 $-$ y2)}
-    }
-    
-\end{algorithme}
+\subsection*{Function \texttt{heuristicFunction}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{heuristicFunction}}]
+fonction heuristicFunction(labyrinth : Labyrinth, cell1 : entier, cell2 : entier) : entier
+    height <- labyrinth.height
+    width <- labyrinth.width
+
+    x1 <- cell1 mod width 
+    y1 <- cell1 div width
+    x2 <- cell2 mod width   
+    y2 <- cell2 div width  
+
+    retourner abs(x1 - x2) + abs(y1 - y2)
+fin fonction
+\end{lstlisting}
+
 \end{document}
+
