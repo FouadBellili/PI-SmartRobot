@@ -1,4 +1,5 @@
-\contentsline {section}{\numberline {1}Objectifs du projet}{2}{}%
-\contentsline {section}{\numberline {2}Répartition des tâches}{2}{}%
-\contentsline {section}{\numberline {3}Algorithmique}{3}{}%
-\contentsline {section}{\numberline {4}Électronique}{3}{}%
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}Introduction}{2}{}%
+\contentsline {section}{\numberline {2}Objectifs du projet}{2}{}%
+\contentsline {section}{\numberline {3}Electronique}{3}{}%
+\contentsline {section}{\numberline {4}Conclusion}{7}{}%

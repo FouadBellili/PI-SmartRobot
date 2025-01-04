@@ -1,46 +1,44 @@
-\documentclass{article}
+\documentclass[a4paper, 12pt]{article}
+
+
+% Paquets nécessaires
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc} % Ajoutez cette ligne
+\usepackage[french]{babel}
+\usepackage{float}
+\usepackage{subcaption}
 \usepackage{amsmath}
-\usepackage{amsfonts}
 \usepackage{graphicx} % Pour inclure des images
-\usepackage{array} % Pour des tableaux améliorés
-\usepackage{float} % Pour utiliser l'option [H]
-\usepackage{subcaption} % Pour utiliser des sous-figures
-\usepackage{geometry} % Pour ajuster les marges
+\usepackage{geometry} % Pour la mise en page
+\geometry{margin=1in} % Marges
 
-\geometry{a4paper, margin=1in}
-
-\title{ROBOT DESTRUCTEUR}
-\author{Kawtar EL GUEDDARI, Yohann GUENEGOU, Romann BONHOMME, Fouad BELLILI, Paul FOUGERAY}
+\title{PI Smart Robot~: Flash McQueen}
+\author{Kawtar El Gueddari, Romann Bonhomme, Fouad Bellili, Paul Fougeray, Yohann Guenegou}
 \date{Décembre 2024}
 
 \begin{document}
 
 \maketitle
 
-\input{sections/coverPage}
-\input{sections/colophon}
-\input{sections/titlepage}
+\tableofcontents % Générer la table des matières
 
-\tableofcontents
+\newpage
 
-\chapter{Introduction}
-\input{sections/intro}
+% Inclusion des sections
+\section{Introduction}
+\input{sections/intro.tex}
 
-\chapter{Développement}
+\newpage
 
-\section{Algorithmique}
-\input{sections/info}
+\newpage
 
-\section{Électronique}
-\input{sections/elec}
+\section{Electronique}
+\input{sections/elec.tex}
 
-\appendix
-\chapter{Test}
-\thispagestyle{empty}
+\newpage
 
-Contenu de l'annexe A.
-
-\listoffigures
-\thispagestyle{empty}
+\section{Conclusion}
+\input{sections/conclusion.tex}
 
 \end{document}
+
