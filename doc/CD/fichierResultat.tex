@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
+
+\begin{document}
+
+\subsection*{Functions for Writing Results to File}
+
+\begin{lstlisting}[language=C,caption={Pseudocode pour écrire les résultats dans un fichier}]
+fonction getInstructionString(pCurrentInstruction : ^Instruction) : chaine
+    Declarations:
+        pInstruction : Instruction
+    si pCurrentInstruction^ = FORWARD alors
+        retourner "AV"
+    sinon si pCurrentInstruction^ = TURN_LEFT alors
+        retourner "TG"
+    sinon si pCurrentInstruction^ = TURN_RIGHT alors
+        retourner "TD"
+    sinon
+        retourner ""
+    fin si
+fin fonction
+
+fonction labyrinthWriteResultFile(pInstructionsQueue : ^Queue) : ^FILE
+    Declarations:
+        pFile : ^FILE
+        pCurrentInstruction : ^Instruction
+        pInstructionToWrite : chaine
+    pFile <- ouvrirFichier("resultFile.txt", "w")
+    
+    tant que QUEUE_estVide(pInstructionsQueue) = faux faire
+        pCurrentInstruction <- QUEUE_dequeue(pInstructionsQueue)
+        pInstructionToWrite <- getInstructionString(pCurrentInstruction)
+        ecrireDansFichier(pInstructionToWrite, pFile)
+    fin tant que
+    
+    fermerFichier(pFile)
+    retourner pFile
+fin fonction
+\end{lstlisting}
+
+\end{document}
+
