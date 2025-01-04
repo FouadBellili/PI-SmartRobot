@@ -2,7 +2,7 @@
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{listings} % Pour le pseudocode
-\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les caractères spéciaux
 \usepackage[T1]{fontenc} % Meilleure gestion des polices
 
 \lstset{
@@ -18,23 +18,23 @@
 \subsection*{Function \texttt{LABYRINTH\_breakWall}}
 
 \begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{LABYRINTH\_breakWall}}]
-fonction LABYRINTH_breakWall(laby : Labyrinth*, cell1 : entier, cell2 : entier) : Labyrinth*
-    si laby est null ou cell1 = cell2 alors
-        retourner laby
+fonction LABYRINTH_breakWall(plaby : ^Labyrinth, cell1 : entier, cell2 : entier) : ^Labyrinth
+    si plaby est null ou cell1 = cell2 alors
+        retourner plaby
     fin si
 
-    newSize <- laby.numAccessibleCells + 2
-    newCells <- redimensionner(laby.accessibleCells, newSize * taille(entier))
-    si newCells est null alors
+    newSize <- plaby.numAccessibleCells + 2
+    pnewCells <- realouer(plaby.accessibleCells, newSize * taille(entier))
+    si pnewCells est null alors
         retourner NULL
     fin si
 
-    laby.accessibleCells <- newCells
-    laby.accessibleCells[laby.numAccessibleCells] <- cell1
-    laby.accessibleCells[laby.numAccessibleCells + 1] <- cell2
-    laby.numAccessibleCells <- newSize
+    plaby.accessibleCells <- pnewCells
+    plaby.accessibleCells[plaby.numAccessibleCells] <- cell1
+    plaby.accessibleCells[plaby.numAccessibleCells + 1] <- cell2
+    plaby.numAccessibleCells <- newSize
 
-    retourner laby
+    retourner plaby
 fin fonction
 \end{lstlisting}
 

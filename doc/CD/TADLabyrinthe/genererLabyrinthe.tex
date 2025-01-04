@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
+
+\begin{document}
+
+\subsection*{Function \texttt{LABYRINTH\_generateLabyrinthe}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{LABYRINTH\_generateLabyrinthe}}]
+fonction LABYRINTH_generateLabyrinthe(width : entier, height : entier, entryCell : entier, exitCell : entier, pconnectionQueue : ^Queue) : ^Labyrinth
+    Declarations:
+    plaby : ^Labyrinth
+    pconn : ^Connection
+
+    plaby <- LABYRINTH_labyrinth(width, height, entryCell, exitCell)
+    si plaby est null alors
+        retourner NULL
+    fin si
+
+    tant que QUEUE_estVide(pconnectionQueue) = faux faire
+        pconn <- (Connection*) QUEUE_dequeue(pconnectionQueue)
+        si pconn est non null alors
+            LABYRINTH_breakWall(plaby, pconn.cell1, pconn.cell2)
+            liberer memoire(pconn)
+        fin si
+    fin tant que
+
+    retourner plaby
+fin fonction
+\end{lstlisting}
+
+\end{document}
+

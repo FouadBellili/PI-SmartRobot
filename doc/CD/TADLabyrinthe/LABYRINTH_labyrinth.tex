@@ -2,7 +2,7 @@
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{listings} % Pour le pseudocode
-\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les caractères spéciaux
 \usepackage[T1]{fontenc} % Meilleure gestion des polices
 
 \lstset{
@@ -18,22 +18,21 @@
 \subsection*{Function \texttt{LABYRINTH\_labyrinth}}
 
 \begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{LABYRINTH\_labyrinth}}]
-fonction LABYRINTH_labyrinth(width : entier, height : entier, entryCell : entier, exitCell : entier) : Labyrinth*
-    laby <- allouer memoire pour un nouvel objet Labyrinth
-    si laby est null alors
+fonction LABYRINTH_labyrinth(width : entier, height : entier, entryCell : entier, exitCell : entier) : ^Labyrinth
+    plaby <- allouer memoire pour un nouvel objet Labyrinth
+    si plaby est null alors
         retourner NULL
     fin si
 
-    laby.width <- width
-    laby.height <- height
-    laby.entryCell <- entryCell
-    laby.exitCell <- exitCell
-    laby.accessibleCells <- NULL
-    laby.numAccessibleCells <- 0
+    plaby.width <- width
+    plaby.height <- height
+    plaby.entryCell <- entryCell
+    plaby.exitCell <- exitCell
+    plaby.accessibleCells <- NULL
+    plaby.numAccessibleCells <- 0
 
-    retourner laby
+    retourner plaby
 fin fonction
-
 \end{lstlisting}
 
 \end{document}

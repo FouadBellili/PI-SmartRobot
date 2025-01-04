@@ -1,20 +1,49 @@
 \documentclass{article}
 \usepackage{amsmath}
 \usepackage{amsfonts}
-\usepackage{algorithmeUTF8}
+\usepackage{listings} % Pour le pseudocode
+\usepackage[utf8]{inputenc} % Encodage UTF-8 pour les accents
+\usepackage[T1]{fontenc} % Meilleure gestion des polices
+
+\lstset{
+  basicstyle=\ttfamily\small, % Style pour le texte du code
+  breaklines=true,            % Retour à la ligne automatique
+  numbers=left,               % Numérotation à gauche
+  numberstyle=\tiny,          % Style des numéros de ligne
+  tabsize=2                   % Taille des tabulations
+}
 
 \begin{document}
 
-\begin{algorithme}
-    \small
-    \fonctionAvecPreconditions
-    {casesAccessibles}
-    {labyrinthe : \textbf{Labyrinthe},case : \textbf{NNN}}
-    {\textbf{NNN}}
-    {case$\leq$largeur(labyrinthe)*hauteur(labyrinthe)}
-    {}
-    {\retourner{labyrinthe.cases[case]}
-    }
-\end{algorithme}
+\subsection*{Function \texttt{LABYRINTH\_accessibleCells}}
+
+\begin{lstlisting}[language=C,caption={Pseudocode de la fonction \texttt{LABYRINTH\_accessibleCells}}]
+fonction LABYRINTH_accessibleCells(plaby : ^Labyrinth, cell : entier, pnumAccessibleCells : ^taille) : ^entier
+    si plaby est null ou pnumAccessibleCells est null alors
+        pnumAccessibleCells <- 0
+        retourner NULL
+    fin si
+
+    paccessibleCells <- NULL
+    accessibleCellCount <- 0
+
+    pour i allant de 0 a plaby.numAccessibleCells avec un pas de 2 faire
+        si plaby.accessibleCells[i] = cell alors
+            paccessibleCells <- realouer(paccessibleCells, (accessibleCellCount + 1) * taille(entier))
+            paccessibleCells[accessibleCellCount] <- plaby.accessibleCells[i + 1]
+            accessibleCellCount <- accessibleCellCount + 1
+        sinon si plaby.accessibleCells[i + 1] = cell alors
+            paccessibleCells <- realouer(paccessibleCells, (accessibleCellCount + 1) * taille(entier))
+            paccessibleCells[accessibleCellCount] <- plaby.accessibleCells[i]
+            accessibleCellCount <- accessibleCellCount + 1
+        fin si
+    fin pour
+
+    pnumAccessibleCells <- accessibleCellCount
+    retourner paccessibleCells
+fin fonction
+\end{lstlisting}
+
 
 \end{document}
+
