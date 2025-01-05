@@ -5,7 +5,10 @@
 \contentsline {subsection}{\numberline {3.1}Conception des TAD}{8}{}%
 \contentsline {subsubsection}{\numberline {3.1.1}Conception du labyrinthe}{8}{}%
 \contentsline {subsection}{\numberline {3.2}Analyse descendante}{9}{}%
-\contentsline {section}{\numberline {4}Conclusion}{10}{}%
-\contentsline {subsection}{\numberline {4.1}Répartition des tâches}{10}{}%
-\contentsline {subsection}{\numberline {4.2}Démonstration et analyse des résultats}{10}{}%
-\contentsline {subsection}{\numberline {4.3}Apprentissages et perspectives}{11}{}%
+\contentsline {subsection}{\numberline {3.3}Conception Détailée}{10}{}%
+\contentsline {subsubsection}{\numberline {3.3.1}Implementation du TAD}{10}{}%
+\contentsline {subsubsection}{\numberline {3.3.2}Implementation des fonctions}{10}{}%
+\contentsline {section}{\numberline {4}Conclusion}{12}{}%
+\contentsline {subsection}{\numberline {4.1}Répartition des tâches}{12}{}%
+\contentsline {subsection}{\numberline {4.2}Démonstration et analyse des résultats}{12}{}%
+\contentsline {subsection}{\numberline {4.3}Apprentissages et perspectives}{13}{}%
