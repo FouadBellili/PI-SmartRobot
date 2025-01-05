@@ -6,7 +6,12 @@
 
 \subsubsection{Conception du TAD}
 Nous avons décider de convevoir le TAD Labyrinthe comme une structure contenant sa hauteur, sa largeur, sa case d'entrée et sa case de sortie. Pour décrire l'architecture nous nous sommes inspirés de la représentation par adjacence des graphes vue en cours. Les cases sont représentées par un tableau d'indice 1 à hauteur*largeur, chacune des cases du tableau contient les cases accessibles depuis la case associée à cette indice. De cette façon on ne stocke pas tout le labyrinthe sous la forme d'une grande matrice hauteur*largeur et il facile de connaître toutes les cases accessibles depuis une autre, ce qui facilite l'implémentation de notre recherche de chemin.
-\input{Info/CD/TADLabyrinthe.tex}
+\begin{figure}[h!]
+    \centering
+    \input{Info/CD/TADLabyrintheCD.tex}
+    \caption{Architecture du TAD Labyrinthe}
+    \label{fig:TADLabyrinthe}
+\end{figure}
 \subsubsection{Conception des fonctions}
 \vspace{10pt}
 \textbf{Problèmes identifiés :}
