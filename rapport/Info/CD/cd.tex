@@ -1,10 +1,9 @@
 \subsection{Conception Détailée}
 
 	La conception détaillée constitue une étape clé du cycle en V, succédant à la phase de conception préliminaire. Cette étape nous a permis de définir nos attentes avec une grande précision pour le développement des programmes. Afin de mener à bien cette phase, nous avons rédigé les fonctions et procédures conformément au PSEUDO code défini par l’INSA Rouen Normandie, en utilisant LaTeX et le package algorithm.sty (ou algorithmUTF8.sty).
-\newline 
-	Cependant lors de la réalisation de cette étape. Outre la prise en main un peu lente de ces dits package. Cette étape a révélé certains défis, tant pendant qu'après sa réalisation.
-
-\newline
+\vspace{10pt} 
+	Cependant lors de la réalisation de cette étape. Outre la prise en main un peu lente de ces dits package. Cette étape a révélé certains défis, tant pendant qu'après sa réalisation.\\
+\vspace{10pt} 
 \textbf{Problèmes identifiés :} 
 \begin{itemize}
     \item \textbf{Ambiguïté des fonctions écrites} Nous avons constaté à plusieurs reprises que certaines fonctions ou procédures n’étaient pas définies de manière entièrement claire ou explicite, ce qui a entraîné, au sein de l’équipe, des incompréhensions quant aux attentes associées à ces fonctions. Ces ambiguïtés se sont souvent traduites par des erreurs lors de leur utilisation ou par une définition incorrecte des types attendus.
@@ -13,7 +12,8 @@
     
 \end{itemize} 
 
-\newline 
+\vspace{10pt} 
 	Lors de cette conception détaillée, nous avons dû prendre plusieurs décisions afin de résoudre au mieux le problème qui nous avait été posé. Parmi celles-ci, le choix de l’algorithme de parcours de chemin en a fait partie. Nous avons opté pour l’algorithme A* pour résoudre le labyrinthe, car il offre un bon compromis entre rapidité d’exécution et simplicité d’implémentation. Dans ce même choix nous avons décidé d’utiliser la distance de Manhattan comme fonction heuristique, car elle est adapté à un contexte d’utilisation de "grille" et est simple à calculer (contrairement à la distance euclidienne).
-\newline
+\vspace{10pt} 	
+	
 Par ailleurs, en l’absence de fonction heuristique, cet algorithme correspond à celui de Dijkstra. Cependant, grâce à sa fonction heuristique, A* présente plusieurs avantages : il réduit le temps d’exécution moyen, car il ne parcourt pas toutes les cases, et garantit l’obtention du chemin le plus court.
