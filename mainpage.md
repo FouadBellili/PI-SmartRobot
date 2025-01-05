@@ -19,15 +19,6 @@ Au départ, le robot est toujours positionné face à la porte d’entrée du la
 
 ---
 
-## Fichiers Principaux
-
-| Fichier            | Description                                                                 |
-|--------------------|-----------------------------------------------------------------------------|
-| **[moteurs.h](moteurs_8h.html)**       | Définitions et fonctions pour contrôler les moteurs.                      |
-| **[ultraSound.h](ultraSound_8h.html)** | Définitions et fonctions pour utiliser le capteur à ultrasons.            |
-| **[lineFollower.h](lineFollower_8h.html)** | Définitions et fonctions pour utiliser les suiveurs de ligne.              |
-
----
 
 ## Conventions de Nommage
 

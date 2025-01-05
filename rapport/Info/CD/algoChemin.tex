@@ -1,4 +1,12 @@
-\begin{lstlisting}[language=C, showspaces=false]
+\lstset{
+    basicstyle=\ttfamily,
+    showstringspaces=false,
+    breaklines=true,
+    columns=fixed,
+    keepspaces=true
+}
+
+\begin{lstlisting}[language=C, showspaces=false, columns=flexible]
     fonction exploreLabyrinth(laby : ^Labyrinth, openQueue : ^Queue, predecessor : ^entier, start : entier, end : entier) : ^Queue
     Declarations:
         currentCell : ^entier

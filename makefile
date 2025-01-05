@@ -57,7 +57,7 @@ pdf:
 	done
 
 rapport:
-	pdflatex -output-directory=rapport rapport/main.tex
+	pdflatex -output-directory=rapport rapport/rapport.tex
 
 # Génération de la documentation
 doc: $(DOXYFILE)
