@@ -23,16 +23,7 @@ rm -f bin/labyrinthe bin/robot
 
 # Compilation du programme labyrinthe
 echo "Compilation du programme labyrinthe..."
-gcc -o bin/labyrinthe \
-    code/labyrinthe/src/pathFinder.c \
-    code/labyrinthe/src/queue.c \
-    code/labyrinthe/src/directionsToInstruction.c \
-    code/labyrinthe/src/parseFileToConnections.c \
-    code/labyrinthe/src/generateOrders.c \
-    code/labyrinthe/src/directionTarget.c \
-    code/labyrinthe/src/labyrinth.c \
-    code/labyrinthe/src/main.c \
-    -Icode/labyrinthe/include
+make labyrinthe
 
 # Vérifiez si la compilation a réussi
 if [ $? -ne 0 ]; then
@@ -42,17 +33,7 @@ fi
 
 # Compilation du programme robot
 echo "Compilation du programme robot..."
-gcc -o bin/robot \
-    code/robot/src/motors.c \
-    code/robot/src/ultraSound.c \
-    code/robot/src/buzzer.c \
-    code/robot/src/LCD.c \
-    code/robot/src/lineFollower.c \
-    code/robot/src/robotController.c \
-    code/robot/src/main.c \
-    code/robot/src/moveUntilIntersection.c \
-    -Icode/robot/include \
-    -lwiringPi -lwiringPiDev
+make robot
 
 # Vérifiez si la compilation a réussi
 if [ $? -ne 0 ]; then

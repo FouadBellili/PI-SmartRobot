@@ -1,7 +1,13 @@
-/code/bin/github
+# Ignorer les fichiers de log, de compilation, etc.
 *.log
 *.aux
 *.o
+*.a
+*.pdf
+
+# Ignorer les dossiers spécifiques
 html/
 latex/
-doc/CD/output
+doc/CD/output/
+bin/
+output/

@@ -1,26 +1,26 @@
 #include <wiringPi.h>
 #include <stdio.h>
-#include "motors.h"      // Include motor control functions
-#include "ultraSound.h"  // Include ultrasonic sensor functions
-#include "buzzer.h"      // Include buzzer control functions
-#include "lcd_control.h"         // Include LCD control functions
-#include "lineFollower.h"        // Include line Follower functions
+#include "motors.h"
+#include "ultraSound.h"
+#include "buzzer.h"
+#include "lcd_control.h"
+#include "lineFollower.h"
 #include "main.h"
-#include "robotController.h"     // Include robotController functions
-#include "moveUntilIntersection.h"	//Include moveUntilIntersection function
+#include "robotController.h"
+#include "moveUntilIntersection.h"
 
 void robotControlLoop() {
-    wiringPiSetupGpio();    // Initialize WiringPi library with GPIO pin numbering
-    ULTRASOUND_init();      // Initialize ultrasonic sensor
-    MOTORS_initMotors();    // Initialize motors
-    buzzerInit();           // Initialize the buzzer
-    int handle = init_lcd();    // Initialize the LCD screen
+    wiringPiSetupGpio();
+    ULTRASOUND_init();
+    MOTORS_initMotors();
+    buzzerInit();
+    int handle = init_lcd();
     RobotController controller;
-    CONTROLLER_initRobotController(&controller);   // Initialize the RobotController
-    FOLLOWER_setup();         // Initialize the sensors for line Follower
+    CONTROLLER_initRobotController(&controller);
+    FOLLOWER_setup();
     int front, right, left;
-    unsigned int index = 0;  // index of the command in robotController
-    CONTROLLER_chargerCommandes(&controller);   // Loading the command into the controller
+    unsigned int index = 0;
+    CONTROLLER_chargerCommandes(&controller);
 
     while (index < controller.numCommands) {
 
@@ -47,7 +47,7 @@ void robotControlLoop() {
                     //if (left ==1){detectedLeft=1;}
                 }
                 printf("Stop!\n");
-                MOTORS_stopMotors;
+                MOTORS_stopMotors();
                 MOTORS_turnLeft(400);
                 index++;
                 break;
@@ -68,13 +68,15 @@ void robotControlLoop() {
                 printf("Stop!\n");
                 index++;
                 break;
+            default:
+                break;
         }
-        buzzerStop();  // Stop the buzzer while moving
+        buzzerStop();
     }
-  // Small delay to avoid excessive CPU usage
+
 }
 
 int main() {
-    robotControlLoop();  // Start the robot control loop
+    robotControlLoop();  
     return 0;
 }
