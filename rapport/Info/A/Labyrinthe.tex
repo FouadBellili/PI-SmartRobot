@@ -1,0 +1,35 @@
+\begin{tad}
+    \tadNom{Labyrinthe}
+    \tadDependances{NNN, Ensemble}
+    \begin{tadOperations}{Labyrinthe}
+    \tadOperationAvecPreconditions{labyrinthe}{\tadQuatreParams{NNN}{NNN}{NNN}{NNN}}{\tadUnParam{Labyrinthe}}
+    \tadOperationAvecPreconditions{casserMur}{\tadTroisParams{Labyrinthe}{NNN}{NNN}}{\tadUnParam{Labyrinthe}}
+    \tadOperation{largeur}{\tadUnParam{Labyrinthe}}{\tadUnParam{NNN}}
+    \tadOperation{hauteur}{\tadUnParam{Labyrinthe}}{\tadUnParam{NNN}}
+    \tadOperation{caseDEntree}{\tadUnParam{Labyrinthe}}{\tadUnParam{NNN}}
+    \tadOperation{caseDeSortie}{\tadUnParam{Labyrinthe}}{\tadUnParam{NNN}}
+    \tadOperationAvecPreconditions{casesAccessibles}{\tadDeuxParams{Labyrinthe}{NNN}}{\tadUnParam{Ensemble$<$NNN$>$}}
+
+    \end{tadOperations}
+    \begin{tadSemantiques}{Dictionnaire}
+    \tadSemantique{labyrinthe}{L'opération qui nous créé un labyrinthe à partir de sa hauteur, sa largeur, sa case d'entrée et celle de sortie}
+    \tadSemantique{casserMur}{Permet d'ouvrir le mur entre deux cases, rendant le passage du robot possible}
+    \tadSemantique{largeur}{Renvoie la largeur du labyrinthe}
+    \tadSemantique{hauteur}{Renvoie la hauteur du labyrinthe}
+    \tadSemantique{caseDEntree}{Renvoie la case d'entrée du labyrinthe}
+    \tadSemantique{caseDeSortie}{Renvoie la case de sortie du labyrinthe}
+    \tadSemantique{casesAccessibles}{Renvoie l'ensemble des cases accessibles depuis une case}
+    \end{tadSemantiques}
+    \begin{tadPreconditions}{}
+    \tadPrecondition{labyrinthe(l, h, e, s)}{($1 \leq e \leq l$ ou $(h-1)*l+1 \leq e \leq h* l $ ou $e$ mod $l = 1$ ou $e$ mod $l = 0 $) et \\ ($1 \leq s \leq l$ ou $(h-1)*l+1 \leq s \leq h* l $ ou $s $ mod $ l = 1$ ou $s $ mod $l = 0 $) et \\ $e\neq s$}
+    \tadPrecondition{casesVoisines(l, c)}{$c \leq \texttt{largeur}(l) * \texttt{hauteur}(l)$}
+    \tadPrecondition{casserMur(labyrinthe(l, h, e, s), c, v)}{$1 \leq c \leq l*h $ et $1\leq \leq l*h $ et $ c \neq v$\\$(v=c+1 $ ou $ v=c-1$ ou $v=c+l$ ou $v=c-l)$}
+    \end{tadPreconditions}
+    \begin{tadAxiomes}
+    \tadAxiome{largeur(labyrinthe(l,h,e,s))=l}
+    \tadAxiome{hauteur(labyrinthe(l,h,e,s))=h}
+    \tadAxiome{caseDEntree(labyrinthe(l,h,e,s))=e}
+    \tadAxiome{caseDeSortie(labyrinthe(l,h,e,s))=s}
+    \tadAxiome{casesVoisines(casserMur(labyrinthe(l,h,e,s), c, v), c)=$\{v\}$}
+    \end{tadAxiomes}
+\end{tad}

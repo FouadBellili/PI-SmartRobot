@@ -1,6 +1,15 @@
 #ifndef MOTORS_H
 #define MOTORS_H
 
+/**
+ * @file motors.h
+ * @brief Interface pour contrôler les moteurs du robot.
+ *
+ * Ce fichier contient les définitions des broches et les prototypes des fonctions
+ * nécessaires pour contrôler les moteurs du robot, y compris la gestion des déplacements
+ * dans différentes directions et la gestion des vitesses.
+ */
+
 // Définitions des broches pour le moteur 1
 #define MOTOR1_EN 12    ///< Broche d'activation pour le moteur 1
 #define MOTOR1_IN1 17   ///< Broche d'entrée 1 pour le moteur 1

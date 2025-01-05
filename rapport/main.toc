@@ -1,7 +1,11 @@
 \babel@toc {french}{}\relax 
 \contentsline {section}{\numberline {1}Introduction}{3}{}%
 \contentsline {section}{\numberline {2}Electronique}{4}{}%
-\contentsline {section}{\numberline {3}Conclusion}{8}{}%
-\contentsline {subsection}{\numberline {3.1}Répartition des tâches}{8}{}%
-\contentsline {subsection}{\numberline {3.2}Démonstration et analyse des résultats}{8}{}%
-\contentsline {subsection}{\numberline {3.3}Apprentissages et perspectives}{9}{}%
+\contentsline {section}{\numberline {3}Algorithmique}{8}{}%
+\contentsline {subsection}{\numberline {3.1}Conception des TAD}{8}{}%
+\contentsline {subsubsection}{\numberline {3.1.1}Conception du labyrinthe}{8}{}%
+\contentsline {subsection}{\numberline {3.2}Analyse descendante}{9}{}%
+\contentsline {section}{\numberline {4}Conclusion}{10}{}%
+\contentsline {subsection}{\numberline {4.1}Répartition des tâches}{10}{}%
+\contentsline {subsection}{\numberline {4.2}Démonstration et analyse des résultats}{10}{}%
+\contentsline {subsection}{\numberline {4.3}Apprentissages et perspectives}{11}{}%

@@ -40,7 +40,7 @@ LABY_OBJS = $(LABY_SRCS:.c=.o)
 LABY_LIB = $(LABYDIR)/$(LIBDIR)/liblabyrinthe.a
 
 # Cibles
-.PHONY: all clean doc pdf
+.PHONY: all clean doc pdf rapport
 
 # Cible principale
 all: doc pdf robot labyrinthe
@@ -55,6 +55,9 @@ pdf:
 			echo "Erreur dans la compilation de $$tex"; \
 		fi; \
 	done
+
+rapport:
+	pdflatex -output-directory=rapport rapport/main.tex
 
 # Génération de la documentation
 doc: $(DOXYFILE)
