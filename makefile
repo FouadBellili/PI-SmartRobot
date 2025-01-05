@@ -43,7 +43,7 @@ LABY_LIB = $(LABYDIR)/$(LIBDIR)/liblabyrinthe.a
 .PHONY: all clean doc pdf rapport
 
 # Cible principale
-all: doc pdf robot labyrinthe
+all: doc pdf rapport robot labyrinthe
 
 # Génération des PDF depuis Latex
 pdf:
