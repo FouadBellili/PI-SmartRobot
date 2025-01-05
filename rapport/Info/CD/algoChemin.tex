@@ -6,20 +6,20 @@
     keepspaces=true
 }
 
-\begin{lstlisting}[language=C, showspaces=false, columns=flexible]
+\begin{lstlisting}[language=C, showspaces=false]
     fonction exploreLabyrinth(laby : ^Labyrinth, openQueue : ^Queue, predecessor : ^entier, start : entier, end : entier) : ^Queue
     Declarations:
         currentCell : ^entier
     Debut:
         tant que QUEUE_estVide(openQueue) = faux faire
-            currentCell <- (entier*) QUEUE_defiler(openQueue)
+            currentCell <- ^QUEUE_defiler(openQueue)
             si currentCell est null alors
                 continuer
             fin si
-            si *currentCell = end alors
+            si ^currentCell = end alors
                 retourner reconstructPath(predecessor, start, end)
             fin si
-            processNeighbors(laby, openQueue, predecessor, *currentCell)
+            processNeighbors(laby, openQueue, predecessor, ^currentCell)
         fin tant que
         retourner NULL
     fin fonction
@@ -40,7 +40,7 @@
                     QUEUE_detruireQueue(openQueue)
                     quitter(1)
                 fin si
-                *neighborPtr <- neighborCell
+                ^neighborPtr <- neighborCell
                 QUEUE_enfiler(openQueue, neighborPtr)
             fin si
         fin pour
@@ -60,7 +60,7 @@
                 QUEUE_detruireQueue(path)
                 retourner NULL
             fin si
-            *cellPtr <- current
+            ^cellPtr <- current
             QUEUE_enfiler(path, cellPtr)
             current <- predecessor[current]
         fin tant que
@@ -69,11 +69,15 @@
             QUEUE_detruireQueue(path)
             retourner NULL
         fin si
-        *startPtr <- start
+        ^startPtr <- start
         QUEUE_enfiler(path, startPtr)
         retourner path
     fin fonction
+    \end{lstlisting}
 
+    \subsection*{Fonction principale \texttt{pathFinder}}
+
+    \begin{lstlisting}[language=C, showspaces=false]
     fonction pathFinder(laby : ^Labyrinth) : ^Queue
     Declarations:
         start, end : entier
@@ -85,9 +89,9 @@
             retourner NULL
         fin si
 
-        start <- laby.entryCell
-        end <- laby.exitCell
-        predecessor <- initializePredecessorArray(laby.numAccessibleCells)
+        start <- laby@entryCell
+        end <- laby@exitCell
+        predecessor <- initializePredecessorArray(laby@numAccessibleCells)
         si predecessor est null alors
             retourner NULL
         fin si
